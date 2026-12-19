@@ -1,0 +1,3 @@
+method,mean_abs_error_days,median_abs_error_days,within_3_days_pct,repurchases_tested
+Same timer for everyone (product median),11.487,7.000,23.405,1567950
+Personal timer (median of the user's last three gaps),11.699,6.000,37.503,1567950

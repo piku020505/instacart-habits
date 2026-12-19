@@ -1,0 +1,20 @@
+{
+  "users": 206209,
+  "orders": 3421083,
+  "prior_items": 32434489,
+  "weekly_regular_pct": 26.23,
+  "second_order_within_7_pct": 32.58,
+  "weekly_if_second_within_7_pct": 46.36,
+  "weekly_if_second_30plus_pct": 10.39,
+  "ratio_fast_vs_slow": 4.46,
+  "signal_spread_pts": {
+    "first_basket_fresh_share": 5.0,
+    "first_basket_items": 2.2,
+    "gap_1_to_2": 43.2,
+    "second_basket_repeat_share": 1.8
+  },
+  "intervals_at_30_cap_pct": 25.16,
+  "orders_10am_to_4pm_pct": 57.39,
+  "orders_day0_day1_pct": 34.74,
+  "busiest_hour": 10
+}

@@ -1,0 +1,21 @@
+signal,bucket,users,weekly_pct,low_pct,high_pct
+gap_1_to_2,0-3 days,21335,53.541,52.872,54.210
+gap_1_to_2,4-7 days,45838,43.019,42.566,43.472
+gap_1_to_2,8-14 days,47780,24.954,24.566,25.342
+gap_1_to_2,15-21 days,25712,15.289,14.849,15.728
+gap_1_to_2,22-29 days,17705,11.968,11.490,12.446
+gap_1_to_2,30+ days,47839,10.391,10.118,10.665
+first_basket_items,1-4,49987,25.057,24.677,25.436
+first_basket_items,5-8,54580,27.208,26.834,27.581
+first_basket_items,9-12,41196,26.449,26.023,26.875
+first_basket_items,13-20,41298,25.875,25.453,26.298
+first_basket_items,21+,19148,26.786,26.159,27.413
+first_basket_fresh_share,0-20%,48991,23.868,23.490,24.245
+first_basket_fresh_share,21-40%,48339,25.108,24.722,25.495
+first_basket_fresh_share,41-60%,55396,26.717,26.348,27.085
+first_basket_fresh_share,61-100%,53483,28.899,28.515,29.283
+second_basket_repeat_share,0%,49195,26.956,26.564,27.348
+second_basket_repeat_share,1-25%,63694,26.109,25.768,26.450
+second_basket_repeat_share,26-50%,59450,25.719,25.368,26.070
+second_basket_repeat_share,51-75%,19453,27.070,26.446,27.695
+second_basket_repeat_share,76-100%,14417,25.241,24.532,25.950

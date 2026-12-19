@@ -1,0 +1,1 @@
+Put the Instacart CSVs here (orders, order_products__prior, products, aisles, departments). Source: Kaggle instacart-market-basket-analysis, also mirrored on Hugging Face as attik/Instacart-Market-Basket-Analysis. About 700 MB, not committed.

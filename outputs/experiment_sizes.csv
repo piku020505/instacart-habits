@@ -1,0 +1,4 @@
+metric,baseline_pct,lift_pts,users_per_arm
+Second order within 7 days,32.58,2,8739
+Second order within 7 days,32.58,3,3910
+Second order within 7 days,32.58,5,1425

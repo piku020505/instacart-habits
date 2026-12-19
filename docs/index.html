@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning early grocery orders into a weekly habit</title>
+<style>
+  :root { color-scheme: light; --bg: #f3f7f4; --card: #fff; --ink: #14201a; --ink2: #5a6b61; --line: #dbe5de; --grid: #e9efeb;
+          --g: #008a17; --t: #00b894; --t-soft: #c9efe5; --muted: #c2cbc5; --chip: #e7f1ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #111714; --card: #18201b; --ink: #e9f1ec; --ink2: #9aaba1; --line: #2a362f; --grid: #222c26;
+            --g: #0aac23; --t: #00a888; --t-soft: #1d3b33; --muted: #4a5850; --chip: #1f2a24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", -apple-system, Roboto, Helvetica, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 44px 24px 80px; }
+  .pill { display: inline-block; background: var(--chip); color: var(--g); font-weight: 600; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 14px 0 12px; max-width: 800px; letter-spacing: -.015em; }
+  h2 { font-size: 23px; margin: 0 0 4px; }
+  .lede { color: var(--ink2); font-size: 18px; max-width: 760px; margin: 0; }
+  .journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 30px 0 10px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -11px; left: 14px; background: var(--g); color: #fff;
+                  width: 22px; height: 22px; border-radius: 50%; font: 700 12px/22px sans-serif; text-align: center; }
+  .step b { display: block; font-size: 15px; margin-top: 4px; }
+  .step span { color: var(--ink2); font-size: 13.5px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 22px; position: relative; }
+  .sub { color: var(--ink2); margin: 0 0 14px; max-width: 760px; }
+  .big { font-size: 42px; font-weight: 700; color: var(--g); line-height: 1; }
+  .stat { display: flex; gap: 28px; flex-wrap: wrap; margin: 8px 0 18px; }
+  .stat div small { display: block; color: var(--ink2); font-size: 13.5px; max-width: 220px; margin-top: 6px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--g); color: #fff; border-color: var(--g); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; padding: 7px 10px; border-radius: 6px; opacity: 0; line-height: 1.45; z-index: 5; }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+  select, input[type=range] { width: 100%; }
+  select { font: inherit; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  input[type=range] { accent-color: var(--g); }
+  .callout { background: var(--chip); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+  .callout .n { font-size: 30px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  td, th { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--ink2); font-weight: 500; font-size: 13px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  label { font-size: 14px; color: var(--ink2); display: block; margin: 12px 0 4px; }
+  .seg { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px; gap: 2px; }
+  .seg div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 600; }
+  ul li { margin: 5px 0; }
+  a { color: var(--g); }
+  footer { margin-top: 40px; color: var(--ink2); font-size: 13.5px; }
+  @media (max-width: 760px) { .journey, .two { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } h1 { font-size: 29px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">Growth &amp; CRM case · Instacart 2017 data</span>
+  <h1>Turning early grocery orders into a weekly habit</h1>
+  <p class="lede">3.4M orders from 206,209 shoppers. What should a lifecycle program focus on, and when should it send? Four plays, each backed by the data and each with a test to prove it.</p>
+  <div class="journey">
+    <div class="step"><b>Second order within 7 days</b><span>The strongest early signal of a weekly regular</span></div>
+    <div class="step"><b>Personal reminder timers</b><span>Hit the repurchase window 1.6 times as often</span></div>
+    <div class="step"><b>Respect each person's rhythm</b><span>16% shop monthly or less</span></div>
+    <div class="step"><b>Send before the peak</b><span>57% of orders land between 10am and 4pm</span></div>
+  </div>
+
+  <section id="s1">
+    <h2>1. The second order is the moment that matters</h2>
+    <p class="sub">The share of users who became weekly regulars (a median gap of 7 days or less from their 4th order on), split by four early signals. Pick a signal to compare.</p>
+    <div class="stat" id="stat1"></div>
+    <div class="tabs" id="tabs1"></div>
+    <svg id="sig" width="100%" viewBox="0 0 940 300" role="img" aria-label="Weekly regular rate by early signal"></svg>
+    <div class="tip" id="tip1"></div>
+    <p class="sub" style="margin-top:8px">This is correlation. Some people are weekly shoppers from day one, so the nudge needs a test. Size it below.</p>
+    <div class="two">
+      <div>
+        <label for="base">Baseline: share of new users with a second order within 7 days</label>
+        <input type="range" id="base" min="10" max="60" step="any"><div id="baseV" style="font-weight:600"></div>
+        <label for="lift">Smallest lift worth detecting</label>
+        <input type="range" id="lift" min="1" max="10" step="0.5" value="3"><div id="liftV" style="font-weight:600"></div>
+      </div>
+      <div class="callout"><div style="color:var(--ink2);font-size:14px">Users needed per arm (80% power, 5% significance)</div><div class="n" id="ss"></div><div id="ssNote" style="color:var(--ink2);font-size:13.5px"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Time reminders to each shopper, not to the product</h2>
+    <p class="sub">Pick a staple to see how long people take to buy it again. Tested on 1.57M real repurchases, a timer based on the user's own last three gaps lands within 3 days far more often than one timer for everyone.</p>
+    <div class="two">
+      <div>
+        <label for="prod">Product</label><select id="prod"></select>
+        <svg id="range" width="100%" viewBox="0 0 460 110" role="img" aria-label="Repurchase interval for the chosen product"></svg>
+        <div id="prodNote" class="sub" style="font-size:14px"></div>
+      </div>
+      <div><table id="timers"></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Match message frequency to each person's rhythm</h2>
+    <p class="sub">Users grouped by their median gap between orders from the 4th order on. Sending weekly reminders to a monthly shopper burns attention.</p>
+    <div class="seg" id="seg"></div>
+    <div id="segLegend" style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2)"></div>
+  </section>
+
+  <section id="s4">
+    <h2>4. Send shortly before people shop</h2>
+    <p class="sub">Share of all orders by weekday and hour. Hover a cell. Instacart didn't publish which weekday is day 0.</p>
+    <svg id="heat" width="100%" viewBox="0 0 940 230" role="img" aria-label="Orders by weekday and hour"></svg>
+    <div class="tip" id="tip4"></div>
+  </section>
+
+  <section>
+    <h2>Limits</h2>
+    <ul>
+      <li>Only users with 4 or more orders are in the data, so this is about how often retained shoppers order, not about first-order churn.</li>
+      <li>Gaps over 30 days are recorded as 30, so the long cycles (garlic, carrots) are understated.</li>
+      <li>There are no dates, prices or marketing data. The cost and return of each play have to come from the tests.</li>
+    </ul>
+  </section>
+  <footer>Data: Instacart Online Grocery Shopping Dataset 2017. Code, memo and every table: <a href="https://github.com/piku020505/instacart-habits">github.com/piku020505/instacart-habits</a>. By Pravin Kumar Mahato.</footer>
+</div>
+<script>
+const D = {"summary":{"users":206209,"orders":3421083,"prior_items":32434489,"weekly_regular_pct":26.23,"second_order_within_7_pct":32.58,"weekly_if_second_within_7_pct":46.36,"weekly_if_second_30plus_pct":10.39,"ratio_fast_vs_slow":4.46,"signal_spread_pts":{"first_basket_fresh_share":5.0,"first_basket_items":2.2,"gap_1_to_2":43.2,"second_basket_repeat_share":1.8},"intervals_at_30_cap_pct":25.16,"orders_10am_to_4pm_pct":57.39,"orders_day0_day1_pct":34.74,"busiest_hour":10},"signals":[{"signal":"gap_1_to_2","bucket":"0-3 days","users":21335,"weekly_pct":53.54,"low_pct":52.87,"high_pct":54.21},{"signal":"gap_1_to_2","bucket":"4-7 days","users":45838,"weekly_pct":43.02,"low_pct":42.57,"high_pct":43.47},{"signal":"gap_1_to_2","bucket":"8-14 days","users":47780,"weekly_pct":24.95,"low_pct":24.57,"high_pct":25.34},{"signal":"gap_1_to_2","bucket":"15-21 days","users":25712,"weekly_pct":15.29,"low_pct":14.85,"high_pct":15.73},{"signal":"gap_1_to_2","bucket":"22-29 days","users":17705,"weekly_pct":11.97,"low_pct":11.49,"high_pct":12.45},{"signal":"gap_1_to_2","bucket":"30+ days","users":47839,"weekly_pct":10.39,"low_pct":10.12,"high_pct":10.66},{"signal":"first_basket_items","bucket":"1-4","users":49987,"weekly_pct":25.06,"low_pct":24.68,"high_pct":25.44},{"signal":"first_basket_items","bucket":"5-8","users":54580,"weekly_pct":27.21,"low_pct":26.83,"high_pct":27.58},{"signal":"first_basket_items","bucket":"9-12","users":41196,"weekly_pct":26.45,"low_pct":26.02,"high_pct":26.88},{"signal":"first_basket_items","bucket":"13-20","users":41298,"weekly_pct":25.88,"low_pct":25.45,"high_pct":26.3},{"signal":"first_basket_items","bucket":"21+","users":19148,"weekly_pct":26.79,"low_pct":26.16,"high_pct":27.41},{"signal":"first_basket_fresh_share","bucket":"0-20%","users":48991,"weekly_pct":23.87,"low_pct":23.49,"high_pct":24.24},{"signal":"first_basket_fresh_share","bucket":"21-40%","users":48339,"weekly_pct":25.11,"low_pct":24.72,"high_pct":25.5},{"signal":"first_basket_fresh_share","bucket":"41-60%","users":55396,"weekly_pct":26.72,"low_pct":26.35,"high_pct":27.08},{"signal":"first_basket_fresh_share","bucket":"61-100%","users":53483,"weekly_pct":28.9,"low_pct":28.52,"high_pct":29.28},{"signal":"second_basket_repeat_share","bucket":"0%","users":49195,"weekly_pct":26.96,"low_pct":26.56,"high_pct":27.35},{"signal":"second_basket_repeat_share","bucket":"1-25%","users":63694,"weekly_pct":26.11,"low_pct":25.77,"high_pct":26.45},{"signal":"second_basket_repeat_share","bucket":"26-50%","users":59450,"weekly_pct":25.72,"low_pct":25.37,"high_pct":26.07},{"signal":"second_basket_repeat_share","bucket":"51-75%","users":19453,"weekly_pct":27.07,"low_pct":26.45,"high_pct":27.7},{"signal":"second_basket_repeat_share","bucket":"76-100%","users":14417,"weekly_pct":25.24,"low_pct":24.53,"high_pct":25.95}],"cadence":[{"cadence":"Weekly (7 days or less)","users":54086,"share_pct":26.23},{"cadence":"Every 1-2 weeks","users":60114,"share_pct":29.15},{"cadence":"Every 2-4 weeks","users":58998,"share_pct":28.61},{"cadence":"30+ days","users":33011,"share_pct":16.01}],"replenish":[{"product_id":13176,"p25_days":6.0,"median_days":10.0,"p75_days":21.0,"repurchases":315913,"product_name":"Bag of Organic Bananas"},{"product_id":27845,"p25_days":6.0,"median_days":10.0,"p75_days":21.0,"repurchases":114510,"product_name":"Organic Whole Milk"},{"product_id":24852,"p25_days":7.0,"median_days":11.0,"p75_days":23.0,"repurchases":398609,"product_name":"Banana"},{"product_id":27966,"p25_days":6.0,"median_days":11.0,"p75_days":23.0,"repurchases":105409,"product_name":"Organic Raspberries"},{"product_id":21137,"p25_days":7.0,"median_days":12.0,"p75_days":28.0,"repurchases":205845,"product_name":"Organic Strawberries"},{"product_id":8277,"p25_days":7.0,"median_days":12.0,"p75_days":26.0,"repurchases":62510,"product_name":"Apple Honeycrisp Organic"},{"product_id":47209,"p25_days":7.0,"median_days":12.0,"p75_days":27.0,"repurchases":170131,"product_name":"Organic Hass Avocado"},{"product_id":28204,"p25_days":7.0,"median_days":13.0,"p75_days":29.0,"repurchases":63811,"product_name":"Organic Fuji Apple"},{"product_id":45066,"p25_days":7.0,"median_days":13.0,"p75_days":30.0,"repurchases":57818,"product_name":"Honeycrisp Apple"},{"product_id":47766,"p25_days":7.0,"median_days":13.0,"p75_days":28.0,"repurchases":134044,"product_name":"Organic Avocado"},{"product_id":30391,"p25_days":7.0,"median_days":14.0,"p75_days":30.0,"repurchases":56051,"product_name":"Organic Cucumber"},{"product_id":16797,"p25_days":7.0,"median_days":14.0,"p75_days":30.0,"repurchases":99802,"product_name":"Strawberries"},{"product_id":49235,"p25_days":7.0,"median_days":14.0,"p75_days":28.0,"repurchases":59672,"product_name":"Organic Half & Half"},{"product_id":39275,"p25_days":7.0,"median_days":15.0,"p75_days":35.0,"repurchases":62922,"product_name":"Organic Blueberries"},{"product_id":4920,"p25_days":7.0,"median_days":15.0,"p75_days":32.0,"repurchases":55177,"product_name":"Seedless Red Grapes"},{"product_id":21903,"p25_days":8.0,"median_days":15.0,"p75_days":30.0,"repurchases":186884,"product_name":"Organic Baby Spinach"},{"product_id":40706,"p25_days":8.0,"median_days":17.0,"p75_days":37.0,"repurchases":55230,"product_name":"Organic Grape Tomatoes"},{"product_id":45007,"p25_days":8.0,"median_days":17.0,"p75_days":34.0,"repurchases":72165,"product_name":"Organic Zucchini"},{"product_id":47626,"p25_days":8.0,"median_days":17.0,"p75_days":34.0,"repurchases":106255,"product_name":"Large Lemon"},{"product_id":5876,"p25_days":8.0,"median_days":17.0,"p75_days":37.0,"repurchases":60536,"product_name":"Organic Lemon"},{"product_id":49683,"p25_days":8.0,"median_days":17.0,"p75_days":32.0,"repurchases":67313,"product_name":"Cucumber Kirby"},{"product_id":22935,"p25_days":8.0,"median_days":19.0,"p75_days":38.0,"repurchases":79072,"product_name":"Organic Yellow Onion"},{"product_id":26209,"p25_days":9.0,"median_days":20.0,"p75_days":41.0,"repurchases":95768,"product_name":"Limes"},{"product_id":42265,"p25_days":11.0,"median_days":22.0,"p75_days":41.0,"repurchases":50472,"product_name":"Organic Baby Carrots"},{"product_id":24964,"p25_days":12.0,"median_days":25.0,"p75_days":48.0,"repurchases":74663,"product_name":"Organic Garlic"}],"timers":[{"method":"Same timer for everyone (product median)","mean_abs_error_days":11.49,"median_abs_error_days":7.0,"within_3_days_pct":23.4,"repurchases_tested":1567950},{"method":"Personal timer (median of the user's last three gaps)","mean_abs_error_days":11.7,"median_abs_error_days":6.0,"within_3_days_pct":37.5,"repurchases_tested":1567950}],"timing":[[0.115,0.07,0.041,0.028,0.024,0.034,0.097,0.363,0.822,1.192,1.417,1.492,1.504,1.574,1.595,1.577,1.446,1.162,0.864,0.662,0.534,0.422,0.329,0.201],[0.107,0.054,0.032,0.022,0.024,0.047,0.157,0.484,0.997,1.517,1.627,1.508,1.376,1.366,1.367,1.356,1.308,1.075,0.847,0.647,0.476,0.349,0.263,0.164],[0.089,0.046,0.028,0.021,0.022,0.041,0.139,0.387,0.72,1.062,1.147,1.114,1.046,1.071,1.087,1.095,1.097,0.94,0.774,0.587,0.44,0.311,0.238,0.157],[0.086,0.044,0.028,0.019,0.021,0.04,0.133,0.362,0.659,0.944,1.054,1.029,0.978,0.998,1.016,1.052,1.031,0.888,0.731,0.563,0.403,0.3,0.241,0.151],[0.077,0.044,0.026,0.02,0.021,0.039,0.129,0.365,0.638,0.918,1.024,0.99,0.943,0.957,0.983,1.0,0.997,0.859,0.714,0.566,0.415,0.316,0.258,0.165],[0.093,0.049,0.03,0.025,0.027,0.046,0.142,0.393,0.702,1.001,1.12,1.108,1.044,1.061,1.093,1.096,1.048,0.876,0.711,0.548,0.389,0.278,0.219,0.154],[0.097,0.056,0.036,0.025,0.023,0.033,0.095,0.331,0.671,0.901,1.042,1.081,1.085,1.098,1.133,1.114,1.04,0.888,0.706,0.536,0.392,0.307,0.249,0.178]]}, S = D.summary, NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f0 = n => Math.round(n).toLocaleString("en-US"), f1 = n => (Math.round(n * 10) / 10).toLocaleString("en-US");
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function tx(p, x, y, s, a = {}) { const t = el("text", Object.assign({ x, y, fill: css("--ink2"), "font-size": 12.5 }, a), p); t.textContent = s; return t; }
+function tip(t, host, e, lines) { t.replaceChildren(); lines.forEach((l, i) => { const d = document.createElement("div"); d.textContent = l; if (!i) d.style.fontWeight = 600; t.appendChild(d); });
+  const r = host.getBoundingClientRect(); let x = e.clientX - r.left + 14; if (x + 240 > r.width) x -= 260; t.style.left = x + "px"; t.style.top = (e.clientY - r.top + 12) + "px"; t.style.opacity = 1; }
+
+// 1. signals
+(function () {
+  [[f0(S.weekly_if_second_within_7_pct) + "%", "became weekly regulars when the 2nd order came within 7 days"],
+   [f0(S.weekly_if_second_30plus_pct) + "%", "did when it took 30 days or more"],
+   [f1(S.ratio_fast_vs_slow) + "×", "difference. Basket content moves the rate by 5 points at most"]]
+  .forEach(([n, l]) => { const d = document.createElement("div"); const b = document.createElement("div"); b.className = "big"; b.textContent = n;
+    const s = document.createElement("small"); s.textContent = l; d.append(b, s); document.getElementById("stat1").appendChild(d); });
+  const names = { gap_1_to_2: "Days from 1st to 2nd order", first_basket_items: "Items in 1st basket", first_basket_fresh_share: "Fresh share of 1st basket", second_basket_repeat_share: "2nd basket repeats 1st" };
+  const svg = document.getElementById("sig"), host = document.getElementById("s1"), t = document.getElementById("tip1"), tabs = document.getElementById("tabs1");
+  let cur = "gap_1_to_2";
+  Object.entries(names).forEach(([k, v]) => { const b = document.createElement("button"); b.className = "tab"; b.textContent = v; b.setAttribute("aria-pressed", k === cur);
+    b.addEventListener("click", () => { cur = k; [...tabs.children].forEach(c => c.setAttribute("aria-pressed", c === b)); draw(); }); tabs.appendChild(b); });
+  function draw() {
+    svg.replaceChildren();
+    const rows = D.signals.filter(r => r.signal === cur), W = 940, H = 300, L = 44, B = 34, T = 14, y = v => H - B - v / 60 * (H - T - B);
+    [0, 20, 40, 60].forEach(v => { el("line", { x1: L, x2: W, y1: y(v), y2: y(v), stroke: css("--grid") }, svg); tx(svg, L - 8, y(v) + 4, v + "%", { "text-anchor": "end" }); });
+    el("line", { x1: L, x2: W, y1: y(S.weekly_regular_pct), y2: y(S.weekly_regular_pct), stroke: css("--ink2"), "stroke-dasharray": "4 4" }, svg);
+    tx(svg, W - 4, y(S.weekly_regular_pct) - 6, `All users: ${f0(S.weekly_regular_pct)}%`, { "text-anchor": "end", "font-size": 12 });
+    const bw = (W - L) / rows.length;
+    rows.forEach((r, i) => {
+      const x = L + i * bw + bw * 0.2, w = bw * 0.6, h = y(0) - y(r.weekly_pct);
+      el("path", { d: `M${x},${y(0)}v-${h - 4}a4,4 0 0 1 4,-4h${w - 8}a4,4 0 0 1 4,4v${h - 4}z`, fill: cur === "gap_1_to_2" ? css("--g") : css("--t") }, svg);
+      tx(svg, x + w / 2, y(r.weekly_pct) - 8, f0(r.weekly_pct) + "%", { "text-anchor": "middle", fill: css("--ink"), "font-weight": 600 });
+      tx(svg, x + w / 2, H - 12, r.bucket, { "text-anchor": "middle", fill: css("--ink") });
+      const hit = el("rect", { x: L + i * bw, y: T, width: bw, height: H - T, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => tip(t, host, e, [r.bucket, `${f0(r.users)} users`, `${f1(r.weekly_pct)}% became weekly regulars`, `95% range ${f1(r.low_pct)}% to ${f1(r.high_pct)}%`]));
+      hit.addEventListener("mouseleave", () => t.style.opacity = 0);
+    });
+  }
+  draw();
+  // sample size
+  const base = document.getElementById("base"), lift = document.getElementById("lift");
+  const g = D.signals.filter(r => r.signal === "gap_1_to_2"), today = 100 * g.slice(0, 2).reduce((a, r) => a + r.users, 0) / g.reduce((a, r) => a + r.users, 0);
+  base.value = today;
+  function ss() { const p1 = +base.value / 100, p2 = p1 + (+lift.value) / 100, z = 1.96 + 0.84;
+    const n = Math.ceil(z * z * (p1 * (1 - p1) + p2 * (1 - p2)) / ((p2 - p1) ** 2));
+    document.getElementById("baseV").textContent = f1(+base.value) + "%" + (Math.abs(+base.value - today) < 0.05 ? " (today's rate in this data)" : "");
+    document.getElementById("liftV").textContent = "+" + lift.value + " points";
+    document.getElementById("ss").textContent = f0(n);
+    document.getElementById("ssNote").textContent = `${f0(2 * n)} new users in total, split between the nudge and a holdout.`; }
+  base.addEventListener("input", ss); lift.addEventListener("input", ss); ss();
+})();
+
+// 2. replenishment
+(function () {
+  const sel = document.getElementById("prod"), svg = document.getElementById("range");
+  D.replenish.forEach((r, i) => { const o = document.createElement("option"); o.value = i; o.textContent = r.product_name; sel.appendChild(o); });
+  function draw() {
+    const r = D.replenish[+sel.value]; svg.replaceChildren();
+    const x = v => 20 + v / 50 * 420;
+    [0, 10, 20, 30, 40, 50].forEach(v => { el("line", { x1: x(v), x2: x(v), y1: 20, y2: 74, stroke: css("--grid") }, svg); tx(svg, x(v), 92, v + "d", { "text-anchor": "middle", "font-size": 12 }); });
+    el("rect", { x: x(r.p25_days), y: 38, width: x(r.p75_days) - x(r.p25_days), height: 18, rx: 9, fill: css("--t-soft") }, svg);
+    el("circle", { cx: x(r.median_days), cy: 47, r: 8, fill: css("--t"), stroke: css("--card"), "stroke-width": 2 }, svg);
+    tx(svg, x(r.median_days), 26, `median ${r.median_days} days`, { "text-anchor": "middle", fill: css("--ink"), "font-weight": 600 });
+    document.getElementById("prodNote").textContent = `Half of all repurchases happen between day ${r.p25_days} and day ${r.p75_days} (${f0(r.repurchases)} repurchases). That spread is why one timer for everyone misses so often.`;
+  }
+  sel.addEventListener("change", draw); draw();
+  const t = document.getElementById("timers");
+  t.innerHTML = "<tr><th>Timer</th><th class='n'>Within 3 days</th><th class='n'>Median miss</th></tr>";
+  D.timers.forEach(r => { const tr = document.createElement("tr"); [r.method, f1(r.within_3_days_pct) + "%", f0(r.median_abs_error_days) + " days"].forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i) td.className = "n"; if (i === 1 && r.method.startsWith("Personal")) td.style.fontWeight = 700; tr.appendChild(td); }); t.appendChild(tr); });
+})();
+
+// 3. cadence
+(function () {
+  const cols = ["#00664f", "#00a888", "#6fd3bd", "#b9c4be"], seg = document.getElementById("seg"), lg = document.getElementById("segLegend");
+  D.cadence.forEach((c, i) => { const d = document.createElement("div"); d.style.flex = c.share_pct; d.style.background = cols[i]; d.textContent = f0(c.share_pct) + "%"; if (i === 3) d.style.color = "#14201a"; seg.appendChild(d);
+    const l = document.createElement("span"); const sw = document.createElement("span"); sw.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;background:${cols[i]};margin-right:6px`;
+    l.append(sw, document.createTextNode(`${c.cadence}: ${f0(c.users)} users`)); lg.appendChild(l); });
+})();
+
+// 4. heatmap
+(function () {
+  const svg = document.getElementById("heat"), host = document.getElementById("s4"), t = document.getElementById("tip4");
+  const L = 56, T = 6, cw = (940 - L) / 24, ch = 28, max = Math.max(...D.timing.flat());
+  const mix = v => { const a = v / max; return `color-mix(in srgb, ${css("--t")} ${Math.round(a * 100)}%, ${css("--card")})`; };
+  D.timing.forEach((row, d) => { tx(svg, L - 8, T + d * ch + 19, "Day " + d, { "text-anchor": "end" });
+    row.forEach((v, h) => { const r = el("rect", { x: L + h * cw + 1, y: T + d * ch + 1, width: cw - 2, height: ch - 2, rx: 3, fill: mix(v) }, svg);
+      r.addEventListener("mousemove", e => tip(t, host, e, [`Day ${d}, ${h}:00`, `${v.toFixed(2)}% of all orders`]));
+      r.addEventListener("mouseleave", () => t.style.opacity = 0); }); });
+  for (let h = 0; h < 24; h += 2) tx(svg, L + h * cw + cw / 2, T + 7 * ch + 18, h + ":00", { "text-anchor": "middle", "font-size": 11 });
+})();
+</script>
+</body>
+</html>
