@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turning early grocery orders into a weekly habit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><!--/skin-fonts-->
+
+
 <meta name="description" content="Growth and CRM case on 3.4M Instacart orders: a second order within 7 days means 46% become weekly regulars, against 10%.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Turning early grocery orders into a weekly habit">
@@ -62,102 +65,131 @@
   @media (max-width: 760px) { .journey, .two { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } h1 { font-size: 29px; } }
 
 
-  /* ---- case hero + nav (tools/hero.py) ---- */
-  .x { --x-bg:var(--bg); --x-ink:var(--ink); --x-ink2:var(--ink2); --x-acc:var(--g); --x-acc2:var(--t); --x-line:var(--line);
-       --x-card:var(--card); --x-muted:var(--muted); --x-glow:rgba(0,138,23,.16); }
-  .xnav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 10px 20px;
-          background: color-mix(in srgb, var(--x-bg) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-          border-bottom: 1px solid var(--x-line); font: 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .xnav .brand { font-weight: 700; color: var(--x-ink); white-space: nowrap; text-decoration: none; }
-  .xnav .brand span { color: var(--x-ink2); font-weight: 400; }
+
+
+  /* ==== skin (tools/skins.py) ==== */
+  html { scroll-behavior: smooth; } #evidence { scroll-margin-top: 64px; }
+  .xnav { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 14px; padding: 10px 18px; }
+  .xnav .brand { font-weight: 800; white-space: nowrap; text-decoration: none; color: inherit; }
   .xnav .cases { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
-  .xnav .cases a { white-space: nowrap; text-decoration: none; color: var(--x-ink2); padding: 7px 12px; border-radius: 999px;
-                   border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s; }
-  .xnav .cases a:hover { color: var(--x-ink); border-color: var(--x-line); }
-  .xnav .cases a[aria-current] { color: var(--x-bg); background: var(--x-ink); }
-  .xnav .cases a small { opacity: .65; margin-left: 4px; }
-  .xbar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--x-acc);
-          transform-origin: 0 50%; transform: scaleX(0); }
-  .xhero { position: relative; overflow: hidden; min-height: calc(100vh - 50px); display: flex; flex-direction: column;
-           justify-content: center; padding: 56px 24px 72px; border-bottom: 1px solid var(--x-line); }
-  .xhero::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
-           background: radial-gradient(closest-side, var(--x-glow), transparent); pointer-events: none; animation: xdrift 14s ease-in-out infinite alternate; }
-  @keyframes xdrift { to { transform: translate(-12%, 10%) scale(1.1); } }
-  .xhero-in { position: relative; max-width: 1120px; width: 100%; margin: 0 auto; display: grid;
-              grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-  .xk { font: 600 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--x-acc); }
-  .xt { font-family: "Segoe UI", -apple-system, Roboto, Helvetica, sans-serif; font-size: clamp(34px, 5.2vw, 62px); line-height: 1.04; letter-spacing: -.02em; margin: 18px 0 20px;
-        font-weight: 700; color: var(--x-ink); }
-  .xt em { font-style: normal; color: var(--x-acc); }
-  .xs { font-size: 17.5px; line-height: 1.6; color: var(--x-ink2); max-width: 560px; margin: 0; }
-  .xcta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
-  .xcta a { text-decoration: none; font: 600 14.5px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 13px 18px; border-radius: 10px;
-            border: 1px solid var(--x-line); color: var(--x-ink); background: var(--x-card); transition: transform .15s, border-color .15s; }
-  .xcta a:hover { transform: translateY(-2px); border-color: var(--x-acc); }
-  .xcta a.p { background: var(--x-acc); border-color: var(--x-acc); color: #fff; }
-  .xviz { position: relative; background: var(--x-card); border: 1px solid var(--x-line); border-radius: 18px; padding: 26px;
-          box-shadow: 0 30px 80px -40px var(--x-glow); }
-  .xviz h3 { margin: 0 0 4px; font: 600 12.5px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--x-ink2); }
-  .xbig { font-family: "Segoe UI", -apple-system, Roboto, Helvetica, sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 76px); line-height: 1; color: var(--x-ink); font-variant-numeric: tabular-nums; }
-  .xbig small { font-size: .42em; color: var(--x-ink2); font-weight: 500; }
-  .xcap { font-size: 14px; color: var(--x-ink2); margin-top: 8px; line-height: 1.45; }
-  .xrow + .xrow { margin-top: 22px; padding-top: 20px; border-top: 1px dashed var(--x-line); }
-  .xdots { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-top: 12px; }
-  .xdots i { aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--x-muted); opacity: 0; transform: scale(.2);
-             transition: opacity .35s, transform .45s cubic-bezier(.3,1.6,.5,1); }
-  .xdots i.on { opacity: 1; transform: scale(1); }
-  .xdots i.hit { background: var(--x-acc); border-color: var(--x-acc); box-shadow: 0 0 0 6px var(--x-glow); }
-  .xwaf { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 12px; }
-  .xwaf i { aspect-ratio: 1; border-radius: 3px; background: var(--x-line); transition: background .25s, transform .25s; }
-  .xwaf i.on { background: var(--x-acc); transform: scale(1.06); }
-  .xpair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .xrings { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
-  .xrings svg { width: 100%; height: auto; display: block; }
-  .xrings .lab { text-align: center; font-size: 14px; color: var(--x-ink2); margin-top: 6px; line-height: 1.4; }
-  .xmult { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--x-glow); color: var(--x-ink); font-size: 15px; }
-  .xmult b { font-size: 22px; color: var(--x-acc); }
-  .xslope { display: grid; grid-template-columns: 150px 1fr 54px; gap: 6px 12px; align-items: center; margin-top: 12px; font-size: 14px; }
-  .xslope .nm { color: var(--x-ink); }
-  .xslope .tr { position: relative; height: 12px; border-radius: 6px; background: var(--x-line); overflow: hidden; }
-  .xslope .tr b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--x-muted); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
-  .xslope .tr b.hot { background: var(--x-acc2); }
-  .xslope .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--x-ink); }
-  .xper { display: flex; gap: 8px; margin-top: 14px; }
-  .xper button { font: 600 13px system-ui, sans-serif; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--x-line);
-                 background: transparent; color: var(--x-ink2); cursor: pointer; }
-  .xper button[aria-pressed="true"] { background: var(--x-ink); color: var(--x-bg); border-color: var(--x-ink); }
-  .xscroll { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); font: 12px ui-monospace, Menlo, monospace;
-             letter-spacing: .14em; color: var(--x-ink2); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .xscroll::after { content: ""; width: 1px; height: 34px; background: linear-gradient(var(--x-ink2), transparent); animation: xpulse 1.8s ease-in-out infinite; }
-  @keyframes xpulse { 0%,100% { opacity: .3; transform: scaleY(.6); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
-  .xin > * { opacity: 0; transform: translateY(18px); animation: xup .8s cubic-bezier(.2,.8,.2,1) forwards; }
-  .xin > *:nth-child(2) { animation-delay: .08s; } .xin > *:nth-child(3) { animation-delay: .16s; } .xin > *:nth-child(4) { animation-delay: .24s; }
-  @keyframes xup { to { opacity: 1; transform: none; } }
-  .x-rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .xnav .cases::-webkit-scrollbar { display: none; }
+  .xnav .cases a { white-space: nowrap; text-decoration: none; color: inherit; padding: 7px 12px; border-radius: 999px; opacity: .78; }
+  .xnav .cases a:hover { opacity: 1; }
+  .xnav .cases a[aria-current] { opacity: 1; }
+  .xnav .cases a small { opacity: .7; margin-left: 5px; font-weight: 400; }
+  .xbar { position: absolute; left: 0; bottom: -2px; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); }
+  .xhero { position: relative; overflow: hidden; }
+  .xcta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .xcta a { text-decoration: none; display: inline-block; transition: transform .15s; }
+  .xcta a:hover { transform: translateY(-3px) rotate(-1deg); }
+  .x-rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
   .x-rv.x-on { opacity: 1; transform: none; }
-  html { scroll-behavior: smooth; } #evidence { scroll-margin-top: 56px; }
-  @media (max-width: 860px) { .xhero-in { grid-template-columns: 1fr; gap: 32px; } .xhero { min-height: auto; padding-top: 40px; }
-    .xnav .brand span { display: none; } .xscroll { display: none; } .xslope { grid-template-columns: 110px 1fr 46px; } }
-  @media (prefers-reduced-motion: reduce) { .xhero::before, .xscroll::after { animation: none; }
-    .xin > *, .x-rv { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
-    .xdots i { opacity: 1; transform: none; transition: none; } }
-  @media print { .xnav, .xscroll { display: none; } .x-rv { opacity: 1; transform: none; } }
+  .xpop { opacity: 0; transform: translateY(16px) scale(.96); animation: xpop .7s cubic-bezier(.2,1.3,.4,1) forwards; }
+  @keyframes xpop { to { opacity: 1; transform: none; } }
+  @media (max-width: 860px) { .xnav .brand { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
+    .x-rv, .xpop { opacity: 1 !important; transform: none !important; } }
+  @media print { .xnav { display: none; } .x-rv { opacity: 1; transform: none; } }
+
+  :root, :root:root { color-scheme: light; --bg: #f4ecdc; --card: #fffaf0; --ink: #221d2b; --ink2: #5e566a; --line: #2a2433; --grid: #ece3d2;
+    --g: #008a17; --t: #00b894; --t-soft: #c9efe5; --muted: #cfc6b4; --chip: #efe6d4; }
+  @media (prefers-color-scheme: dark) { :root, :root:root { color-scheme: light; --bg: #f4ecdc; --card: #fffaf0; --ink: #221d2b; --ink2: #5e566a; --line: #2a2433;
+    --grid: #ece3d2; --g: #008a17; --t: #00b894; --t-soft: #c9efe5; --muted: #cfc6b4; --chip: #efe6d4; } }
+  body { background: #f4ecdc url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); font-family: Poppins, system-ui, sans-serif; }
+  h2 { font-family: Shrikhand, Georgia, serif !important; font-weight: 400 !important; font-size: 28px !important; color: #2a2433; }
+  section { border: 2.5px solid #2a2433 !important; border-radius: 28px !important; box-shadow: 0 8px 0 #2a2433 !important; background: #fffaf0 !important; }
+  .xnav { background: #221d2b; color: #f4ecdc; font: 600 13.5px Poppins, sans-serif; }
+  .xnav .cases a[aria-current] { background: #f4ecdc; color: #221d2b; }
+  .xbar { background: linear-gradient(90deg, #f05d8c, #f6a33b, #f7d14c, #8e7cf0, #4f9be8); }
+  .ih { background: #221d2b; color: #f4ecdc; padding: 0; }
+  .ih-sky { position: relative; min-height: 640px; padding: 60px 24px 120px; overflow: hidden; }
+  .ih-sky svg.rib { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rib path { fill: none; stroke-linecap: round; stroke-dasharray: 3200; stroke-dashoffset: 3200; animation: draw 3.2s cubic-bezier(.4,0,.2,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .ih-c { position: relative; max-width: 980px; margin: 0 auto; text-align: center; }
+  .ih-k { display: inline-block; background: rgba(34,29,43,.86); padding: 6px 14px; border-radius: 999px; font: 600 14px Poppins, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #f7d14c; }
+  .ih h1 { font: 400 clamp(64px, 11vw, 150px)/.9 Shrikhand, Georgia, serif; margin: 14px 0 6px; color: #fbf1dd;
+    text-shadow: 4px 4px 0 #f05d8c, 8px 8px 0 #f6a33b, 12px 12px 0 #8e7cf0; }
+  .ih h1 small { display: block; font-size: .36em; text-shadow: 3px 3px 0 #f05d8c; margin-top: 10px; }
+  .ih .sub { font-size: 18px; line-height: 1.6; max-width: 660px; margin: 26px auto 0; color: #f4ecdc; background: rgba(34,29,43,.86); padding: 14px 20px; border-radius: 18px; }
+  .ih .xcta { justify-content: center; }
+  .ih .xcta a { font: 600 15px Poppins, sans-serif; padding: 12px 22px; border-radius: 999px; background: #fbf1dd; color: #221d2b; border: 2.5px solid #221d2b; box-shadow: 0 5px 0 #f05d8c; }
+  .ih .xcta a.c1 { background: #f7d14c; }
+  .moon { position: absolute; left: 7%; top: 70px; } .daisy { position: absolute; right: 6%; top: 260px; animation: sway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes sway { 50% { transform: rotate(6deg); } }
+  .spark { position: absolute; color: #f7d14c; font-size: 22px; animation: tw 2.4s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity: .2; transform: scale(.6) rotate(45deg); } }
+  .ih-land { background: #f4ecdc url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); color: #221d2b; border-radius: 50% 50% 0 0 / 80px 80px 0 0; margin-top: -90px; position: relative; padding: 70px 24px 60px; }
+  .ih-land h2 { text-align: center; font-size: clamp(34px, 5vw, 56px) !important; margin: 0 0 6px; }
+  .ih-land > p { text-align: center; color: #5e566a; margin: 0 auto 28px; max-width: 620px; }
+  .tix { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
+  .tix div { background: #fffaf0; border: 2.5px solid #221d2b; border-radius: 18px; padding: 16px 26px 14px; text-align: center; min-width: 240px; position: relative; box-shadow: 0 6px 0 #221d2b; }
+  .tix div::before, .tix div::after { content: ""; position: absolute; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: #f4ecdc; border: 2.5px solid #221d2b; border-radius: 50%; }
+  .tix div::before { left: -12px; clip-path: inset(0 0 0 50%); } .tix div::after { right: -12px; clip-path: inset(0 50% 0 0); }
+  .tix b { display: block; font: 400 56px/1 Shrikhand, serif; } .tix .a b { color: #008a17; } .tix .b b { color: #9a8f80; }
+  .tix span { font-size: 14px; color: #5e566a; }
+  .mach { max-width: 1100px; margin: 0 auto; position: relative; }
+  .mach svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .pipe { fill: none; stroke: #221d2b; stroke-width: 18; stroke-linecap: round; } .pipe2 { fill: none; stroke: #fffaf0; stroke-width: 11; stroke-linecap: round; }
+  .flow { fill: none; stroke: #f6a33b; stroke-width: 5; stroke-dasharray: 2 22; stroke-linecap: round; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+  .st { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .st div { background: #fffaf0; border: 2.5px solid #221d2b; border-radius: 22px; padding: 18px; box-shadow: 0 6px 0 #221d2b; }
+  .st i { font: 400 34px/1 Shrikhand, serif; font-style: normal; display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    border: 2.5px solid #221d2b; margin-bottom: 10px; }
+  .st div:nth-child(1) i { background: #f05d8c; } .st div:nth-child(2) i { background: #f6a33b; } .st div:nth-child(3) i { background: #8e7cf0; } .st div:nth-child(4) i { background: #4f9be8; }
+  .st b { display: block; font-size: 16px; margin-bottom: 4px; } .st span { font-size: 14px; color: #5e566a; line-height: 1.45; display: block; }
+  @media (max-width: 860px) { .st { grid-template-columns: 1fr 1fr; } .daisy, .moon { transform: scale(.6); } .ih-sky { min-height: 560px; } }
+
+  .wrap > .pill, .wrap > h1, .wrap > .lede, .wrap > .journey { display: none !important; }
 </style>
 </head>
 <body>
-<nav class="xnav x" aria-label="Case studies"><a class="brand" href="https://github.com/piku020505">Case files <span>· Pravin Kumar Mahato</span></a><div class="cases"><a href="https://piku020505.github.io/bangalore-kitchen-gap/">Delivery kitchen<small>Founder's office</small></a><a href="https://piku020505.github.io/olist-late-deliveries/">Late deliveries<small>Strategy & ops</small></a><a href="https://piku020505.github.io/instacart-habits/" aria-current="page">Weekly habit<small>Growth & CRM</small></a><a href="https://piku020505.github.io/noisefit-review-roadmap/">Reviews to roadmap<small>Product</small></a></div><div class="xbar"></div></nav>
-<header class="xhero x" id="top">
-  <div class="xhero-in">
-    <div class="xin">
-      <div class="xk">Growth & CRM case · 3.4M Instacart orders</div>
-      <h1 class="xt">The <em>second order</em> decides<br>who becomes a regular.</h1>
-      <p class="xs">A second order within 7 days led to weekly regulars 4.5 times as often as one that took 30+ days. What's in the first basket moves the odds by 5 points at most.</p>
-      <div class="xcta"><a class="p" href="#evidence">See the evidence ↓</a><a href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Read the memo</a><a href="https://github.com/piku020505/instacart-habits">Code &amp; data</a></div>
+<!--skin--><nav class="xnav" aria-label="Case studies"><a class="brand" href="https://github.com/piku020505">CASE FILES · Pravin Kumar Mahato</a><div class="cases"><a href="https://piku020505.github.io/bangalore-kitchen-gap/">Delivery kitchen<small>Founder's office</small></a><a href="https://piku020505.github.io/olist-late-deliveries/">Late deliveries<small>Strategy & ops</small></a><a href="https://piku020505.github.io/instacart-habits/" aria-current="page">Weekly habit<small>Growth & CRM</small></a><a href="https://piku020505.github.io/noisefit-review-roadmap/">Reviews to roadmap<small>Product</small></a></div><div class="xbar"></div></nav>
+<header class="xhero ih" id="top">
+  <div class="ih-sky">
+    <svg class="rib" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-50 620 C 200 380, 380 700, 620 470 S 900 120, 1120 260 S 1350 120, 1460 40" stroke="#4f9be8" stroke-width="30"/>
+      <path d="M-50 590 C 200 350, 380 670, 620 440 S 900 90, 1120 230 S 1350 90, 1460 10" stroke="#8e7cf0" stroke-width="30" style="animation-delay:.12s"/>
+      <path d="M-50 560 C 200 320, 380 640, 620 410 S 900 60, 1120 200 S 1350 60, 1460 -20" stroke="#f05d8c" stroke-width="30" style="animation-delay:.24s"/>
+      <path d="M-50 530 C 200 290, 380 610, 620 380 S 900 30, 1120 170 S 1350 30, 1460 -50" stroke="#f6a33b" stroke-width="30" style="animation-delay:.36s"/>
+      <path d="M-50 500 C 200 260, 380 580, 620 350 S 900 0, 1120 140 S 1350 0, 1460 -80" stroke="#f7d14c" stroke-width="30" style="animation-delay:.48s"/>
+    </svg>
+    <svg class="moon" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" fill="#f7d14c" stroke="#221d2b" stroke-width="4"/>
+      <circle cx="40" cy="50" r="5" fill="#221d2b"/><circle cx="66" cy="50" r="5" fill="#221d2b"/><path d="M40 68 q14 12 28 0" fill="none" stroke="#221d2b" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="72" cy="28" r="6" fill="#e9bb35"/><circle cx="30" cy="78" r="4" fill="#e9bb35"/></svg>
+    <svg class="daisy" width="150" height="230" viewBox="0 0 150 230" aria-hidden="true"><path d="M75 120 V225" stroke="#3fae58" stroke-width="8"/>
+      <path d="M75 190 q-40 -10 -50 -40 q36 0 50 30z" fill="#3fae58" stroke="#221d2b" stroke-width="3"/>
+      <g stroke="#221d2b" stroke-width="3" fill="#fffaf0"><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(0 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(36 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(72 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(108 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(144 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(180 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(216 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(252 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(288 75 72)"/><ellipse cx="75" cy="40" rx="15" ry="32" transform="rotate(324 75 72)"/></g>
+      <circle cx="75" cy="72" r="24" fill="#f7d14c" stroke="#221d2b" stroke-width="3"/><circle cx="67" cy="68" r="3.5" fill="#221d2b"/><circle cx="83" cy="68" r="3.5" fill="#221d2b"/>
+      <path d="M66 79 q9 8 18 0" fill="none" stroke="#221d2b" stroke-width="3" stroke-linecap="round"/></svg>
+    <span class="spark" style="left:22%;top:40px">✦</span><span class="spark" style="left:78%;top:90px;animation-delay:.6s">✦</span>
+    <span class="spark" style="left:12%;top:300px;animation-delay:1.1s">✦</span><span class="spark" style="left:88%;top:470px;animation-delay:1.6s">✦</span>
+    <span class="spark" style="left:60%;top:30px;animation-delay:.3s;font-size:14px">✦</span>
+    <div class="ih-c xpop">
+      <div class="ih-k">Growth &amp; CRM case · 3.4M Instacart orders · 206,209 shoppers</div>
+      <h1>Pure Habit.<small>the second order decides it</small></h1>
+      <p class="sub">How do early grocery orders turn into a weekly habit, and when should a lifecycle program step in? The answer is a habit machine of four plays, each backed by the data and each with a test.</p>
+      <div class="xcta "><a class="c1" href="#evidence">See the evidence ↓</a><a class="c2" href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Read the memo</a><a class="c3" href="https://github.com/piku020505/instacart-habits">Code &amp; data</a></div>
     </div>
-    <div class="xviz" id="xviz" data-viz="instacart"></div>
   </div>
-  <a class="xscroll" href="#evidence">SCROLL</a>
+  <div class="ih-land">
+    <h2>The habit machine</h2>
+    <p>Users whose second order came within 7 days became weekly regulars far more often. What was in the first basket moved the odds by 5 points at most.</p>
+    <div class="tix"><div class="a"><b id="i-a">46.4%</b><span>became weekly regulars<br>when order 2 came within 7 days</span></div>
+      <div class="b"><b id="i-b">10.4%</b><span>became weekly regulars<br>when order 2 took 30+ days</span></div></div>
+    <div class="mach">
+      <svg viewBox="0 0 1100 200" preserveAspectRatio="none" aria-hidden="true"><path class="pipe" d="M60 100 H1040"/><path class="pipe2" d="M60 100 H1040"/><path class="flow" d="M60 100 H1040"/></svg>
+      <div class="st">
+        <div class="xpop" style="animation-delay:.2s"><i>1</i><b>Win the second order fast</b><span>A 2nd order within 7 days: 46.4% weekly regulars, against 10.4% after 30+ days. 32.6% get there today.</span></div>
+        <div class="xpop" style="animation-delay:.35s"><i>2</i><b>Personal reminder timers</b><span>Timed to each shopper's own history, 37.5% land within 3 days of the real repurchase, against 23.4% for one timer for all.</span></div>
+        <div class="xpop" style="animation-delay:.5s"><i>3</i><b>Respect each rhythm</b><span>26% shop weekly, 29% every 1-2 weeks, 29% every 2-4 weeks and 16% monthly or less. Cap messages to match.</span></div>
+        <div class="xpop" style="animation-delay:.65s"><i>4</i><b>Send before the peak</b><span>57% of orders land between 10am and 4pm, with 10am the busiest hour. Send shortly before.</span></div>
+      </div>
+    </div>
+  </div>
 </header>
+<!--/skin-->
 <div class="wrap" id="evidence">
   <span class="pill">Growth &amp; CRM case · Instacart 2017 data</span>
   <h1>Turning early grocery orders into a weekly habit</h1>
@@ -320,110 +352,43 @@ function tip(t, host, e, lines) { t.replaceChildren(); lines.forEach((l, i) => {
 </script>
 
 
+<!--skin-js-->
 <script>
-/* case hero, nav, progress and reveals (tools/hero.py) */
+/* skin: nav progress, reveals and hero (tools/skins.py) */
 (function () {
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.__x = { reduce: reduce,
+    later: function (fn, ms) { if (reduce) fn(); else setTimeout(fn, ms); },
+    count: function (el, to, dec, ms, suf) {
+      var f = function (v) { return v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (suf || ""); };
+      if (reduce) { el.textContent = f(to); return; }
+      var t0 = null; requestAnimationFrame(function st(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / ms);
+        el.textContent = f(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(st); }); },
+    svg: function (tag, attrs, parent) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; },
+    el: function (tag, cls, txt, parent) { var e = document.createElement(tag); if (cls) e.className = cls;
+      if (txt != null) e.textContent = txt; if (parent) parent.appendChild(e); return e; } };
   var bar = document.querySelector(".xbar");
-  function onScroll() {
-    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ")";
-  }
+  function onScroll() { var h = document.documentElement, m = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.transform = "scaleX(" + (m > 0 ? Math.min(1, h.scrollTop / m) : 0) + ")"; }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  function count(el, to, dec, ms, suffix) {
-    var fmt = function (v) { return v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (suffix || ""); };
-    if (reduce) { el.textContent = fmt(to); return; }
-    var t0 = null;
-    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(to * e); if (p < 1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-  }
-  function later(fn, ms) { if (reduce) fn(); else setTimeout(fn, ms); }
-  var V = document.getElementById("xviz"), kind = V && V.getAttribute("data-viz");
-
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-
-  if (kind === "bangalore") {
-    [["Kerala outlets delivering there", 30, 0], ["Roll outlets delivering there", 32, 1]].forEach(function (r, ri) {
-      var row = el("div", "xrow"); row.appendChild(el("h3", null, r[0]));
-      var big = el("div", "xbig"); var n = el("span", null, "0"); big.appendChild(n); big.appendChild(el("small", null, " of " + r[1] + " rated 4.0+"));
-      row.appendChild(big);
-      var g = el("div", "xdots"); var dots = [];
-      for (var i = 0; i < r[1]; i++) { var d = el("i"); d.title = i < r[2] ? "Rated 4.0+" : "Rated below 4.0 or not rated"; g.appendChild(d); dots.push(d); }
-      row.appendChild(g); V.appendChild(row);
-      dots.forEach(function (d, i) { later(function () { d.classList.add("on"); }, 250 + ri * 500 + i * 28); });
-      later(function () { for (var i = 0; i < r[2]; i++) dots[i].classList.add("hit"); n.textContent = r[2]; }, 1500 + ri * 500);
-    });
-    var tot = el("div", "xcap"); var c = el("b", null, "0"); tot.appendChild(c);
-    tot.appendChild(document.createTextNode(" ratings collected by those 62 outlets. The demand is real; the quality isn't there."));
-    tot.style.marginTop = "18px"; V.appendChild(tot); later(function () { count(c, 6144, 0, 1600); }, 900);
-  }
-
-  if (kind === "olist") {
-    var wrap = el("div", "xpair");
-    [["All delivered orders", 6.8, 7, "arrived late"], ["All 1-2 star reviews", 32.5, 33, "came from late orders"]].forEach(function (r, ri) {
-      var col = el("div"); col.appendChild(el("h3", null, r[0]));
-      var big = el("div", "xbig"); var n = el("span", null, "0.0%"); big.appendChild(n); col.appendChild(big);
-      col.appendChild(el("div", "xcap", r[3]));
-      var w = el("div", "xwaf"); var cells = [];
-      for (var i = 0; i < 100; i++) { var c = el("i"); w.appendChild(c); cells.push(c); }
-      col.appendChild(w); wrap.appendChild(col);
-      later(function () { count(n, r[1], 1, 1400, "%"); for (var i = 0; i < r[2]; i++) (function (k) { later(function () { cells[k].classList.add("on"); }, k * 38); })(i); }, 300 + ri * 700);
-    });
-    V.appendChild(wrap);
-    var note = el("div", "xcap", "Each square is about 1% of the total. Median time with the carrier: 26.2 days for late orders, 7.0 for on-time ones.");
-    note.style.marginTop = "16px"; V.appendChild(note);
-  }
-
-  if (kind === "instacart") {
-    V.appendChild(el("h3", null, "Became weekly regulars, by when the 2nd order came"));
-    var rings = el("div", "xrings");
-    var NS = "http://www.w3.org/2000/svg", R = 54, C = 2 * Math.PI * R;
-    [["within 7 days", 46.36, "var(--x-acc)"], ["after 30+ days", 10.39, "var(--x-muted)"]].forEach(function (r, ri) {
-      var box = el("div"); var s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 140 140");
-      s.setAttribute("role", "img"); s.setAttribute("aria-label", r[1].toFixed(1) + "% became weekly regulars when the second order came " + r[0]);
-      var bg = document.createElementNS(NS, "circle"); bg.setAttribute("cx", 70); bg.setAttribute("cy", 70); bg.setAttribute("r", R);
-      bg.setAttribute("fill", "none"); bg.setAttribute("stroke", "var(--x-line)"); bg.setAttribute("stroke-width", 12); s.appendChild(bg);
-      var fg = document.createElementNS(NS, "circle"); fg.setAttribute("cx", 70); fg.setAttribute("cy", 70); fg.setAttribute("r", R);
-      fg.setAttribute("fill", "none"); fg.setAttribute("stroke", r[2]); fg.setAttribute("stroke-width", 12); fg.setAttribute("stroke-linecap", "round");
-      fg.setAttribute("transform", "rotate(-90 70 70)"); fg.style.strokeDasharray = C; fg.style.strokeDashoffset = C;
-      fg.style.transition = reduce ? "none" : "stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"; s.appendChild(fg);
-      var t = document.createElementNS(NS, "text"); t.setAttribute("x", 70); t.setAttribute("y", 80); t.setAttribute("text-anchor", "middle");
-      t.setAttribute("font-size", 24); t.setAttribute("font-weight", 700); t.setAttribute("fill", "var(--x-ink)"); t.textContent = "0%"; s.appendChild(t);
-      box.appendChild(s); box.appendChild(el("div", "lab", "2nd order " + r[0])); rings.appendChild(box);
-      later(function () { fg.style.strokeDashoffset = C * (1 - r[1] / 100); count(t, r[1], 1, 1600, "%"); }, 300 + ri * 400);
-    });
-    V.appendChild(rings);
-    var m = el("div", "xmult"); var mb = el("b", null, "4.5×"); m.appendChild(mb);
-    m.appendChild(document.createTextNode(" as likely to become a weekly regular. 32.6% of shoppers placed their 2nd order within 7 days."));
-    V.appendChild(m);
-  }
-
-  if (kind === "noisefit") {
-    V.appendChild(el("h3", null, "Share of 1-2 star reviews that mention..."));
-    var rows = [["Watch faces & paywall", 17, 57, true], ["Pairing & connection", 47, 27], ["Data not syncing", 29, 10], ["Notifications", 17, 4], ["Slow, crashes, blank screens", 15, 5]];
-    var grid = el("div", "xslope"), bars = [];
-    rows.forEach(function (r) { grid.appendChild(el("div", "nm", r[0])); var tr = el("div", "tr"); var b = el("b", r[3] ? "hot" : ""); b.style.width = "0%";
-      tr.appendChild(b); grid.appendChild(tr); var v = el("div", "v", "0%"); grid.appendChild(v); bars.push([b, v, r]); });
-    var per = el("div", "xper"); var b1 = el("button", null, "2021-22"), b2 = el("button", null, "Jul 2024 - Dec 2025");
-    per.appendChild(b1); per.appendChild(b2);
-    function show(k) { b1.setAttribute("aria-pressed", k === 1); b2.setAttribute("aria-pressed", k === 2);
-      bars.forEach(function (x) { var val = x[2][k]; x[0].style.width = val + "%"; x[1].textContent = val + "%"; }); }
-    b1.addEventListener("click", function () { auto = false; show(1); }); b2.addEventListener("click", function () { auto = false; show(2); });
-    V.appendChild(per); V.appendChild(grid);
-    var cap = el("div", "xcap", "Reliability complaints fell. Paywall complaints more than tripled. Tap a period to compare."); cap.style.marginTop = "14px"; V.appendChild(cap);
-    var auto = true; later(function () { show(1); }, 250); later(function () { if (auto) show(2); }, reduce ? 0 : 2200);
-  }
-
-  /* scroll reveals for the analysis below the hero */
-  var items = document.querySelectorAll(".wrap > *:not(script):not(style)");
-  if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("x-on"); io.unobserve(e.target); } }); },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
-    items.forEach(function (it) { it.classList.add("x-rv"); io.observe(it); });
-  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".wrap > *:not(script):not(style)");
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("x-on"); io.unobserve(e.target); } }); },
+        { rootMargin: "0px 0px -6% 0px", threshold: 0.03 });
+      items.forEach(function (it) { it.classList.add("x-rv"); io.observe(it); });
+    }
+  });
 })();
 </script>
+
+<script>
+(function () { var X = window.__x;
+  X.later(function () { var a = document.getElementById("i-a"), b = document.getElementById("i-b");
+    if (a) X.count(a, 46.4, 1, 1500, "%"); if (b) X.count(b, 10.4, 1, 1500, "%"); }, 400);
+})();
+</script>
+<!--/skin-js-->
 </body>
 </html>
