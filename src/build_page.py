@@ -1,4 +1,5 @@
-"""Builds docs/index.html from outputs/. Run after analysis.py."""
+"""Builds the Pages site from outputs/: docs/index.html (the 3D habit garden game and story)
+and docs/evidence.html (the full chart explorer). Run after analysis.py."""
 import json
 from pathlib import Path
 
@@ -17,10 +18,12 @@ def main():
         "timers": pd.read_csv(OUT / "personal_vs_generic_timer.csv").round(2).to_dict("records"),
         "timing": pd.read_csv(OUT / "order_timing_dow_hour.csv", index_col=0).round(3).values.tolist(),
     }
-    html = (ROOT / "src" / "page_template.html").read_text().replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
+    blob = json.dumps(data, separators=(",", ":"))
     (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "index.html").write_text(html)
-    print("wrote docs/index.html", len(html) // 1024, "KB")
+    for src, dst in (("game_template.html", "index.html"), ("page_template.html", "evidence.html")):
+        html = (ROOT / "src" / src).read_text().replace("/*DATA*/null", blob)
+        (ROOT / "docs" / dst).write_text(html)
+        print("wrote docs/" + dst, len(html) // 1024, "KB")
 
 
 if __name__ == "__main__":

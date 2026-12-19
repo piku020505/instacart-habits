@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning early grocery orders into a weekly habit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><!--/skin-fonts-->
+
+
+
+
+
+
+
+
+
+<meta name="description" content="Growth and CRM case on 3.4M Instacart orders: a second order within 7 days means 46% become weekly regulars, against 10%.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Turning early grocery orders into a weekly habit">
+<meta property="og:description" content="Growth and CRM case on 3.4M Instacart orders: a second order within 7 days means 46% become weekly regulars, against 10%.">
+<meta property="og:url" content="https://piku020505.github.io/instacart-habits/">
+<meta property="og:image" content="https://piku020505.github.io/instacart-habits/cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://piku020505.github.io/instacart-habits/cover.png">
+<style>
+  :root { color-scheme: light; --bg: #f3f7f4; --card: #fff; --ink: #14201a; --ink2: #5a6b61; --line: #dbe5de; --grid: #e9efeb;
+          --g: #008a17; --t: #00b894; --t-soft: #c9efe5; --muted: #c2cbc5; --chip: #e7f1ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #111714; --card: #18201b; --ink: #e9f1ec; --ink2: #9aaba1; --line: #2a362f; --grid: #222c26;
+            --g: #0aac23; --t: #00a888; --t-soft: #1d3b33; --muted: #4a5850; --chip: #1f2a24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", -apple-system, Roboto, Helvetica, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 44px 24px 80px; }
+  .pill { display: inline-block; background: var(--chip); color: var(--g); font-weight: 600; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 14px 0 12px; max-width: 800px; letter-spacing: -.015em; }
+  h2 { font-size: 23px; margin: 0 0 4px; }
+  .lede { color: var(--ink2); font-size: 18px; max-width: 760px; margin: 0; }
+  .journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 30px 0 10px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -11px; left: 14px; background: var(--g); color: #fff;
+                  width: 22px; height: 22px; border-radius: 50%; font: 700 12px/22px sans-serif; text-align: center; }
+  .step b { display: block; font-size: 15px; margin-top: 4px; }
+  .step span { color: var(--ink2); font-size: 13.5px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 22px; position: relative; }
+  .sub { color: var(--ink2); margin: 0 0 14px; max-width: 760px; }
+  .big { font-size: 42px; font-weight: 700; color: var(--g); line-height: 1; }
+  .stat { display: flex; gap: 28px; flex-wrap: wrap; margin: 8px 0 18px; }
+  .stat div small { display: block; color: var(--ink2); font-size: 13.5px; max-width: 220px; margin-top: 6px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--g); color: #fff; border-color: var(--g); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; padding: 7px 10px; border-radius: 6px; opacity: 0; line-height: 1.45; z-index: 5; }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+  select, input[type=range] { width: 100%; }
+  select { font: inherit; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  input[type=range] { accent-color: var(--g); }
+  .callout { background: var(--chip); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+  .callout .n { font-size: 30px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  td, th { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--ink2); font-weight: 500; font-size: 13px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  label { font-size: 14px; color: var(--ink2); display: block; margin: 12px 0 4px; }
+  .seg { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px; gap: 2px; }
+  .seg div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 600; }
+  ul li { margin: 5px 0; }
+  a { color: var(--g); }
+  footer { margin-top: 40px; color: var(--ink2); font-size: 13.5px; }
+  @media (max-width: 760px) { .journey, .two { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } h1 { font-size: 29px; } }
+
+
+
+
+
+
+
+
+
+
+
+  /* ==== skin (tools/skins.py) ==== */
+  html { scroll-behavior: smooth; } #evidence { scroll-margin-top: 64px; }
+  .xnav { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 14px; padding: 10px 18px; }
+  .xnav .brand { font-weight: 800; white-space: nowrap; text-decoration: none; color: inherit; }
+  .xnav .cases { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .xnav .cases::-webkit-scrollbar { display: none; }
+  .xnav .cases a { white-space: nowrap; text-decoration: none; color: inherit; padding: 7px 12px; border-radius: 999px; opacity: .78; }
+  .xnav .cases a:hover { opacity: 1; }
+  .xnav .cases a[aria-current] { opacity: 1; }
+  .xnav .cases a small { opacity: .7; margin-left: 5px; font-weight: 400; }
+  .xbar { position: absolute; left: 0; bottom: -2px; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); }
+  .xhero { position: relative; overflow: hidden; }
+  .xcta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .xcta a { text-decoration: none; display: inline-block; transition: transform .15s; }
+  .xcta a:hover { transform: translateY(-3px) rotate(-1deg); }
+  .x-rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .x-rv.x-on { opacity: 1; transform: none; }
+  .xpop { opacity: 0; transform: translateY(16px) scale(.96); animation: xpop .7s cubic-bezier(.2,1.3,.4,1) forwards; }
+  @keyframes xpop { to { opacity: 1; transform: none; } }
+  @media (max-width: 860px) { .xnav .brand { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
+    .x-rv, .xpop { opacity: 1 !important; transform: none !important; } }
+  @media print { .xnav { display: none; } .x-rv { opacity: 1; transform: none; } }
+
+  :root, :root:root { color-scheme: light; --bg: #f4ecdc; --card: #fffaf0; --ink: #221d2b; --ink2: #5e566a; --line: #2a2433; --grid: #ece3d2;
+    --g: #008a17; --t: #00b894; --t-soft: #c9efe5; --muted: #cfc6b4; --chip: #efe6d4; }
+  @media (prefers-color-scheme: dark) { :root, :root:root { color-scheme: light; --bg: #f4ecdc; --card: #fffaf0; --ink: #221d2b; --ink2: #5e566a; --line: #2a2433;
+    --grid: #ece3d2; --g: #008a17; --t: #00b894; --t-soft: #c9efe5; --muted: #cfc6b4; --chip: #efe6d4; } }
+  body { background: #f4ecdc url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); font-family: Poppins, system-ui, sans-serif; }
+  h2 { font-family: Shrikhand, Georgia, serif !important; font-weight: 400 !important; font-size: 28px !important; color: #2a2433; }
+  section { border: 2.5px solid #2a2433 !important; border-radius: 28px !important; box-shadow: 0 8px 0 #2a2433 !important; background: #fffaf0 !important; }
+  .xnav { background: #221d2b; color: #f4ecdc; font: 600 13.5px Poppins, sans-serif; }
+  .xnav .cases a[aria-current] { background: #f4ecdc; color: #221d2b; }
+  .xbar { background: linear-gradient(90deg, #f05d8c, #f6a33b, #f7d14c, #8e7cf0, #4f9be8); }
+  .ih { background: #221d2b; color: #f4ecdc; padding: 0; }
+  .ih-sky { position: relative; min-height: 640px; padding: 60px 24px 120px; overflow: hidden; }
+  .ih-sky svg.rib { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rib path { fill: none; stroke-linecap: round; stroke-dasharray: 3200; stroke-dashoffset: 3200; animation: draw 3.2s cubic-bezier(.4,0,.2,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .ih-c { position: relative; max-width: 980px; margin: 0 auto; text-align: center; }
+  .ih-k { display: inline-block; background: rgba(34,29,43,.86); padding: 6px 14px; border-radius: 999px; font: 600 14px Poppins, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #f7d14c; }
+  .ih h1 { font: 400 clamp(64px, 11vw, 150px)/.9 Shrikhand, Georgia, serif; margin: 14px 0 6px; color: #fbf1dd;
+    text-shadow: 4px 4px 0 #f05d8c, 8px 8px 0 #f6a33b, 12px 12px 0 #8e7cf0; }
+  .ih h1 small { display: block; font-size: .36em; text-shadow: 3px 3px 0 #f05d8c; margin-top: 10px; }
+  .ih .sub { font-size: 18px; line-height: 1.6; max-width: 660px; margin: 26px auto 0; color: #f4ecdc; background: rgba(34,29,43,.86); padding: 14px 20px; border-radius: 18px; }
+  .ih .xcta { justify-content: center; }
+  .ih .xcta a { font: 600 15px Poppins, sans-serif; padding: 12px 22px; border-radius: 999px; background: #fbf1dd; color: #221d2b; border: 2.5px solid #221d2b; box-shadow: 0 5px 0 #f05d8c; }
+  .ih .xcta a.c1 { background: #f7d14c; }
+  .moon { position: absolute; left: 7%; top: 70px; } .daisy { position: absolute; right: 6%; top: 260px; animation: sway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes sway { 50% { transform: rotate(6deg); } }
+  .spark { position: absolute; color: #f7d14c; font-size: 22px; animation: tw 2.4s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity: .2; transform: scale(.6) rotate(45deg); } }
+  .ih-land { background: #f4ecdc url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); color: #221d2b; border-radius: 50% 50% 0 0 / 80px 80px 0 0; margin-top: -90px; position: relative; padding: 70px 24px 60px; }
+  .ih-land h2 { text-align: center; font-size: clamp(34px, 5vw, 56px) !important; margin: 0 0 6px; }
+  .ih-land > p { text-align: center; color: #5e566a; margin: 0 auto 28px; max-width: 620px; }
+  .tix { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
+  .tix div { background: #fffaf0; border: 2.5px solid #221d2b; border-radius: 18px; padding: 16px 26px 14px; text-align: center; min-width: 240px; position: relative; box-shadow: 0 6px 0 #221d2b; }
+  .tix div::before, .tix div::after { content: ""; position: absolute; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: #f4ecdc; border: 2.5px solid #221d2b; border-radius: 50%; }
+  .tix div::before { left: -12px; clip-path: inset(0 0 0 50%); } .tix div::after { right: -12px; clip-path: inset(0 50% 0 0); }
+  .tix b { display: block; font: 400 56px/1 Shrikhand, serif; } .tix .a b { color: #008a17; } .tix .b b { color: #9a8f80; }
+  .tix span { font-size: 14px; color: #5e566a; }
+  .mach { max-width: 1100px; margin: 0 auto; position: relative; }
+  .mach svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .pipe { fill: none; stroke: #221d2b; stroke-width: 18; stroke-linecap: round; } .pipe2 { fill: none; stroke: #fffaf0; stroke-width: 11; stroke-linecap: round; }
+  .flow { fill: none; stroke: #f6a33b; stroke-width: 5; stroke-dasharray: 2 22; stroke-linecap: round; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+  .st { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .st div { background: #fffaf0; border: 2.5px solid #221d2b; border-radius: 22px; padding: 18px; box-shadow: 0 6px 0 #221d2b; }
+  .st i { font: 400 34px/1 Shrikhand, serif; font-style: normal; display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    border: 2.5px solid #221d2b; margin-bottom: 10px; }
+  .st div:nth-child(1) i { background: #f05d8c; } .st div:nth-child(2) i { background: #f6a33b; } .st div:nth-child(3) i { background: #8e7cf0; } .st div:nth-child(4) i { background: #4f9be8; }
+  .st b { display: block; font-size: 16px; margin-bottom: 4px; } .st span { font-size: 14px; color: #5e566a; line-height: 1.45; display: block; }
+  @media (max-width: 860px) { .st { grid-template-columns: 1fr 1fr; } .daisy, .moon { transform: scale(.6); } .ih-sky { min-height: 560px; } }
+
+  .ig { position: relative; max-width: 1160px; margin: 28px auto 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; text-align: left; }
+  .tick { background: #fffaf0; color: #221d2b; border: 3px solid #221d2b; border-radius: 26px; padding: 22px 24px; box-shadow: 0 8px 0 #f05d8c; position: relative; }
+  .tick h3 { font: 400 26px/1.05 Shrikhand, serif; margin: 0 0 4px; } .tick .hint { font-size: 14.5px; color: #5e566a; margin: 0 0 14px; }
+  .hab { display: grid; grid-template-columns: 1fr 170px; gap: 16px; align-items: center; }
+  .dayrow { display: flex; justify-content: space-between; font: 600 12.5px Poppins, sans-serif; color: #5e566a; margin-top: 6px; }
+  .tick input[type=range] { width: 100%; accent-color: #f05d8c; height: 30px; }
+  .pct { font: 400 74px/1 Shrikhand, serif; color: #008a17; } .pct.lo { color: #b4472a; }
+  .pctl { font-size: 14px; color: #5e566a; }
+  .flower svg { width: 100%; height: auto; overflow: visible; } .petal { transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .4s; transform-origin: 85px 85px; }
+  .flower .stem { transition: transform .5s; transform-origin: 85px 250px; }
+  .cmp { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+  .cmp span { background: #efe6d4; border-radius: 999px; padding: 5px 12px; }
+  .tick select { width: 100%; font: 600 15px Poppins, sans-serif; padding: 10px; border: 2.5px solid #221d2b; border-radius: 12px; background: #fff; color: #221d2b; }
+  .tl { position: relative; height: 70px; margin: 18px 4px 4px; }
+  .tl .ax { position: absolute; left: 0; right: 0; top: 34px; height: 4px; background: #221d2b; border-radius: 2px; }
+  .tl .band { position: absolute; top: 24px; height: 24px; background: #8e7cf0; border: 2.5px solid #221d2b; border-radius: 12px; transition: left .6s, width .6s; }
+  .tl .pin { position: absolute; top: 0; width: 2px; height: 58px; background: #f05d8c; transition: left .6s; }
+  .tl .pin b { position: absolute; top: -4px; left: 6px; white-space: nowrap; font: 700 13px Poppins; color: #221d2b; background: #f7d14c; border-radius: 6px; padding: 1px 6px; }
+  .tl .tk { position: absolute; top: 46px; font-size: 11.5px; color: #5e566a; transform: translateX(-50%); }
+  .rem { font-size: 15px; margin-top: 10px; } .rem b { color: #f05d8c; }
+  @media (max-width: 900px) { .ig { grid-template-columns: minmax(0, 1fr); } .hab { grid-template-columns: 1fr 120px; } .pct { font-size: 56px; } }
+
+  .wrap > .pill, .wrap > h1, .wrap > .lede, .wrap > .journey { display: none !important; }
+</style>
+</head>
+<body>
+<!--skin--><nav class="xnav" aria-label="Case studies"><a class="brand" href="https://case-files-pravin.vercel.app/">CASE FILES · Pravin Kumar Mahato</a><div class="cases"><a href="https://piku020505.github.io/bangalore-kitchen-gap/">Delivery kitchen<small>Founder's office</small></a><a href="https://piku020505.github.io/olist-late-deliveries/">Late deliveries<small>Strategy & ops</small></a><a href="https://piku020505.github.io/instacart-habits/" aria-current="page">Weekly habit<small>Growth & CRM</small></a><a href="https://piku020505.github.io/noisefit-review-roadmap/">Reviews to roadmap<small>Product</small></a></div><div class="xbar"></div></nav>
+<header class="xhero ih" id="top">
+  <div class="ih-sky" style="padding-bottom:110px">
+    <svg class="rib" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-50 620 C 200 380, 380 700, 620 470 S 900 120, 1120 260 S 1350 120, 1460 40" stroke="#4f9be8" stroke-width="30"/>
+      <path d="M-50 590 C 200 350, 380 670, 620 440 S 900 90, 1120 230 S 1350 90, 1460 10" stroke="#8e7cf0" stroke-width="30" style="animation-delay:.12s"/>
+      <path d="M-50 560 C 200 320, 380 640, 620 410 S 900 60, 1120 200 S 1350 60, 1460 -20" stroke="#f05d8c" stroke-width="30" style="animation-delay:.24s"/>
+      <path d="M-50 530 C 200 290, 380 610, 620 380 S 900 30, 1120 170 S 1350 30, 1460 -50" stroke="#f6a33b" stroke-width="30" style="animation-delay:.36s"/>
+      <path d="M-50 500 C 200 260, 380 580, 620 350 S 900 0, 1120 140 S 1350 0, 1460 -80" stroke="#f7d14c" stroke-width="30" style="animation-delay:.48s"/>
+    </svg>
+    <span class="spark" style="left:22%;top:40px">✦</span><span class="spark" style="left:78%;top:90px;animation-delay:.6s">✦</span><span class="spark" style="left:6%;top:300px;animation-delay:1.1s">✦</span>
+    <div class="ih-c xpop">
+      <div class="ih-k">Growth &amp; CRM case · 3.4M Instacart orders · 206,209 shoppers</div>
+      <h1 style="font-size:clamp(54px,8vw,110px)">Pure Habit.<small>play with the data: what turns a shopper into a regular?</small></h1>
+    </div>
+    <div class="ig">
+      <div class="tick xpop" style="animation-delay:.15s">
+        <h3>How fast does the 2nd order come?</h3><p class="hint">Drag the slider. The daisy grows with the share of shoppers who became weekly regulars.</p>
+        <div class="hab"><div>
+          <div class="pct" id="h-p">46%</div><div class="pctl" id="h-l">became weekly regulars</div>
+          <input type="range" id="h-s" min="0" max="5" step="1" value="1" aria-label="Days until the second order">
+          <div class="dayrow"><span>0-3d</span><span>4-7d</span><span>8-14d</span><span>15-21d</span><span>22-29d</span><span>30+d</span></div>
+          <div class="cmp"><span id="h-u"></span><span>All shoppers: 26% weekly</span></div></div>
+          <div class="flower"><svg viewBox="0 0 170 260" aria-hidden="true" id="h-f"></svg></div></div>
+      </div>
+      <div class="tick xpop" style="animation-delay:.3s;box-shadow:0 8px 0 #8e7cf0">
+        <h3>When should the reminder go?</h3><p class="hint">Pick a staple. The bar shows when most people buy it again.</p>
+        <select id="r-s" aria-label="Product"></select>
+        <div class="tl" id="r-tl"><div class="ax"></div><div class="band" id="r-b"></div><div class="pin" id="r-p"><b id="r-pb"></b></div></div>
+        <p class="rem" id="r-t"></p>
+      </div>
+    </div>
+    <div class="ih-c" style="margin-top:6px"><div class="xcta "><a class="c1" href="#evidence">See the evidence ↓</a><a class="c2" href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Read the memo</a><a class="c3" href="https://github.com/piku020505/instacart-habits">Code &amp; data</a></div></div>
+  </div>
+  <div class="ih-land">
+    <h2>The habit machine</h2>
+    <p>Four plays, each backed by the data and each with a test to prove it.</p>
+    <div class="mach">
+      <svg viewBox="0 0 1100 200" preserveAspectRatio="none" aria-hidden="true"><path class="pipe" d="M60 100 H1040"/><path class="pipe2" d="M60 100 H1040"/><path class="flow" d="M60 100 H1040"/></svg>
+      <div class="st">
+        <div><i>1</i><b>Win the second order fast</b><span>46.4% become weekly regulars when order 2 comes within 7 days, against 10.4% after 30+ days.</span></div>
+        <div><i>2</i><b>Personal reminder timers</b><span>37.5% land within 3 days of the real repurchase, against 23.4% for one timer for all.</span></div>
+        <div><i>3</i><b>Respect each rhythm</b><span>26% weekly, 29% every 1-2 weeks, 29% every 2-4 weeks, 16% monthly or less.</span></div>
+        <div><i>4</i><b>Send before the peak</b><span>57% of orders land between 10am and 4pm.</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<!--/skin-->
+<div class="wrap" id="evidence">
+  <span class="pill">Growth &amp; CRM case · Instacart 2017 data</span>
+  <h1>Turning early grocery orders into a weekly habit</h1>
+  <p class="lede">3.4M orders from 206,209 shoppers. What should a lifecycle program focus on, and when should it send? Four plays, each backed by the data and each with a test to prove it.</p>
+  <div class="journey">
+    <div class="step"><b>Second order within 7 days</b><span>The strongest early signal of a weekly regular</span></div>
+    <div class="step"><b>Personal reminder timers</b><span>Hit the repurchase window 1.6 times as often</span></div>
+    <div class="step"><b>Respect each person's rhythm</b><span>16% shop monthly or less</span></div>
+    <div class="step"><b>Send before the peak</b><span>57% of orders land between 10am and 4pm</span></div>
+  </div>
+
+  <section id="s1">
+    <h2>1. The second order is the moment that matters</h2>
+    <p class="sub">The share of users who became weekly regulars (a median gap of 7 days or less from their 4th order on), split by four early signals. Pick a signal to compare.</p>
+    <div class="stat" id="stat1"></div>
+    <div class="tabs" id="tabs1"></div>
+    <svg id="sig" width="100%" viewBox="0 0 940 300" role="img" aria-label="Weekly regular rate by early signal"></svg>
+    <div class="tip" id="tip1"></div>
+    <p class="sub" style="margin-top:8px">This is correlation. Some people are weekly shoppers from day one, so the nudge needs a test. Size it below.</p>
+    <div class="two">
+      <div>
+        <label for="base">Baseline: share of new users with a second order within 7 days</label>
+        <input type="range" id="base" min="10" max="60" step="any"><div id="baseV" style="font-weight:600"></div>
+        <label for="lift">Smallest lift worth detecting</label>
+        <input type="range" id="lift" min="1" max="10" step="0.5" value="3"><div id="liftV" style="font-weight:600"></div>
+      </div>
+      <div class="callout"><div style="color:var(--ink2);font-size:14px">Users needed per arm (80% power, 5% significance)</div><div class="n" id="ss"></div><div id="ssNote" style="color:var(--ink2);font-size:13.5px"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Time reminders to each shopper, not to the product</h2>
+    <p class="sub">Pick a staple to see how long people take to buy it again. Tested on 1.57M real repurchases, a timer based on the user's own last three gaps lands within 3 days far more often than one timer for everyone.</p>
+    <div class="two">
+      <div>
+        <label for="prod">Product</label><select id="prod"></select>
+        <svg id="range" width="100%" viewBox="0 0 460 110" role="img" aria-label="Repurchase interval for the chosen product"></svg>
+        <div id="prodNote" class="sub" style="font-size:14px"></div>
+      </div>
+      <div><table id="timers"></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Match message frequency to each person's rhythm</h2>
+    <p class="sub">Users grouped by their median gap between orders from the 4th order on. Sending weekly reminders to a monthly shopper burns attention.</p>
+    <div class="seg" id="seg"></div>
+    <div id="segLegend" style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2)"></div>
+  </section>
+
+  <section id="s4">
+    <h2>4. Send shortly before people shop</h2>
+    <p class="sub">Share of all orders by weekday and hour. Hover a cell. Instacart didn't publish which weekday is day 0.</p>
+    <svg id="heat" width="100%" viewBox="0 0 940 230" role="img" aria-label="Orders by weekday and hour"></svg>
+    <div class="tip" id="tip4"></div>
+  </section>
+
+  <section>
+    <h2>Limits</h2>
+    <ul>
+      <li>Only users with 4 or more orders are in the data, so this is about how often retained shoppers order, not about first-order churn.</li>
+      <li>Gaps over 30 days are recorded as 30, so the long cycles (garlic, carrots) are understated.</li>
+      <li>There are no dates, prices or marketing data. The cost and return of each play have to come from the tests.</li>
+    </ul>
+  </section>
+  <footer>Data: Instacart Online Grocery Shopping Dataset 2017. Code, memo and every table: <a href="https://github.com/piku020505/instacart-habits">github.com/piku020505/instacart-habits</a>. By Pravin Kumar Mahato.
+    <p class="more-cases" style="margin-top:10px">More cases: <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Where to open one delivery kitchen in Bangalore</a> <span style="opacity:.7">(Founder's office)</span> · <a href="https://piku020505.github.io/olist-late-deliveries/">What late deliveries cost a marketplace</a> <span style="opacity:.7">(Strategy & ops)</span> · <a href="https://piku020505.github.io/noisefit-review-roadmap/">From app reviews to a roadmap: NoiseFit</a> <span style="opacity:.7">(Product)</span></p>
+  </footer>
+</div>
+<script>
+const D = {"summary":{"users":206209,"orders":3421083,"prior_items":32434489,"weekly_regular_pct":26.23,"second_order_within_7_pct":32.58,"weekly_if_second_within_7_pct":46.36,"weekly_if_second_30plus_pct":10.39,"ratio_fast_vs_slow":4.46,"signal_spread_pts":{"first_basket_fresh_share":5.0,"first_basket_items":2.2,"gap_1_to_2":43.2,"second_basket_repeat_share":1.8},"intervals_at_30_cap_pct":25.16,"orders_10am_to_4pm_pct":57.39,"orders_day0_day1_pct":34.74,"busiest_hour":10},"signals":[{"signal":"gap_1_to_2","bucket":"0-3 days","users":21335,"weekly_pct":53.54,"low_pct":52.87,"high_pct":54.21},{"signal":"gap_1_to_2","bucket":"4-7 days","users":45838,"weekly_pct":43.02,"low_pct":42.57,"high_pct":43.47},{"signal":"gap_1_to_2","bucket":"8-14 days","users":47780,"weekly_pct":24.95,"low_pct":24.57,"high_pct":25.34},{"signal":"gap_1_to_2","bucket":"15-21 days","users":25712,"weekly_pct":15.29,"low_pct":14.85,"high_pct":15.73},{"signal":"gap_1_to_2","bucket":"22-29 days","users":17705,"weekly_pct":11.97,"low_pct":11.49,"high_pct":12.45},{"signal":"gap_1_to_2","bucket":"30+ days","users":47839,"weekly_pct":10.39,"low_pct":10.12,"high_pct":10.66},{"signal":"first_basket_items","bucket":"1-4","users":49987,"weekly_pct":25.06,"low_pct":24.68,"high_pct":25.44},{"signal":"first_basket_items","bucket":"5-8","users":54580,"weekly_pct":27.21,"low_pct":26.83,"high_pct":27.58},{"signal":"first_basket_items","bucket":"9-12","users":41196,"weekly_pct":26.45,"low_pct":26.02,"high_pct":26.88},{"signal":"first_basket_items","bucket":"13-20","users":41298,"weekly_pct":25.88,"low_pct":25.45,"high_pct":26.3},{"signal":"first_basket_items","bucket":"21+","users":19148,"weekly_pct":26.79,"low_pct":26.16,"high_pct":27.41},{"signal":"first_basket_fresh_share","bucket":"0-20%","users":48991,"weekly_pct":23.87,"low_pct":23.49,"high_pct":24.24},{"signal":"first_basket_fresh_share","bucket":"21-40%","users":48339,"weekly_pct":25.11,"low_pct":24.72,"high_pct":25.5},{"signal":"first_basket_fresh_share","bucket":"41-60%","users":55396,"weekly_pct":26.72,"low_pct":26.35,"high_pct":27.08},{"signal":"first_basket_fresh_share","bucket":"61-100%","users":53483,"weekly_pct":28.9,"low_pct":28.52,"high_pct":29.28},{"signal":"second_basket_repeat_share","bucket":"0%","users":49195,"weekly_pct":26.96,"low_pct":26.56,"high_pct":27.35},{"signal":"second_basket_repeat_share","bucket":"1-25%","users":63694,"weekly_pct":26.11,"low_pct":25.77,"high_pct":26.45},{"signal":"second_basket_repeat_share","bucket":"26-50%","users":59450,"weekly_pct":25.72,"low_pct":25.37,"high_pct":26.07},{"signal":"second_basket_repeat_share","bucket":"51-75%","users":19453,"weekly_pct":27.07,"low_pct":26.45,"high_pct":27.7},{"signal":"second_basket_repeat_share","bucket":"76-100%","users":14417,"weekly_pct":25.24,"low_pct":24.53,"high_pct":25.95}],"cadence":[{"cadence":"Weekly (7 days or less)","users":54086,"share_pct":26.23},{"cadence":"Every 1-2 weeks","users":60114,"share_pct":29.15},{"cadence":"Every 2-4 weeks","users":58998,"share_pct":28.61},{"cadence":"30+ days","users":33011,"share_pct":16.01}],"replenish":[{"product_id":13176,"p25_days":6.0,"median_days":10.0,"p75_days":21.0,"repurchases":315913,"product_name":"Bag of Organic Bananas"},{"product_id":27845,"p25_days":6.0,"median_days":10.0,"p75_days":21.0,"repurchases":114510,"product_name":"Organic Whole Milk"},{"product_id":24852,"p25_days":7.0,"median_days":11.0,"p75_days":23.0,"repurchases":398609,"product_name":"Banana"},{"product_id":27966,"p25_days":6.0,"median_days":11.0,"p75_days":23.0,"repurchases":105409,"product_name":"Organic Raspberries"},{"product_id":21137,"p25_days":7.0,"median_days":12.0,"p75_days":28.0,"repurchases":205845,"product_name":"Organic Strawberries"},{"product_id":8277,"p25_days":7.0,"median_days":12.0,"p75_days":26.0,"repurchases":62510,"product_name":"Apple Honeycrisp Organic"},{"product_id":47209,"p25_days":7.0,"median_days":12.0,"p75_days":27.0,"repurchases":170131,"product_name":"Organic Hass Avocado"},{"product_id":28204,"p25_days":7.0,"median_days":13.0,"p75_days":29.0,"repurchases":63811,"product_name":"Organic Fuji Apple"},{"product_id":45066,"p25_days":7.0,"median_days":13.0,"p75_days":30.0,"repurchases":57818,"product_name":"Honeycrisp Apple"},{"product_id":47766,"p25_days":7.0,"median_days":13.0,"p75_days":28.0,"repurchases":134044,"product_name":"Organic Avocado"},{"product_id":30391,"p25_days":7.0,"median_days":14.0,"p75_days":30.0,"repurchases":56051,"product_name":"Organic Cucumber"},{"product_id":16797,"p25_days":7.0,"median_days":14.0,"p75_days":30.0,"repurchases":99802,"product_name":"Strawberries"},{"product_id":49235,"p25_days":7.0,"median_days":14.0,"p75_days":28.0,"repurchases":59672,"product_name":"Organic Half & Half"},{"product_id":39275,"p25_days":7.0,"median_days":15.0,"p75_days":35.0,"repurchases":62922,"product_name":"Organic Blueberries"},{"product_id":4920,"p25_days":7.0,"median_days":15.0,"p75_days":32.0,"repurchases":55177,"product_name":"Seedless Red Grapes"},{"product_id":21903,"p25_days":8.0,"median_days":15.0,"p75_days":30.0,"repurchases":186884,"product_name":"Organic Baby Spinach"},{"product_id":40706,"p25_days":8.0,"median_days":17.0,"p75_days":37.0,"repurchases":55230,"product_name":"Organic Grape Tomatoes"},{"product_id":45007,"p25_days":8.0,"median_days":17.0,"p75_days":34.0,"repurchases":72165,"product_name":"Organic Zucchini"},{"product_id":47626,"p25_days":8.0,"median_days":17.0,"p75_days":34.0,"repurchases":106255,"product_name":"Large Lemon"},{"product_id":5876,"p25_days":8.0,"median_days":17.0,"p75_days":37.0,"repurchases":60536,"product_name":"Organic Lemon"},{"product_id":49683,"p25_days":8.0,"median_days":17.0,"p75_days":32.0,"repurchases":67313,"product_name":"Cucumber Kirby"},{"product_id":22935,"p25_days":8.0,"median_days":19.0,"p75_days":38.0,"repurchases":79072,"product_name":"Organic Yellow Onion"},{"product_id":26209,"p25_days":9.0,"median_days":20.0,"p75_days":41.0,"repurchases":95768,"product_name":"Limes"},{"product_id":42265,"p25_days":11.0,"median_days":22.0,"p75_days":41.0,"repurchases":50472,"product_name":"Organic Baby Carrots"},{"product_id":24964,"p25_days":12.0,"median_days":25.0,"p75_days":48.0,"repurchases":74663,"product_name":"Organic Garlic"}],"timers":[{"method":"Same timer for everyone (product median)","mean_abs_error_days":11.49,"median_abs_error_days":7.0,"within_3_days_pct":23.4,"repurchases_tested":1567950},{"method":"Personal timer (median of the user's last three gaps)","mean_abs_error_days":11.7,"median_abs_error_days":6.0,"within_3_days_pct":37.5,"repurchases_tested":1567950}],"timing":[[0.115,0.07,0.041,0.028,0.024,0.034,0.097,0.363,0.822,1.192,1.417,1.492,1.504,1.574,1.595,1.577,1.446,1.162,0.864,0.662,0.534,0.422,0.329,0.201],[0.107,0.054,0.032,0.022,0.024,0.047,0.157,0.484,0.997,1.517,1.627,1.508,1.376,1.366,1.367,1.356,1.308,1.075,0.847,0.647,0.476,0.349,0.263,0.164],[0.089,0.046,0.028,0.021,0.022,0.041,0.139,0.387,0.72,1.062,1.147,1.114,1.046,1.071,1.087,1.095,1.097,0.94,0.774,0.587,0.44,0.311,0.238,0.157],[0.086,0.044,0.028,0.019,0.021,0.04,0.133,0.362,0.659,0.944,1.054,1.029,0.978,0.998,1.016,1.052,1.031,0.888,0.731,0.563,0.403,0.3,0.241,0.151],[0.077,0.044,0.026,0.02,0.021,0.039,0.129,0.365,0.638,0.918,1.024,0.99,0.943,0.957,0.983,1.0,0.997,0.859,0.714,0.566,0.415,0.316,0.258,0.165],[0.093,0.049,0.03,0.025,0.027,0.046,0.142,0.393,0.702,1.001,1.12,1.108,1.044,1.061,1.093,1.096,1.048,0.876,0.711,0.548,0.389,0.278,0.219,0.154],[0.097,0.056,0.036,0.025,0.023,0.033,0.095,0.331,0.671,0.901,1.042,1.081,1.085,1.098,1.133,1.114,1.04,0.888,0.706,0.536,0.392,0.307,0.249,0.178]]}, S = D.summary, NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f0 = n => Math.round(n).toLocaleString("en-US"), f1 = n => (Math.round(n * 10) / 10).toLocaleString("en-US");
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function tx(p, x, y, s, a = {}) { const t = el("text", Object.assign({ x, y, fill: css("--ink2"), "font-size": 12.5 }, a), p); t.textContent = s; return t; }
+function tip(t, host, e, lines) { t.replaceChildren(); lines.forEach((l, i) => { const d = document.createElement("div"); d.textContent = l; if (!i) d.style.fontWeight = 600; t.appendChild(d); });
+  const r = host.getBoundingClientRect(); let x = e.clientX - r.left + 14; if (x + 240 > r.width) x -= 260; t.style.left = x + "px"; t.style.top = (e.clientY - r.top + 12) + "px"; t.style.opacity = 1; }
+
+// 1. signals
+(function () {
+  [[f0(S.weekly_if_second_within_7_pct) + "%", "became weekly regulars when the 2nd order came within 7 days"],
+   [f0(S.weekly_if_second_30plus_pct) + "%", "did when it took 30 days or more"],
+   [f1(S.ratio_fast_vs_slow) + "×", "difference. Basket content moves the rate by 5 points at most"]]
+  .forEach(([n, l]) => { const d = document.createElement("div"); const b = document.createElement("div"); b.className = "big"; b.textContent = n;
+    const s = document.createElement("small"); s.textContent = l; d.append(b, s); document.getElementById("stat1").appendChild(d); });
+  const names = { gap_1_to_2: "Days from 1st to 2nd order", first_basket_items: "Items in 1st basket", first_basket_fresh_share: "Fresh share of 1st basket", second_basket_repeat_share: "2nd basket repeats 1st" };
+  const svg = document.getElementById("sig"), host = document.getElementById("s1"), t = document.getElementById("tip1"), tabs = document.getElementById("tabs1");
+  let cur = "gap_1_to_2";
+  Object.entries(names).forEach(([k, v]) => { const b = document.createElement("button"); b.className = "tab"; b.textContent = v; b.setAttribute("aria-pressed", k === cur);
+    b.addEventListener("click", () => { cur = k; [...tabs.children].forEach(c => c.setAttribute("aria-pressed", c === b)); draw(); }); tabs.appendChild(b); });
+  function draw() {
+    svg.replaceChildren();
+    const rows = D.signals.filter(r => r.signal === cur), W = 940, H = 300, L = 44, B = 34, T = 14, y = v => H - B - v / 60 * (H - T - B);
+    [0, 20, 40, 60].forEach(v => { el("line", { x1: L, x2: W, y1: y(v), y2: y(v), stroke: css("--grid") }, svg); tx(svg, L - 8, y(v) + 4, v + "%", { "text-anchor": "end" }); });
+    el("line", { x1: L, x2: W, y1: y(S.weekly_regular_pct), y2: y(S.weekly_regular_pct), stroke: css("--ink2"), "stroke-dasharray": "4 4" }, svg);
+    tx(svg, W - 4, y(S.weekly_regular_pct) - 6, `All users: ${f0(S.weekly_regular_pct)}%`, { "text-anchor": "end", "font-size": 12 });
+    const bw = (W - L) / rows.length;
+    rows.forEach((r, i) => {
+      const x = L + i * bw + bw * 0.2, w = bw * 0.6, h = y(0) - y(r.weekly_pct);
+      el("path", { d: `M${x},${y(0)}v-${h - 4}a4,4 0 0 1 4,-4h${w - 8}a4,4 0 0 1 4,4v${h - 4}z`, fill: cur === "gap_1_to_2" ? css("--g") : css("--t") }, svg);
+      tx(svg, x + w / 2, y(r.weekly_pct) - 8, f0(r.weekly_pct) + "%", { "text-anchor": "middle", fill: css("--ink"), "font-weight": 600 });
+      tx(svg, x + w / 2, H - 12, r.bucket, { "text-anchor": "middle", fill: css("--ink") });
+      const hit = el("rect", { x: L + i * bw, y: T, width: bw, height: H - T, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => tip(t, host, e, [r.bucket, `${f0(r.users)} users`, `${f1(r.weekly_pct)}% became weekly regulars`, `95% range ${f1(r.low_pct)}% to ${f1(r.high_pct)}%`]));
+      hit.addEventListener("mouseleave", () => t.style.opacity = 0);
+    });
+  }
+  draw();
+  // sample size
+  const base = document.getElementById("base"), lift = document.getElementById("lift");
+  const g = D.signals.filter(r => r.signal === "gap_1_to_2"), today = 100 * g.slice(0, 2).reduce((a, r) => a + r.users, 0) / g.reduce((a, r) => a + r.users, 0);
+  base.value = today;
+  function ss() { const p1 = +base.value / 100, p2 = p1 + (+lift.value) / 100, z = 1.96 + 0.84;
+    const n = Math.ceil(z * z * (p1 * (1 - p1) + p2 * (1 - p2)) / ((p2 - p1) ** 2));
+    document.getElementById("baseV").textContent = f1(+base.value) + "%" + (Math.abs(+base.value - today) < 0.05 ? " (today's rate in this data)" : "");
+    document.getElementById("liftV").textContent = "+" + lift.value + " points";
+    document.getElementById("ss").textContent = f0(n);
+    document.getElementById("ssNote").textContent = `${f0(2 * n)} new users in total, split between the nudge and a holdout.`; }
+  base.addEventListener("input", ss); lift.addEventListener("input", ss); ss();
+})();
+
+// 2. replenishment
+(function () {
+  const sel = document.getElementById("prod"), svg = document.getElementById("range");
+  D.replenish.forEach((r, i) => { const o = document.createElement("option"); o.value = i; o.textContent = r.product_name; sel.appendChild(o); });
+  function draw() {
+    const r = D.replenish[+sel.value]; svg.replaceChildren();
+    const x = v => 20 + v / 50 * 420;
+    [0, 10, 20, 30, 40, 50].forEach(v => { el("line", { x1: x(v), x2: x(v), y1: 20, y2: 74, stroke: css("--grid") }, svg); tx(svg, x(v), 92, v + "d", { "text-anchor": "middle", "font-size": 12 }); });
+    el("rect", { x: x(r.p25_days), y: 38, width: x(r.p75_days) - x(r.p25_days), height: 18, rx: 9, fill: css("--t-soft") }, svg);
+    el("circle", { cx: x(r.median_days), cy: 47, r: 8, fill: css("--t"), stroke: css("--card"), "stroke-width": 2 }, svg);
+    tx(svg, x(r.median_days), 26, `median ${r.median_days} days`, { "text-anchor": "middle", fill: css("--ink"), "font-weight": 600 });
+    document.getElementById("prodNote").textContent = `Half of all repurchases happen between day ${r.p25_days} and day ${r.p75_days} (${f0(r.repurchases)} repurchases). That spread is why one timer for everyone misses so often.`;
+  }
+  sel.addEventListener("change", draw); draw();
+  const t = document.getElementById("timers");
+  t.innerHTML = "<tr><th>Timer</th><th class='n'>Within 3 days</th><th class='n'>Median miss</th></tr>";
+  D.timers.forEach(r => { const tr = document.createElement("tr"); [r.method, f1(r.within_3_days_pct) + "%", f0(r.median_abs_error_days) + " days"].forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i) td.className = "n"; if (i === 1 && r.method.startsWith("Personal")) td.style.fontWeight = 700; tr.appendChild(td); }); t.appendChild(tr); });
+})();
+
+// 3. cadence
+(function () {
+  const cols = ["#00664f", "#00a888", "#6fd3bd", "#b9c4be"], seg = document.getElementById("seg"), lg = document.getElementById("segLegend");
+  D.cadence.forEach((c, i) => { const d = document.createElement("div"); d.style.flex = c.share_pct; d.style.background = cols[i]; d.textContent = f0(c.share_pct) + "%"; if (i === 3) d.style.color = "#14201a"; seg.appendChild(d);
+    const l = document.createElement("span"); const sw = document.createElement("span"); sw.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;background:${cols[i]};margin-right:6px`;
+    l.append(sw, document.createTextNode(`${c.cadence}: ${f0(c.users)} users`)); lg.appendChild(l); });
+})();
+
+// 4. heatmap
+(function () {
+  const svg = document.getElementById("heat"), host = document.getElementById("s4"), t = document.getElementById("tip4");
+  const L = 56, T = 6, cw = (940 - L) / 24, ch = 28, max = Math.max(...D.timing.flat());
+  const mix = v => { const a = v / max; return `color-mix(in srgb, ${css("--t")} ${Math.round(a * 100)}%, ${css("--card")})`; };
+  D.timing.forEach((row, d) => { tx(svg, L - 8, T + d * ch + 19, "Day " + d, { "text-anchor": "end" });
+    row.forEach((v, h) => { const r = el("rect", { x: L + h * cw + 1, y: T + d * ch + 1, width: cw - 2, height: ch - 2, rx: 3, fill: mix(v) }, svg);
+      r.addEventListener("mousemove", e => tip(t, host, e, [`Day ${d}, ${h}:00`, `${v.toFixed(2)}% of all orders`]));
+      r.addEventListener("mouseleave", () => t.style.opacity = 0); }); });
+  for (let h = 0; h < 24; h += 2) tx(svg, L + h * cw + cw / 2, T + 7 * ch + 18, h + ":00", { "text-anchor": "middle", "font-size": 11 });
+})();
+</script>
+
+
+<!--skin-js-->
+<script>
+/* skin: nav progress, reveals and hero (tools/skins.py) */
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.__x = { reduce: reduce,
+    later: function (fn, ms) { if (reduce) fn(); else setTimeout(fn, ms); },
+    count: function (el, to, dec, ms, suf) {
+      var f = function (v) { return v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (suf || ""); };
+      if (reduce) { el.textContent = f(to); return; }
+      var t0 = null; requestAnimationFrame(function st(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / ms);
+        el.textContent = f(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(st); }); },
+    svg: function (tag, attrs, parent) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; },
+    el: function (tag, cls, txt, parent) { var e = document.createElement(tag); if (cls) e.className = cls;
+      if (txt != null) e.textContent = txt; if (parent) parent.appendChild(e); return e; } };
+  var bar = document.querySelector(".xbar");
+  function onScroll() { var h = document.documentElement, m = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.transform = "scaleX(" + (m > 0 ? Math.min(1, h.scrollTop / m) : 0) + ")"; }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  document.addEventListener("DOMContentLoaded", function () {
+    var items = document.querySelectorAll(".wrap > *:not(script):not(style)");
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("x-on"); io.unobserve(e.target); } }); },
+        { rootMargin: "0px 0px -6% 0px", threshold: 0.03 });
+      items.forEach(function (it) { it.classList.add("x-rv"); io.observe(it); });
+    }
+  });
+})();
+</script>
+
+<script>
+(function () { var X = window.__x; if (typeof D === "undefined") return;
+  var sig = D.signals.filter(function (s) { return s.signal === "gap_1_to_2"; });
+  var F = document.getElementById("h-f");
+  var stem = X.svg("g", { class: "stem" }, F);
+  X.svg("path", { d: "M85 110 V258", stroke: "#3fae58", "stroke-width": 8 }, stem);
+  X.svg("path", { d: "M85 210 q-44 -8 -56 -40 q40 0 56 30z", fill: "#3fae58", stroke: "#221d2b", "stroke-width": 3 }, stem);
+  var petals = [], N = 12;
+  for (var i = 0; i < N; i++) { var p = X.svg("ellipse", { class: "petal", cx: 85, cy: 45, rx: 13, ry: 30, fill: "#fffaf0", stroke: "#221d2b", "stroke-width": 3 }, F);
+    p.style.transform = "rotate(" + (i * 360 / N) + "deg) scale(0)"; petals.push(p); }
+  X.svg("circle", { cx: 85, cy: 85, r: 24, fill: "#f7d14c", stroke: "#221d2b", "stroke-width": 3 }, F);
+  X.svg("circle", { cx: 77, cy: 81, r: 3.5, fill: "#221d2b" }, F); X.svg("circle", { cx: 93, cy: 81, r: 3.5, fill: "#221d2b" }, F);
+  var mouth = X.svg("path", { d: "", fill: "none", stroke: "#221d2b", "stroke-width": 3, "stroke-linecap": "round" }, F);
+  var s = document.getElementById("h-s"), P = document.getElementById("h-p"), L = document.getElementById("h-l"), U = document.getElementById("h-u");
+  function upd() { var b = sig[+s.value], v = b.weekly_pct;
+    P.textContent = Math.round(v) + "%"; P.className = "pct" + (v < 20 ? " lo" : "");
+    L.textContent = "of shoppers whose 2nd order came after " + b.bucket + " became weekly regulars";
+    U.textContent = b.users.toLocaleString("en-US") + " shoppers in this group";
+    var k = v / 54; var shown = Math.max(2, Math.round(N * k));
+    petals.forEach(function (p, i) { p.style.transform = "rotate(" + (i * 360 / N) + "deg) scale(" + (i < shown ? (0.55 + 0.5 * k) : 0) + ")"; });
+    mouth.setAttribute("d", v > 30 ? "M75 93 q10 10 20 0" : v > 15 ? "M76 95 h18" : "M75 98 q10 -8 20 0"); }
+  s.addEventListener("input", upd); upd();
+  // replenishment timer
+  var R = D.replenish, sel = document.getElementById("r-s");
+  R.forEach(function (r, i) { var o = X.el("option", null, r.product_name + " (" + r.repurchases.toLocaleString("en-US") + " repurchases)", sel); o.value = i; });
+  var tl = document.getElementById("r-tl"), MAX = 30;
+  [0, 7, 14, 21, 30].forEach(function (d) { var t = X.el("span", "tk", d === 30 ? "30 days" : String(d), tl); t.style.left = (100 * d / MAX) + "%"; });
+  function rupd() { var r = R[+sel.value];
+    var bd = document.getElementById("r-b"); bd.style.left = (100 * r.p25_days / MAX) + "%"; bd.style.width = (100 * (r.p75_days - r.p25_days) / MAX) + "%";
+    document.getElementById("r-p").style.left = (100 * r.median_days / MAX) + "%"; document.getElementById("r-pb").textContent = "day " + r.median_days;
+    var t = document.getElementById("r-t"); t.textContent = "";
+    t.appendChild(document.createTextNode("Half of repeat buyers come back within "));
+    X.el("b", null, r.median_days + " days", t);
+    t.appendChild(document.createTextNode("; the middle half between day " + r.p25_days + " and " + r.p75_days + ". Time each shopper's reminder to their own last 3 gaps: that hits within 3 days 37.5% of the time, against 23.4% for one timer for everyone.")); }
+  sel.addEventListener("change", rupd); rupd();
+})();
+</script>
+<!--/skin-js-->
+</body>
+</html>
