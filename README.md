@@ -6,7 +6,7 @@ A growth and CRM case on Instacart's public 2017 data (3.4M orders, 206,209 shop
 
 **Short answer:** Focus on getting the second order within 7 days. 46% of users whose second order came that fast became weekly regulars, against 10% when it took 30 days or more. What's in the first basket barely matters: it moves the rate by 5 points at most. Beyond that, time replenishment reminders to each shopper's own history (37.5% land within 3 days of the actual repurchase, against 23.4% with one timer for everyone), cap message frequency to each person's rhythm, and send shortly before the 10am to 4pm peak.
 
-[![Play](https://img.shields.io/badge/▶_PLAY-The_Habit_Garden-ff4f7b?style=for-the-badge)](https://piku020505.github.io/instacart-habits/) [![Memo](https://img.shields.io/badge/📄_Read_the_CRM_plan-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
+[![Play](https://img.shields.io/badge/%E2%96%B6%20PLAY-The_Habit_Garden-ff4f7b?style=for-the-badge)](https://piku020505.github.io/instacart-habits/) [![Memo](https://img.shields.io/badge/Read_the_CRM_plan-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
 
 **▶ [Play The Habit Garden](https://piku020505.github.io/instacart-habits/)**: a hand-drawn picture book you flip sideways: guess the signal, grow the garden, time the reminder. Every number in it comes from the analysis in this repo. The full chart explorer is [here](https://piku020505.github.io/instacart-habits/evidence.html).
 
