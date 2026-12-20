@@ -1,4 +1,4 @@
-"""Builds the Pages site from outputs/: docs/index.html (the 3D habit garden game and story)
+"""Builds the Pages site from outputs/: docs/index.html (the picture-book game)
 and docs/evidence.html (the full chart explorer). Run after analysis.py."""
 import json
 from pathlib import Path

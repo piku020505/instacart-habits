@@ -3,347 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Habit Garden: what turns a grocery shopper into a weekly regular</title>
-<meta name="description" content="A 3D garden grown from 206,209 real Instacart shoppers. Bet on which shoppers become weekly regulars, then try to time the perfect reminder.">
-<meta property="og:title" content="Habit Garden: 206,209 shoppers, one rainbow. Which ones bloom into regulars?">
-<meta property="og:description" content="Play the growth & CRM case on 3.4M real Instacart orders.">
+<title>The Habit Garden · a picture book about weekly grocery habits</title>
+<meta name="description" content="A flip-through picture book built on 3.4M real Instacart orders: which shoppers become weekly regulars, and when to send the reminder.">
+<meta property="og:title" content="The Habit Garden · 3.4M real grocery orders as a picture book">
+<meta property="og:description" content="Shoppers whose 2nd order came within 7 days became weekly regulars 46% of the time, against 10% after 30+ days.">
 <meta property="og:image" content="https://piku020505.github.io/instacart-habits/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #160f2e; --ink: #fff8ec; --pink: #ff6fa8; --orange: #ffa53b; --yellow: #ffd84d; --green: #54e08a; --blue: #5aa9ff; --violet: #a68bff; --dim: #b9b0d9; color-scheme: dark; }
+  :root { --paper: #fbf3e2; --paper2: #f4e6cb; --ink: #3b2f2a; --soft: #7d6a5e; --sage: #8fb08a; --leaf: #5f8f5a; --coral: #f08a6c; --butter: #f6cf5f; --sky: #9cc7e0; --plum: #b07aa1; color-scheme: light; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Poppins, system-ui, sans-serif; }
-  a { color: inherit; } button, select { font: inherit; color: inherit; }
-  #stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, #3b1f6b, #160f2e 60%); }
-  #gl { position: absolute; inset: 0; z-index: 0; } #gl canvas { display: block; }
-  .hud { position: absolute; z-index: 5; pointer-events: none; } .hud > * { pointer-events: auto; }
-  .top { top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 20px; gap: 12px; }
-  .brand { font: 26px/1 Shrikhand, serif; text-decoration: none; background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .brand small { display: block; font: 600 10.5px Poppins, sans-serif; letter-spacing: .14em; color: var(--dim); -webkit-text-fill-color: var(--dim); margin-top: 4px; }
-  .cases { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .cases a { font: 600 12px Poppins, sans-serif; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.07); }
-  .cases a[aria-current] { background: var(--yellow); color: #160f2e; } .cases a:hover { background: rgba(255,255,255,.18); }
-  .card { background: rgba(22,15,46,.78); border: 2px solid rgba(255,255,255,.14); border-radius: 26px; backdrop-filter: blur(10px); padding: 18px 20px; }
-  .q { left: 20px; top: 84px; width: min(380px, calc(100% - 40px)); }
-  .step { font: 800 11px Poppins, sans-serif; letter-spacing: .16em; color: var(--yellow); }
-  .q h2 { font: 400 30px/1.02 Shrikhand, serif; margin: 6px 0 8px; }
-  .q p { margin: 0 0 12px; color: #e7def9; font-size: 14px; }
-  .bets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .bets button { padding: 8px 4px; border-radius: 14px; border: 2px solid transparent; cursor: pointer; font: 700 13px Poppins, sans-serif; color: #160f2e; }
-  .bets button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.3); transform: scale(1.04); }
-  .grow { margin-top: 12px; width: 100%; font: 400 22px Shrikhand, serif; padding: 12px; border-radius: 999px; border: 0; cursor: pointer; color: #160f2e;
-    background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow)); box-shadow: 0 8px 30px rgba(255,111,168,.45); }
-  .grow:disabled { opacity: .45; cursor: default; }
-  .out { margin-top: 12px; font-size: 14px; } .out b { font: 400 40px/1 Shrikhand, serif; color: var(--green); display: block; }
-  .legend { right: 20px; top: 84px; width: 250px; }
-  .legend h3 { font: 800 11px Poppins; letter-spacing: .16em; color: var(--dim); margin: 0 0 8px; }
-  .lr { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: center; font-size: 13px; padding: 3px 0; } .lr i { width: 12px; height: 12px; border-radius: 50%; }
-  .lr b { font-weight: 800; min-width: 44px; text-align: right; }
-  .note { font-size: 11.5px; color: var(--dim); margin-top: 8px; }
+  html, body { margin: 0; height: 100%; background: #e9dcc0; color: var(--ink); font: 21px/1.35 "Patrick Hand", cursive; overflow: hidden; }
+  a { color: inherit; } button { font: inherit; color: inherit; }
+  .top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; font-size: 16px; pointer-events: none; }
+  .top > * { pointer-events: auto; } .top a { text-decoration: none; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px; }
+  .book { display: flex; height: 100svh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .book::-webkit-scrollbar { display: none; }
+  .page { flex: 0 0 100vw; height: 100%; scroll-snap-align: start; display: grid; place-items: center; padding: 56px 18px 76px; }
+  .sheet { position: relative; width: min(1060px, 100%); height: 100%; max-height: 700px; border-radius: 6px 18px 18px 6px; background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.6), transparent 40%), radial-gradient(circle at 80% 90%, rgba(201,170,120,.18), transparent 45%), var(--paper);
+    box-shadow: -10px 0 0 -4px var(--paper2), -14px 0 0 -6px #e2cfa9, 0 30px 50px -30px rgba(80,50,20,.55); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 40px; margin-left: -20px; background: linear-gradient(90deg, transparent, rgba(120,90,50,.12) 45%, rgba(120,90,50,.18) 50%, rgba(120,90,50,.12) 55%, transparent); pointer-events: none; }
+  .side { padding: 40px 46px; display: flex; flex-direction: column; justify-content: center; min-height: 0; overflow: auto; }
+  .side.art { align-items: center; }
+  .pn { position: absolute; bottom: 14px; font-size: 15px; color: var(--soft); } .pn.l { left: 24px; } .pn.r { right: 24px; }
+  h1, h2 { font-family: Fraunces, serif; font-weight: 800; letter-spacing: -.02em; margin: 0 0 12px; line-height: 1; }
+  h1 { font-size: clamp(46px, 6vw, 84px); } h2 { font-size: clamp(30px, 3.4vw, 46px); }
+  h1 i, h2 i { font-style: italic; font-weight: 600; color: var(--coral); }
+  p { margin: 0 0 12px; } .soft { color: var(--soft); font-size: 18px; }
+  .hl { background: linear-gradient(180deg, transparent 55%, rgba(246,207,95,.7) 55%); padding: 0 2px; }
+  .big { font-family: Fraunces, serif; font-weight: 800; font-size: clamp(52px, 6vw, 86px); line-height: .9; letter-spacing: -.03em; }
+  .btn { display: inline-block; align-self: flex-start; border: 2.5px solid var(--ink); border-radius: 14px 18px 14px 16px; background: var(--butter); padding: 8px 18px; cursor: pointer; text-decoration: none; box-shadow: 3px 4px 0 var(--ink); transition: transform .1s; }
+  .btn:hover { transform: translate(-1px, -1px); } .btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.ghost { background: var(--paper); }
+  svg.ill { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+  .wob { filter: url(#wobble); }
 
-  .timer { left: 50%; bottom: 18px; transform: translateX(-50%); width: min(820px, calc(100% - 40px)); display: none; }
-  .timer.on { display: block; animation: rise .5s cubic-bezier(.2,1.3,.3,1); } @keyframes rise { from { transform: translate(-50%, 50px); opacity: 0; } }
-  .trow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 10px; }
-  .trow h2 { font: 400 24px/1 Shrikhand, serif; margin: 0; flex: 1; min-width: 220px; }
-  .trow select { padding: 8px 10px; border-radius: 12px; background: #fff8ec; color: #160f2e; border: 0; font-weight: 600; max-width: 100%; }
-  .track { position: relative; height: 64px; margin: 8px 6px 4px; }
-  .track .ax { position: absolute; left: 0; right: 0; top: 30px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); }
-  .track .band { position: absolute; top: 20px; height: 26px; border-radius: 13px; background: rgba(84,224,138,.35); border: 2px solid var(--green); opacity: 0; transition: opacity .4s; }
-  .track .band.on { opacity: 1; }
-  .track .sun { position: absolute; top: 10px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff4b0, var(--yellow) 50%, var(--orange));
-    box-shadow: 0 0 30px var(--yellow); display: grid; place-items: center; font: 800 13px Poppins; color: #160f2e; }
-  .track .pin { position: absolute; top: 0; width: 3px; height: 62px; background: var(--pink); display: none; } .track .pin.on { display: block; }
-  .track .tk { position: absolute; top: 46px; font-size: 11px; color: var(--dim); transform: translateX(-50%); }
-  .send { font: 400 20px Shrikhand, serif; padding: 10px 26px; border-radius: 999px; border: 0; background: var(--pink); color: #fff; cursor: pointer; box-shadow: 0 6px 24px rgba(255,111,168,.5); }
-  .tres { font-size: 14px; color: #e7def9; min-height: 42px; } .tres b { color: var(--yellow); }
+  /* nav */
+  .nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .nav button.arr { width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--paper); cursor: pointer; font-size: 22px; line-height: 1; box-shadow: 2px 3px 0 var(--ink); }
+  .nav button.arr:disabled { opacity: .3; cursor: default; }
+  .dots { display: flex; gap: 7px; } .dots button { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+  .dots button[aria-current="true"] { background: var(--coral); }
 
-  .intro { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; text-align: center; padding: 24px; background: radial-gradient(ellipse, rgba(22,15,46,.4), rgba(22,15,46,.94)); transition: opacity .7s, visibility .7s; }
-  .intro.off { opacity: 0; visibility: hidden; }
-  .intro .k { font: 800 12px Poppins; letter-spacing: .2em; color: var(--yellow); }
-  .intro h1 { font: 400 clamp(60px, 12vw, 170px)/.9 Shrikhand, serif; margin: 10px 0 14px; background: linear-gradient(90deg, var(--blue), var(--violet), var(--pink), var(--orange), var(--yellow));
-    -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 rgba(0,0,0,.3)); }
-  .intro p { max-width: 560px; margin: 0 auto 24px; color: #e7def9; font-size: 17px; }
-  .go { font: 400 24px Shrikhand, serif; padding: 14px 40px; border-radius: 999px; border: 0; cursor: pointer; color: #160f2e; background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow));
-    box-shadow: 0 10px 40px rgba(255,111,168,.55); animation: bob 2s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(-6px); } }
-  .intro .skip { display: block; margin-top: 16px; font-size: 13px; color: var(--dim); }
-  .nogl { position: absolute; inset: 0; display: none; place-items: center; padding: 30px; text-align: center; color: var(--dim); }
+  /* seed packets */
+  .packets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; perspective: 800px; }
+  .packet { position: relative; height: 150px; cursor: pointer; border: 0; padding: 0; background: none; transform-style: preserve-3d; transition: transform .6s; }
+  .packet.flip { transform: rotateY(180deg); }
+  .packet > div { position: absolute; inset: 0; backface-visibility: hidden; border: 2.5px solid var(--ink); border-radius: 8px 8px 14px 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+  .packet .f { background: var(--c); padding-top: 28px; } .packet .f b { font-family: Fraunces, serif; font-size: 19px; line-height: 1.05; } .packet .f small { font-size: 15px; }
+  .packet .f::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; border-bottom: 2px dashed var(--ink); }
+  .packet .b { background: var(--paper); transform: rotateY(180deg); } .packet .b b { font-family: Fraunces, serif; font-size: 38px; line-height: 1; } .packet .b small { font-size: 15px; color: var(--soft); }
+  .packet.win .b { background: var(--sage); }
+  .verdict { min-height: 54px; font-size: 20px; margin-top: 14px; }
 
-  .story { padding: 0 20px; }
-  .beat { min-height: 90vh; max-width: 1100px; margin: 0 auto; display: grid; align-content: center; padding: 80px 0; }
-  .beat .k { font: 800 12px Poppins; letter-spacing: .2em; color: var(--yellow); margin-bottom: 14px; }
-  .beat h2 { font: 400 clamp(40px, 6.5vw, 92px)/.95 Shrikhand, serif; margin: 0 0 22px; } .beat h2 em { font-style: normal; color: var(--pink); }
-  .beat p { font-size: 19px; color: #e7def9; max-width: 660px; margin: 0; }
-  .rv { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); } .rv.in { opacity: 1; transform: none; }
-  .rings { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 30px; }
-  .ring { text-align: center; } .ring svg { width: 200px; height: 200px; } .ring circle.f { transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1); }
-  .ring b { font: 400 40px Shrikhand; } .ring span { display: block; color: var(--dim); font-size: 14px; }
-  .mix { display: flex; height: 70px; border-radius: 35px; overflow: hidden; margin-top: 30px; max-width: 900px; }
-  .mix div { display: grid; place-items: center; font: 800 14px Poppins; color: #160f2e; text-align: center; line-height: 1.15; width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); overflow: hidden; white-space: nowrap; }
-  .heat { display: grid; grid-template-columns: 54px repeat(24, 1fr); gap: 3px; margin-top: 30px; max-width: 980px; font-size: 11px; color: var(--dim); }
-  .heat i { aspect-ratio: 1; border-radius: 4px; transform: scale(0); transition: transform .5s cubic-bezier(.3,1.6,.5,1); } .heat i.on { transform: scale(1); }
-  .end { text-align: center; } .end p { margin: 0 auto; }
-  .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-  .ctas a { text-decoration: none; font: 700 15px Poppins; padding: 13px 22px; border-radius: 999px; background: rgba(255,255,255,.08); } .ctas a.p { background: var(--yellow); color: #160f2e; }
-  .fine { font-size: 13px; color: var(--dim); max-width: 760px; margin: 26px auto 0; }
-  footer { text-align: center; padding: 30px 20px 50px; font-size: 12.5px; color: var(--dim); }
-  @media (max-width: 860px) {
-    .cases, .legend { display: none; } .q { top: 64px; left: 12px; right: 12px; width: auto; padding: 14px; } .q p { display: none; } .q h2 { font-size: 22px; }
-    .bets button { font-size: 11.5px; padding: 6px 2px; } .grow { font-size: 18px; padding: 9px; margin-top: 8px; } .out b { font-size: 30px; }
-    .timer { bottom: 8px; width: calc(100% - 16px); padding: 12px; } .trow h2 { font-size: 19px; } .heat { grid-template-columns: 40px repeat(24, 1fr); gap: 1px; }
+  /* range */
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: none; margin: 8px 0; }
+  input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 6px; border: 2px solid var(--ink); background: linear-gradient(90deg, var(--sage), var(--butter), var(--coral)); }
+  input[type=range]::-moz-range-track { height: 8px; border-radius: 6px; border: 2px solid var(--ink); background: linear-gradient(90deg, var(--sage), var(--butter), var(--coral)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -14px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--butter); cursor: grab; box-shadow: 2px 2px 0 var(--ink); }
+  input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--butter); cursor: grab; }
+  .ticks { display: flex; justify-content: space-between; font-size: 15px; color: var(--soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  .chips button { border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); padding: 2px 12px; cursor: pointer; font-size: 17px; }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  .beds { display: grid; gap: 10px; width: 100%; max-width: 440px; }
+  .bed { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; font-size: 18px; }
+  .bed .soil { height: 30px; border-radius: 16px; border: 2px solid var(--ink); background: #c69c6d; position: relative; overflow: hidden; }
+  .bed .soil i { position: absolute; inset: 0 auto 0 0; background: var(--sage); border-right: 2px solid var(--ink); width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .plays { display: grid; gap: 10px; counter-reset: p; } .plays div { display: grid; grid-template-columns: 36px 1fr; gap: 10px; font-size: 19px; line-height: 1.2; }
+  .plays div::before { counter-increment: p; content: counter(p); width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: var(--butter); display: grid; place-items: center; font-family: Fraunces, serif; font-weight: 800; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+  @media (max-width: 760px) {
+    html, body { font-size: 18px; }
+    .page { padding: 52px 8px 70px; } .sheet { grid-template-columns: 1fr; grid-template-rows: auto 1fr; max-height: none; border-radius: 10px; } .sheet::before { display: none; }
+    .side { padding: 18px 20px; justify-content: flex-start; } .side.art { padding-bottom: 0; } svg.ill { max-height: 200px; }
+    .sheet.textfirst .side.art { order: 2; } .packet { height: 120px; } .packet .b b { font-size: 30px; } .bed { grid-template-columns: 110px 1fr 40px; font-size: 15px; }
+    .pn { display: none; } .soft { font-size: 16px; }
   }
-  @media (prefers-reduced-motion: reduce) { .go { animation: none; } .rv { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .book { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<section id="stage" class="pre" aria-label="Habit Garden, a 3D game on Instacart shoppers">
-  <div id="gl"></div>
-  <div class="nogl" id="nogl"><p>The garden needs WebGL, which your browser has turned off. The story below has every number.</p></div>
-  <div class="hud top">
-    <a class="brand" href="https://case-files-pravin.vercel.app/">Habit Garden<small>CASE FILES · PRAVIN KUMAR MAHATO</small></a>
-    <nav class="cases" aria-label="Case studies">
-      <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Delivery kitchen</a>
-      <a href="https://piku020505.github.io/olist-late-deliveries/">Late deliveries</a>
-      <a href="https://piku020505.github.io/instacart-habits/" aria-current="page">Weekly habit</a>
-      <a href="https://piku020505.github.io/noisefit-review-roadmap/">Reviews to roadmap</a>
-      <a href="evidence.html">Full analysis</a>
-    </nav>
-  </div>
-  <div class="hud card q" id="q">
-    <div class="step" id="q-step">ROUND 1 · PLACE YOUR BET</div>
-    <h2 id="q-h">Which shoppers bloom into weekly regulars?</h2>
-    <p id="q-p">Each flower is about 100 real shoppers, planted by how many days they took to place their 2nd order. Bet on the ring you think blooms the most, then grow the garden.</p>
-    <div class="bets" id="bets"></div>
-    <button class="grow" id="grow" disabled>Grow the garden ✿</button>
-    <div class="out" id="out"></div>
-  </div>
-  <div class="hud card legend">
-    <h3>DAYS TO 2ND ORDER → WEEKLY REGULARS</h3>
-    <div id="lg"></div>
-    <div class="note">Bright flower = became a weekly regular (orders every 7 days or less). Grey = didn't.</div>
-  </div>
-  <div class="hud card timer" id="timer">
-    <div class="step">ROUND 2 · TIME THE REMINDER</div>
-    <div class="trow"><h2>Hit SEND when you'd remind them to restock.</h2><select id="prod" aria-label="Product"></select></div>
-    <div class="track" id="track"><div class="ax"></div><div class="band" id="band"></div><div class="pin" id="pin"></div><div class="sun" id="sun">0</div></div>
-    <div class="trow"><button class="send" id="send">SEND ✉</button><div class="tres" id="tres">The sun counts days since their last order. Half of repeat buyers come back inside a window. Can you land in it?</div></div>
-  </div>
-  <div class="intro" id="intro"><div>
-    <div class="k">GROWTH &amp; CRM CASE · 3.4M REAL INSTACART ORDERS · 206,209 SHOPPERS</div>
-    <h1>Pure Habit.</h1>
-    <p>Plant 206,209 real grocery shoppers in a rainbow garden. Bet on which ones grow into weekly regulars, then try to time the perfect restock reminder.</p>
-    <button class="go" id="go">Plant the garden ✿</button>
-    <a class="skip" href="#story">or skip to the findings ↓</a>
-  </div></div>
-</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div class="top"><span>Case files · Pravin Kumar Mahato</span><a href="https://case-files-pravin.vercel.app/">All cases ↗</a></div>
 
-<main class="story" id="story">
-  <section class="beat">
-    <div class="k rv">01 · THE HABIT</div>
-    <h2 class="rv">Only <em>1 in 4</em> shoppers becomes a weekly regular.</h2>
-    <p class="rv">How often each shopper orders, by their typical gap between orders.</p>
-    <div class="mix rv" id="mix"></div>
-  </section>
-  <section class="beat">
-    <div class="k rv">02 · THE SIGNAL</div>
-    <h2 class="rv">The 2nd order says it all. <em>Speed wins.</em></h2>
-    <p class="rv">Of all the early signals tested (first basket size, how fresh it was, what got reordered), the gap to the 2nd order separates future regulars by far the most: a 43-point spread.</p>
-    <div class="rings rv" id="rings"></div>
-  </section>
-  <section class="beat">
-    <div class="k rv">03 · THE TIMER</div>
-    <h2 class="rv">Everyone runs out on <em>their own clock.</em></h2>
-    <p class="rv">Remind each shopper on the median of their own last three gaps, instead of one timer per product, and the reminder lands within 3 days of the real restock 37.5% of the time instead of 23.4%. Tested on 1.57 million repurchases.</p>
-    <div class="rings rv" id="rings2"></div>
-  </section>
-  <section class="beat">
-    <div class="k rv">04 · THE MOMENT</div>
-    <h2 class="rv"><em>57%</em> of orders land between 10am and 4pm.</h2>
-    <p class="rv">Share of all orders by day code (as Instacart publishes it, 0-6) and hour. Send before the peak, not during it.</p>
-    <div class="heat rv" id="heat"></div>
-  </section>
-  <section class="beat end">
-    <div class="k rv">05 · THE PLAYBOOK</div>
-    <h2 class="rv">Win the <em>second order</em> inside a week.</h2>
-    <p class="rv">Then switch every shopper to a personal restock timer and send it late morning. Each play comes with an A/B test in the memo (3,910 users per arm to detect a 3-point lift).</p>
-    <div class="ctas rv"><a class="p" href="#stage">Play again ↑</a><a href="evidence.html">Full analysis &amp; charts</a><a href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Read the memo</a><a href="https://github.com/piku020505/instacart-habits">Code &amp; data</a></div>
-    <p class="fine rv">Data: Instacart Market Basket Analysis (public, 3.4M orders). Weekly regular = median gap of 7 days or less. These are correlations, so the second-order push needs the test before anyone claims it causes the habit. In the garden, one flower ≈ 100 shoppers and each ring blooms at its real rate.</p>
-  </section>
+<main class="book" id="book" tabindex="0" aria-label="Picture book, swipe or use the arrow keys to turn pages">
+  <!-- 1 cover -->
+  <section class="page"><div class="sheet">
+    <div class="side"><p class="soft">A growth & CRM case, told as a picture book</p><h1>The Habit <i>Garden</i></h1>
+      <p>206,209 grocery shoppers. 3.4 million real orders. Some of them turned into weekly regulars, and most didn't. This book is about telling them apart early, and about when to knock on their door.</p>
+      <button class="btn" data-go="1">Open the book →</button></div>
+    <div class="side art"><svg class="ill wob" viewBox="0 0 400 400" id="ill-cover"></svg></div>
+    <span class="pn r">i</span></div></section>
+
+  <!-- 2 meet -->
+  <section class="page"><div class="sheet">
+    <div class="side art"><svg class="ill" viewBox="0 0 400 400" id="ill-seeds"></svg></div>
+    <div class="side"><h2>Plant 100 shoppers.</h2><p>Every shopper here placed at least four orders, so nobody in this book left after the first one. The question is how <span class="hl">often</span> they come back.</p>
+      <div class="big" id="p2big"></div><p>become <b>weekly regulars</b>, meaning they keep ordering every 7 days or less from their 4th order on.</p>
+      <p class="soft">Each flower is about 2,000 real shoppers. Turn the page to find out what made them bloom.</p></div>
+    <span class="pn l">1</span><span class="pn r">2</span></div></section>
+
+  <!-- 3 packets -->
+  <section class="page"><div class="sheet textfirst">
+    <div class="side"><h2>Which seed packet <i>predicts</i> a bloom?</h2><p>You can see four things about a new shopper. Pick the one you think says most about whether they'll become weekly. Tap a packet to flip it.</p>
+      <div class="packets" id="packets"></div></div>
+    <div class="side"><div class="verdict" id="pk-v">The back of each packet shows how far the weekly rate moves across its groups, in percentage points.</div>
+      <p class="soft" id="pk-n"></p></div>
+    <span class="pn l">3</span><span class="pn r">4</span></div></section>
+
+  <!-- 4 rain -->
+  <section class="page"><div class="sheet">
+    <div class="side art"><svg class="ill" viewBox="0 0 400 400" id="ill-grow"></svg></div>
+    <div class="side"><h2>Slide the days until the <i>second</i> order.</h2><p>Same shopper, different wait between their first and second order. Watch what happens to the garden.</p>
+      <input type="range" id="gap" min="0" max="5" step="1" value="5" aria-label="Days until the second order">
+      <div class="ticks" id="gap-t"></div>
+      <div class="big" id="gap-big"></div><p id="gap-p"></p>
+      <p class="soft">This is a correlation. Some people are weekly shoppers from day one, so the nudge has to be tested (last page).</p></div>
+    <span class="pn l">5</span><span class="pn r">6</span></div></section>
+
+  <!-- 5 sun timing -->
+  <section class="page"><div class="sheet textfirst">
+    <div class="side"><h2>Water it at the <i>right</i> time.</h2><p>Pick a staple, then drag the sun to the day you'd send the "running low?" reminder after the last purchase.</p>
+      <div class="chips" id="prods"></div>
+      <input type="range" id="sun" min="1" max="30" step="1" value="3" aria-label="Day to send the reminder">
+      <div class="ticks"><span>day 1</span><span>day 15</span><span>day 30</span></div>
+      <p id="sun-p" style="min-height:56px"></p>
+      <button class="btn" id="sun-go">Send it ☀</button></div>
+    <div class="side art"><svg class="ill" viewBox="0 0 400 300" id="ill-sun"></svg><p class="soft" id="sun-n"></p></div>
+    <span class="pn l">7</span><span class="pn r">8</span></div></section>
+
+  <!-- 6 rhythms -->
+  <section class="page"><div class="sheet">
+    <div class="side"><h2>Every bed has its own <i>rhythm.</i></h2><p>Shoppers sorted by their usual gap between orders. Watering the slow beds every week only drowns them in messages.</p>
+      <div class="beds" id="beds"></div></div>
+    <div class="side"><h2>And the garden wakes at <i>10am.</i></h2><p><span class="hl" id="hr-t"></span></p><svg class="ill" viewBox="0 0 400 200" id="ill-hours"></svg><p class="soft">Instacart didn't publish which weekday is day 0, so I keep the day numbers as they are.</p></div>
+    <span class="pn l">9</span><span class="pn r">10</span></div></section>
+
+  <!-- 7 back cover -->
+  <section class="page"><div class="sheet">
+    <div class="side"><h2>The gardener's <i>plan</i></h2><div class="plays">
+      <div><span><b>Get the second order inside 7 days.</b> A day-3 reminder with a small incentive, tested against a holdout.</span></div>
+      <div><span><b>Personal replenishment timers</b> once someone has bought an item four times.</span></div>
+      <div><span><b>Cap messages to each shopper's rhythm,</b> above all for the 30+ day group.</span></div>
+      <div><span><b>Send before the late-morning peak,</b> not in the evening.</span></div></div></div>
+    <div class="side"><h2>The test to run first</h2><p id="ab"></p>
+      <div class="links"><a class="btn" href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Read the memo</a><a class="btn ghost" href="evidence.html">Full analysis</a><a class="btn ghost" href="https://github.com/piku020505/instacart-habits">Code</a></div>
+      <p class="soft" style="margin-top:18px">Other cases: <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Kitchen Wars</a> · <a href="https://piku020505.github.io/olist-late-deliveries/">Night Shift</a> · <a href="https://piku020505.github.io/noisefit-review-roadmap/">Swipe the Complaints</a></p></div>
+    <span class="pn l">11</span><span class="pn r">12</span></div></section>
 </main>
-<footer>Habit Garden · built by Pravin Kumar Mahato · data: Instacart (public, Hugging Face) · 3D: three.js</footer>
+<nav class="nav"><button class="arr" id="prev" aria-label="Previous page">←</button><div class="dots" id="dots"></div><button class="arr" id="next" aria-label="Next page">→</button></nav>
 
-<script>const D = /*DATA*/null;</script>
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
 <script>
+const D = /*DATA*/null;
 (function () {
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function el(t, c, x, p) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; }
-  var NS = "http://www.w3.org/2000/svg";
-  function svg(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-  var cols = ["#54e08a", "#ffd84d", "#ffa53b", "#ff6fa8"], M = document.getElementById("mix");
-  D.cadence.forEach(function (c, i) { var d = el("div", null, null, M); d.style.background = cols[i]; d.dataset.w = c.share_pct; el("span", null, c.cadence.replace(" (7 days or less)", "") + " · " + Math.round(c.share_pct) + "%", d); });
-  function ring(host, pct, label, color) { var w = el("div", "ring", null, host), s = svg("svg", { viewBox: "0 0 200 200" }, w);
-    svg("circle", { cx: 100, cy: 100, r: 80, fill: "none", stroke: "rgba(255,255,255,.1)", "stroke-width": 22 }, s);
-    var C = 2 * Math.PI * 80, f = svg("circle", { class: "f", cx: 100, cy: 100, r: 80, fill: "none", stroke: color, "stroke-width": 22, "stroke-linecap": "round", "stroke-dasharray": C, "stroke-dashoffset": C, transform: "rotate(-90 100 100)" }, s);
-    f.dataset.off = C * (1 - pct / 100);
-    var t = svg("text", { x: 100, y: 112, "text-anchor": "middle", fill: "#fff8ec", "font-family": "Shrikhand, serif", "font-size": 40 }, s); t.textContent = pct.toFixed(1) + "%";
-    el("span", null, label, w); }
-  var S = D.summary;
-  ring(document.getElementById("rings"), S.weekly_if_second_within_7_pct, "2nd order within 7 days → weekly regulars", "#54e08a");
-  ring(document.getElementById("rings"), S.weekly_if_second_30plus_pct, "2nd order after 30+ days → weekly regulars", "#ff6fa8");
-  ring(document.getElementById("rings2"), D.timers[1].within_3_days_pct, "personal timer within 3 days", "#ffd84d");
-  ring(document.getElementById("rings2"), D.timers[0].within_3_days_pct, "same timer for everyone", "#a68bff");
-  var H = document.getElementById("heat"), mx = Math.max.apply(null, D.timing.map(function (r) { return Math.max.apply(null, r); }));
-  el("span", null, "", H); for (var h = 0; h < 24; h++) el("span", null, h % 3 ? "" : String(h), H);
-  D.timing.forEach(function (row, d) { el("span", null, "day " + d, H); row.forEach(function (v) { var c = el("i", null, null, H); var k = v / mx;
-    c.style.background = "rgba(" + Math.round(90 + 165 * k) + "," + Math.round(111 + 60 * (1 - k)) + "," + Math.round(255 - 87 * k) + "," + (0.15 + .85 * k) + ")"; c.title = "day " + d + ", " + v.toFixed(2) + "% of orders"; }); });
-  function show(e) { e.classList.add("in"); e.querySelectorAll("[data-w]").forEach(function (d) { d.style.width = d.dataset.w + "%"; });
-    e.querySelectorAll("circle.f").forEach(function (c) { c.style.strokeDashoffset = c.dataset.off; });
-    e.querySelectorAll(".heat i").forEach(function (c, k) { setTimeout(function () { c.classList.add("on"); }, reduce ? 0 : (k % 24) * 25 + Math.floor(k / 24) * 40); }); }
-  var items = document.querySelectorAll(".rv");
-  if (reduce || !("IntersectionObserver" in window)) { items.forEach(show); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { threshold: .2 });
-  items.forEach(function (i) { io.observe(i); });
+  const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg", S = D.summary;
+  const sv = (t, a, p) => { const e = document.createElementNS(NS, t); Object.entries(a || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (p) p.appendChild(e); return e; };
+  const el = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; };
+  const INK = "#3b2f2a", PET = ["#f08a6c", "#f6cf5f", "#b07aa1", "#9cc7e0"];
+
+  // flower drawing
+  function flower(g, x, y, h, bloom, col, s) { s = s || 1; const st = sv("path", { d: `M${x},${y} C${x - 6 * s},${y - h * .4} ${x + 6 * s},${y - h * .7} ${x},${y - h}`, fill: "none", stroke: "#5f8f5a", "stroke-width": 3 * s, "stroke-linecap": "round" }, g);
+    sv("path", { d: `M${x},${y - h * .45} q${10 * s},${-10 * s} ${18 * s},${-4 * s} q${-8 * s},${8 * s} ${-18 * s},${4 * s}`, fill: "#8fb08a", stroke: INK, "stroke-width": 1.5 * s }, g);
+    if (bloom) { for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; sv("ellipse", { cx: x + Math.cos(a) * 7 * s, cy: y - h + Math.sin(a) * 7 * s, rx: 6 * s, ry: 4.5 * s, transform: `rotate(${a * 57.3} ${x + Math.cos(a) * 7 * s} ${y - h + Math.sin(a) * 7 * s})`, fill: col, stroke: INK, "stroke-width": 1.4 * s }, g); }
+      sv("circle", { cx: x, cy: y - h, r: 4.5 * s, fill: "#f6cf5f", stroke: INK, "stroke-width": 1.4 * s }, g); }
+    else sv("circle", { cx: x, cy: y - h, r: 3.5 * s, fill: "#c9b99a", stroke: INK, "stroke-width": 1.2 * s }, g); }
+
+  // cover: watering can + three flowers + sun
+  { const s = $("ill-cover"); sv("circle", { cx: 320, cy: 80, r: 40, fill: "#f6cf5f", stroke: INK, "stroke-width": 3 }, s);
+    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; sv("line", { x1: 320 + Math.cos(a) * 52, y1: 80 + Math.sin(a) * 52, x2: 320 + Math.cos(a) * 66, y2: 80 + Math.sin(a) * 66, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, s); }
+    sv("path", { d: "M30,330 Q200,300 370,330 L370,380 L30,380 Z", fill: "#c69c6d", stroke: INK, "stroke-width": 3 }, s);
+    [[110, 150, 0], [200, 210, 1], [290, 130, 2]].forEach(([x, h, c]) => flower(s, x, 325, h, true, PET[c], 2));
+    sv("path", { d: "M40,190 l60,0 l10,50 l-70,0 z M100,200 l40,-30 M40,205 q-25,5 -20,30", fill: "#9cc7e0", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, s);
+    [0, 1, 2].forEach((k) => sv("line", { x1: 146 + k * 6, y1: 168 + k * 8, x2: 156 + k * 8, y2: 200 + k * 10, stroke: "#9cc7e0", "stroke-width": 3, "stroke-linecap": "round", "stroke-dasharray": "4 6" }, s)); }
+
+  // page 2: 100 seeds, weekly share bloom
+  const wk = Math.round(S.weekly_regular_pct); $("p2big").textContent = S.weekly_regular_pct.toFixed(0) + " in 100";
+  { const s = $("ill-seeds"); const g = sv("g", {}, s); const bloomIdx = new Set(); let k = 0; const order = Array.from({ length: 100 }, (_, i) => (i * 37) % 100); order.slice(0, wk).forEach((i) => bloomIdx.add(i));
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) { const i = r * 10 + c; flower(g, 22 + c * 39, 48 + r * 38, 22, bloomIdx.has(i), PET[i % 4], .7); } }
+
+  // page 3: packets
+  const SP = S.signal_spread_pts, PK = [["first_basket_items", "Size of the first basket", "#f6cf5f"], ["first_basket_fresh_share", "Share of fresh food in it", "#8fb08a"], ["second_basket_repeat_share", "How much the 2nd basket repeats the 1st", "#9cc7e0"], ["gap_1_to_2", "Days until the 2nd order", "#f08a6c"]];
+  const bestK = Object.keys(SP).reduce((a, b) => SP[b] > SP[a] ? b : a);
+  PK.forEach(([k, name, c]) => { const b = el("button", "packet" + (k === bestK ? " win" : "")); b.style.setProperty("--c", c); const f = el("div", "f", null, b); el("b", null, name, f); el("small", null, "SEED PACKET · tap", f);
+    const bk = el("div", "b", null, b); el("b", null, SP[k].toFixed(1) + " pts", bk); el("small", null, k === bestK ? "the weekly rate swings this much" : "barely moves the weekly rate", bk);
+    b.addEventListener("click", () => { const first = !document.querySelector(".packet.flip"); b.classList.add("flip");
+      if (first) $("pk-v").textContent = k === bestK ? "Yes! Timing is the signal. Nothing else comes close." : "That one barely matters. Flip the others to find the real signal.";
+      if (document.querySelectorAll(".packet.flip").length === PK.length || k === bestK) $("pk-n").textContent = "Basket size, fresh food and repeat items each move the weekly rate by 5 points or less. The gap before the 2nd order moves it by " + SP.gap_1_to_2.toFixed(0) + " points.";
+    }); $("packets").appendChild(b); });
+
+  // page 4: grow with gap
+  const G = D.signals.filter((s) => s.signal === "gap_1_to_2");
+  $("gap-t").textContent = ""; G.forEach((g) => el("span", null, g.bucket.replace(" days", "d"), $("gap-t")));
+  const grow = $("ill-grow"); sv("path", { d: "M20,350 Q200,330 380,350 L380,390 L20,390 Z", fill: "#c69c6d", stroke: INK, "stroke-width": 3 }, grow);
+  const cloud = sv("g", {}, grow); sv("path", { d: "M80,70 a30,30 0 0 1 55,-15 a35,35 0 0 1 65,5 a25,25 0 0 1 20,45 l-130,0 a25,25 0 0 1 -10,-35z", fill: "#fff", stroke: INK, "stroke-width": 3 }, cloud);
+  const rain = sv("g", {}, cloud); const fl = sv("g", {}, grow);
+  function drawGap(i) { const g = G[i], n = Math.round(g.weekly_pct / 100 * 20); fl.textContent = ""; rain.textContent = "";
+    const drops = Math.round((G.length - i) * 3); for (let k = 0; k < drops; k++) sv("line", { x1: 90 + (k * 23) % 140, y1: 120 + (k * 17) % 50, x2: 86 + (k * 23) % 140, y2: 134 + (k * 17) % 50, stroke: "#9cc7e0", "stroke-width": 3, "stroke-linecap": "round" }, rain);
+    for (let k = 0; k < 20; k++) { const x = 40 + (k % 10) * 36, y = k < 10 ? 300 : 345, h = 40 + ((k * 13) % 30); flower(fl, x, y, h, k * 7 % 20 < n, PET[k % 4], 1); }
+    $("gap-big").textContent = g.weekly_pct.toFixed(0) + "%"; $("gap-p").textContent = "of shoppers whose 2nd order came after " + g.bucket + " became weekly regulars (" + g.users.toLocaleString("en-US") + " shoppers)."; }
+  $("gap").addEventListener("input", (e) => drawGap(+e.target.value)); drawGap(5);
+
+  // page 5: sun timing
+  const PR = D.replenish.slice(0, 15).filter((p, i, a) => a.findIndex((q) => q.product_name.replace("Organic ", "").replace("Bag of ", "") === p.product_name.replace("Organic ", "").replace("Bag of ", "")) === i).slice(0, 5);
+  let prod = PR[0]; PR.forEach((p, i) => { const b = el("button", null, p.product_name.replace("Bag of ", ""), $("prods")); b.setAttribute("aria-pressed", i ? "false" : "true");
+    b.addEventListener("click", () => { prod = p; $("prods").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); drawSun(false); }); });
+  const sunS = $("ill-sun"); const X = (d) => 30 + (d - 1) / 29 * 340;
+  function drawSun(show) { sunS.textContent = ""; const d = +$("sun").value;
+    sv("path", { d: "M20,250 L380,250", stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, sunS);
+    for (let k = 1; k <= 30; k += 1) sv("line", { x1: X(k), y1: 246, x2: X(k), y2: k % 5 ? 252 : 258, stroke: INK, "stroke-width": 2 }, sunS);
+    [1, 10, 20, 30].forEach((k) => { const t = sv("text", { x: X(k), y: 280, "text-anchor": "middle", "font-size": 16, fill: "#7d6a5e", "font-family": "Patrick Hand" }, sunS); t.textContent = k + "d"; });
+    if (show) { sv("rect", { x: X(prod.p25_days), y: 200, width: X(prod.p75_days) - X(prod.p25_days), height: 44, rx: 10, fill: "rgba(143,176,138,.45)", stroke: INK, "stroke-width": 2, "stroke-dasharray": "5 5" }, sunS);
+      sv("line", { x1: X(prod.median_days), y1: 190, x2: X(prod.median_days), y2: 250, stroke: "#5f8f5a", "stroke-width": 4 }, sunS);
+      const t = sv("text", { x: X(prod.median_days), y: 184, "text-anchor": "middle", "font-size": 17, fill: INK, "font-family": "Patrick Hand" }, sunS); t.textContent = "median " + prod.median_days + "d"; }
+    const arc = 250 - Math.sin((d - 1) / 29 * Math.PI) * 170, cx = X(d);
+    sv("path", { d: `M${X(1)},250 Q200,${-90} ${X(30)},250`, fill: "none", stroke: "#f6cf5f", "stroke-width": 2, "stroke-dasharray": "3 7" }, sunS);
+    sv("circle", { cx, cy: arc, r: 20, fill: "#f6cf5f", stroke: INK, "stroke-width": 3 }, sunS);
+    for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; sv("line", { x1: cx + Math.cos(a) * 26, y1: arc + Math.sin(a) * 26, x2: cx + Math.cos(a) * 34, y2: arc + Math.sin(a) * 34, stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round" }, sunS); }
+    if (!show) $("sun-p").textContent = "Reminder on day " + d + " after the last " + prod.product_name.replace("Bag of ", "").toLowerCase() + "."; }
+  $("sun").addEventListener("input", () => drawSun(false));
+  $("sun-go").addEventListener("click", () => { const d = +$("sun").value; drawSun(true); const near = Math.abs(d - prod.median_days) <= 3, inside = d >= prod.p25_days && d <= prod.p75_days;
+    $("sun-p").textContent = near ? "Lovely timing. Day " + d + " is within 3 days of the typical repurchase (day " + prod.median_days + ")." : inside ? "Inside the usual window (" + prod.p25_days + "-" + prod.p75_days + " days), but " + Math.abs(d - prod.median_days) + " days off the typical day." : d < prod.p25_days ? "Too early. Most people still have some left." : "Too late. They've probably restocked somewhere else.";
+    $("sun-n").textContent = "The catch: even the typical day only lands within 3 days " + D.timers[0].within_3_days_pct + "% of the time, because shoppers differ. A personal timer (the median of a shopper's own last 3 gaps) lands " + D.timers[1].within_3_days_pct + "% of the time, tested on " + (D.timers[1].repurchases_tested / 1e6).toFixed(2) + "M real repurchases."; });
+  drawSun(false);
+
+  // page 6: beds + hours
+  D.cadence.forEach((c) => { const b = el("div", "bed", null, $("beds")); el("span", null, c.cadence.replace(" (7 days or less)", ""), b); const s = el("div", "soil", null, b); const i = el("i", null, null, s); i.dataset.w = c.share_pct / 35 * 100; el("b", null, Math.round(c.share_pct) + "%", b); });
+  $("hr-t").textContent = S.orders_10am_to_4pm_pct.toFixed(0) + "% of orders arrive between 10am and 4pm.";
+  { const s = $("ill-hours"), hrs = Array.from({ length: 24 }, (_, h) => D.timing.reduce((a, r) => a + r[h], 0)), mx = Math.max(...hrs);
+    hrs.forEach((v, h) => { const x = 14 + h * 15.5, hh = v / mx * 140, on = h >= 10 && h < 16;
+      sv("rect", { x, y: 170 - hh, width: 11, height: hh, rx: 5, fill: on ? "#f08a6c" : "#e2cfa9", stroke: INK, "stroke-width": 1.5 }, s); });
+    [[0, "12am"], [6, "6am"], [10, "10am"], [16, "4pm"], [21, "9pm"]].forEach(([h, t]) => { const e = sv("text", { x: 19 + h * 15.5, y: 192, "text-anchor": "middle", "font-size": 14, fill: "#7d6a5e", "font-family": "Patrick Hand" }, s); e.textContent = t; }); }
+  $("ab").textContent = "A day-3 reminder plus a small second-order incentive, against a holdout. Today " + S.second_order_within_7_pct.toFixed(1) + "% of new shoppers order again within 7 days. Spotting a 3-point lift (80% power, 5% significance) takes 3,910 shoppers per arm. The real prize is the weekly-regular rate 8 weeks later.";
+
+  // ---- book navigation
+  const book = $("book"), pages = [...book.querySelectorAll(".page")]; let cur = 0;
+  pages.forEach((_, i) => { const b = el("button", null, null, $("dots")); b.setAttribute("aria-label", "Page " + (i + 1)); b.addEventListener("click", () => go(i)); });
+  function go(i) { i = Math.max(0, Math.min(pages.length - 1, i)); book.scrollTo({ left: i * book.clientWidth }); }
+  function mark() { cur = Math.round(book.scrollLeft / book.clientWidth); [...$("dots").children].forEach((d, i) => d.setAttribute("aria-current", i === cur ? "true" : "false"));
+    $("prev").disabled = cur === 0; $("next").disabled = cur === pages.length - 1;
+    if (cur === 5) document.querySelectorAll(".soil i").forEach((i) => { i.style.width = i.dataset.w + "%"; }); }
+  book.addEventListener("scroll", () => { clearTimeout(mark.t); mark.t = setTimeout(mark, 60); });
+  $("prev").addEventListener("click", () => go(cur - 1)); $("next").addEventListener("click", () => go(cur + 1));
+  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
+  addEventListener("keydown", (e) => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(cur + 1); } if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); } });
+  addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !((x) => x && x.scrollHeight > x.clientHeight + 2)(e.target.closest(".side"))) { e.preventDefault(); if (!go.lock) { go(cur + (e.deltaY > 0 ? 1 : -1)); go.lock = true; setTimeout(() => go.lock = false, 650); } } }, { passive: false });
+  mark();
 })();
-</script>
-<script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = (id) => document.getElementById(id);
-const el = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; };
-const fmt = (n) => Math.round(n).toLocaleString("en-US");
-const S = D.summary;
-const B = D.signals.filter((s) => s.signal === "gap_1_to_2");
-const COLS = ["#5aa9ff", "#a68bff", "#ff6fa8", "#ffa53b", "#ffd84d", "#54e08a"];
-const PER = 100;
-
-// legend + bets
-const LG = $("lg"), lrows = [];
-B.forEach((b, i) => { const r = el("div", "lr", null, LG); const d = el("i", null, null, r); d.style.background = COLS[i]; el("span", null, b.bucket, r); lrows.push(el("b", null, "?", r)); });
-let bet = null; const BT = $("bets");
-B.forEach((b, i) => { const x = el("button", null, b.bucket.replace(" days", "d"), BT); x.style.background = COLS[i]; x.setAttribute("aria-pressed", "false");
-  x.addEventListener("click", () => { bet = i; BT.querySelectorAll("button").forEach((y, k) => y.setAttribute("aria-pressed", k === i ? "true" : "false")); $("grow").disabled = false; }); });
-
-let gl = true; try { const t = document.createElement("canvas"); gl = !!(t.getContext("webgl2") || t.getContext("webgl")); } catch (e) { gl = false; }
-if (!gl) $("nogl").style.display = "grid";
-const host = $("gl");
-const renderer = gl ? new THREE.WebGLRenderer({ antialias: true, alpha: true }) : null;
-const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x160f2e, 90, 220);
-const camera = new THREE.PerspectiveCamera(42, 1, .1, 600); camera.position.set(0, 120, 30);
-let controls, composer, bloom;
-if (gl) { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; host.appendChild(renderer.domElement);
-  controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false; controls.maxPolarAngle = 1.35; controls.minPolarAngle = .4;
-  controls.target.set(0, 6, 0); controls.autoRotate = !reduce; controls.autoRotateSpeed = .3;
-  if (matchMedia("(pointer: coarse)").matches) { controls.enableRotate = false; renderer.domElement.style.touchAction = "pan-y"; }
-  composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .75, .6, .3); composer.addPass(bloom); composer.addPass(new OutputPass()); }
-scene.add(new THREE.HemisphereLight(0xffd9f0, 0x2a1650, 1.3)); const sun = new THREE.DirectionalLight(0xfff0c8, 1.4); sun.position.set(30, 80, 40); scene.add(sun);
-
-// island
-const island = new THREE.Mesh(new THREE.CylinderGeometry(62, 40, 14, 64, 1), new THREE.MeshStandardMaterial({ color: 0x3a2466, roughness: .9 })); island.position.y = -7.2; scene.add(island);
-const grass = new THREE.Mesh(new THREE.CircleGeometry(62, 64), new THREE.MeshStandardMaterial({ color: 0x2b6b4a, roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -.15; scene.add(grass);
-// rainbow arcs (bands) on the island: ring i spans radius r0..r1 over a half circle
-const R0 = 10, RW = 7.6;
-B.forEach((b, i) => { const g = new THREE.RingGeometry(R0 + i * RW + .4, R0 + (i + 1) * RW - .4, 96, 1, 0, Math.PI);
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(COLS[i]).multiplyScalar(.35), roughness: .9 })); m.rotation.x = -Math.PI / 2; m.position.y = -.05; scene.add(m); });
-// clouds
-const clouds = new THREE.Group(); scene.add(clouds);
-for (let i = 0; i < 14; i++) { const c = new THREE.Group(); for (let k = 0; k < 4; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(3 + Math.random() * 3, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffe6f4, roughness: 1, emissive: 0x3b1f6b, emissiveIntensity: .3 }));
-    s.position.set(k * 4 - 6, Math.random() * 2, Math.random() * 3); c.add(s); } const a = Math.random() * 6.28, r = 85 + Math.random() * 40; c.position.set(Math.cos(a) * r, -12 + Math.random() * 30, Math.sin(a) * r); clouds.add(c); }
-// stars
-{ const n = 700, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, r = 200 + Math.random() * 100; p[i * 3] = Math.cos(a) * r; p[i * 3 + 1] = 10 + Math.random() * 160; p[i * 3 + 2] = Math.sin(a) * r; }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1, transparent: true, opacity: .8 }))); }
-
-// flowers (instanced): stem + head + bud
-const flowers = []; B.forEach((b, i) => { const n = Math.round(b.users / PER), w = Math.round(n * b.weekly_pct / 100);
-  for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI, r = R0 + i * RW + .9 + Math.random() * (RW - 1.8); flowers.push({ ring: i, win: false, x: Math.cos(a) * r, z: -Math.sin(a) * r, d: (a / Math.PI) * .6 + Math.random() * .4, s: .8 + Math.random() * .5 }); }
-  // mark winners randomly but exactly w per ring
-  const idx = flowers.map((f, j) => f.ring === i ? j : -1).filter((j) => j >= 0); for (let k = idx.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [idx[k], idx[j]] = [idx[j], idx[k]]; }
-  idx.slice(0, w).forEach((j) => { flowers[j].win = true; }); });
-const NF = flowers.length;
-const stemG = new THREE.CylinderGeometry(.08, .1, 1, 5); stemG.translate(0, .5, 0);
-const headG = new THREE.IcosahedronGeometry(.95, 0); headG.scale(1, .6, 1);
-const stems = new THREE.InstancedMesh(stemG, new THREE.MeshStandardMaterial({ color: 0x5fd18a }), NF);
-const heads = new THREE.InstancedMesh(headG, new THREE.MeshStandardMaterial({ roughness: .5 }), NF);
-scene.add(stems, heads);
-const dummy = new THREE.Object3D(), cWin = flowers.map((f) => new THREE.Color(COLS[f.ring])), cGrey = new THREE.Color(0x4a4458), cBud = new THREE.Color(0x9be7b2);
-let growT = -1, planted = 0;
-function place(t) { for (let j = 0; j < NF; j++) { const f = flowers[j];
-    const pl = Math.min(1, Math.max(0, planted * 1.6 - f.d)), g = growT < 0 ? 0 : Math.min(1, Math.max(0, (t - f.d * 1.4) / 1.2));
-    const h = (.6 + (f.win ? 3.6 : 1.2) * g) * f.s * pl;
-    dummy.position.set(f.x, 0, f.z); dummy.rotation.set(f.win ? 0 : .9 * g, f.d * 20, 0); dummy.scale.set(1, Math.max(.001, h), 1); dummy.updateMatrix(); stems.setMatrixAt(j, dummy.matrix);
-    const hp = new THREE.Vector3(0, h, 0).applyEuler(dummy.rotation); dummy.position.set(f.x + hp.x, hp.y, f.z + hp.z);
-    const hs = pl * (growT < 0 ? .45 : (f.win ? .5 + 1.9 * g : .5 - .25 * g)) * f.s; dummy.scale.setScalar(Math.max(.001, hs)); dummy.updateMatrix(); heads.setMatrixAt(j, dummy.matrix);
-    heads.setColorAt(j, growT < 0 ? cBud : (f.win ? cBud.clone().lerp(cWin[j], g) : cBud.clone().lerp(cGrey, g))); }
-  stems.instanceMatrix.needsUpdate = true; heads.instanceMatrix.needsUpdate = true; heads.instanceColor.needsUpdate = true; }
-place(0);
-
-// sparkles over winners after grow
-const SP = 600, spPos = new Float32Array(SP * 3), spG = new THREE.BufferGeometry(); spG.setAttribute("position", new THREE.BufferAttribute(spPos, 3));
-const spM = new THREE.PointsMaterial({ color: 0xfff3b0, size: .35, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }); scene.add(new THREE.Points(spG, spM));
-const winners = flowers.filter((f) => f.win); for (let i = 0; i < SP; i++) { const f = winners[Math.floor(Math.random() * winners.length)]; spPos.set([f.x, 3 + Math.random() * 6, f.z], i * 3); }
-
-// ring labels (canvas sprites)
-B.forEach((b, i) => { const c = document.createElement("canvas"); c.width = 256; c.height = 64; const x = c.getContext("2d"); x.fillStyle = COLS[i]; x.font = "800 34px Poppins, sans-serif"; x.textAlign = "center"; x.fillText(b.bucket, 128, 44);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); s.scale.set(9, 2.25, 1); const r = R0 + (i + .5) * RW; s.position.set(r, 1.4, 2.4); scene.add(s);
-  const s2 = s.clone(); s2.position.set(-r, 1.4, 2.4); scene.add(s2); });
-
-// ---- round 1
-let startedAt = 0, started = false;
-function start() { if (started) return; started = true; $("intro").classList.add("off"); $("stage").classList.remove("pre"); startedAt = performance.now();
-  if (gl) fly = { t0: performance.now(), d: reduce ? 1 : 2600, p0: camera.position.clone(), p1: new THREE.Vector3(0, 62, 86) }; }
-$("go").addEventListener("click", start); $("intro").querySelector(".skip").addEventListener("click", start);
-let fly = null, growStart = 0;
-$("grow").addEventListener("click", () => { if (bet == null) return; $("grow").disabled = true; growT = 0; growStart = performance.now(); if (!gl) finishGrow();
-  else setTimeout(finishGrow, reduce ? 0 : 2600); });
-function finishGrow() { const best = B.reduce((m, b, i) => b.weekly_pct > B[m].weekly_pct ? i : m, 0);
-  B.forEach((b, i) => { lrows[i].textContent = b.weekly_pct.toFixed(0) + "%"; });
-  const O = $("out"); O.textContent = "";
-  const big = el("b", null, (bet === best ? "You called it! " : "") + B[bet].weekly_pct.toFixed(0) + "%", O);
-  O.appendChild(document.createTextNode("of shoppers whose 2nd order came after " + B[bet].bucket + " bloomed into weekly regulars. " +
-    (bet === best ? "The fastest ring wins: " : "The winner was " + B[best].bucket + ": ") + B[best].weekly_pct.toFixed(0) + "%, against " + B[B.length - 1].weekly_pct.toFixed(0) + "% for 30+ days."));
-  $("bets").style.display = "none"; $("grow").style.display = "none";
-  $("q-step").textContent = "ROUND 1 · RESULT"; $("q-h").textContent = "Speed wins the habit.";
-  $("q-p").textContent = fmt(B.reduce((a, b) => a + b.users, 0)) + " real shoppers planted. Drag to look around, then try round 2 below.";
-  setTimeout(() => $("timer").classList.add("on"), reduce ? 0 : 600); }
-
-// ---- round 2: reminder timer
-const R = D.replenish, sel = $("prod"); R.forEach((r, i) => { const o = el("option", null, r.product_name, sel); o.value = i; });
-const MAXD = 30, track = $("track");
-[0, 7, 14, 21, 30].forEach((d) => { const t = el("span", "tk", d === 30 ? "30 days" : "day " + d, track); t.style.left = (100 * d / MAXD) + "%"; });
-let day = 0, running = true, tries = 0, hits = 0;
-function resetRound() { day = 0; running = true; $("band").classList.remove("on"); $("pin").classList.remove("on"); $("send").textContent = "SEND ✉"; }
-sel.addEventListener("change", resetRound);
-$("send").addEventListener("click", () => { if (!running) { resetRound(); return; } running = false; const r = R[+sel.value], d = Math.round(day);
-  const b = $("band"); b.style.left = (100 * r.p25_days / MAXD) + "%"; b.style.width = (100 * (r.p75_days - r.p25_days) / MAXD) + "%"; b.classList.add("on");
-  const p = $("pin"); p.style.left = (100 * r.median_days / MAXD) + "%"; p.classList.add("on");
-  const inside = d >= r.p25_days && d <= r.p75_days, close = Math.abs(d - r.median_days) <= 3; tries++; if (close) hits++;
-  const T = $("tres"); T.textContent = "";
-  el("b", null, close ? "Perfect timing! " : inside ? "In the window. " : d < r.p25_days ? "Too early. " : "Too late, they've probably restocked. ", T);
-  T.appendChild(document.createTextNode("You sent on day " + d + ". For " + r.product_name + ", half of repeat buyers return by day " + r.median_days + " and the middle half between day " + r.p25_days + " and " + r.p75_days +
-    ". You hit within 3 days " + hits + " of " + tries + " tries. A personal timer per shopper does it " + D.timers[1].within_3_days_pct + "% of the time, against " + D.timers[0].within_3_days_pct + "% for one timer for all."));
-  $("send").textContent = "AGAIN ↻"; });
-
-function size() { if (!gl) return; const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h); camera.aspect = w / h; camera.fov = w < 700 ? 64 : 42; camera.updateProjectionMatrix(); }
-addEventListener("resize", size); size();
-let visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe($("stage"));
-let last = performance.now();
-function frame(now) { requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (running && $("timer").classList.contains("on")) { day = (day + dt * (reduce ? 4 : 7)) % (MAXD + 1); const s = $("sun"); s.style.left = (100 * day / MAXD) + "%"; s.textContent = Math.floor(day); }
-  if (!gl || !visible) return;
-  if (started && planted < 1) { planted = Math.min(1, (now - startedAt) / 2200); place(0); if (reduce) { planted = 1; place(0); } }
-  if (growT >= 0 && growT < 3) { growT = reduce ? 3 : Math.max(0.001, (performance.now() - growStart) / 1000); place(growT); spM.opacity = Math.min(.35, Math.max(0, growT - 1.8)); }
-  if (spM.opacity > 0) { for (let i = 0; i < SP; i++) { spPos[i * 3 + 1] += dt * (1 + (i % 5)); if (spPos[i * 3 + 1] > 12) spPos[i * 3 + 1] = 3; } spG.attributes.position.needsUpdate = true; }
-  clouds.rotation.y += dt * .02;
-  if (fly) { const p = Math.min(1, (now - fly.t0) / fly.d), e = 1 - Math.pow(1 - p, 3); camera.position.lerpVectors(fly.p0, fly.p1, e); if (p >= 1) fly = null; }
-  controls.update(); composer.render(); }
-requestAnimationFrame(frame);
 </script>
 </body>
 </html>
