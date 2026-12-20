@@ -3,257 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Habit Garden · a picture book about weekly grocery habits</title>
-<meta name="description" content="A flip-through picture book built on 3.4M real Instacart orders: which shoppers become weekly regulars, and when to send the reminder.">
-<meta property="og:title" content="The Habit Garden · 3.4M real grocery orders as a picture book">
-<meta property="og:description" content="Shoppers whose 2nd order came within 7 days became weekly regulars 46% of the time, against 10% after 30+ days.">
+<title>Shopper Orbit · turning grocery orders into a weekly habit</title>
+<meta name="description" content="A 3D solar system of 206,209 real Instacart shoppers. The store is the sun, each shopper is a planet, and how fast they orbit is how often they come back.">
+<meta property="og:title" content="Shopper Orbit · Weekly grocery habits, from 3.4M real orders">
+<meta property="og:description" content="Shoppers whose 2nd order came within 7 days became weekly regulars 46% of the time, against 10% at 30+ days. Launch them and see.">
 <meta property="og:image" content="https://piku020505.github.io/instacart-habits/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #fbf3e2; --paper2: #f4e6cb; --ink: #3b2f2a; --soft: #7d6a5e; --sage: #8fb08a; --leaf: #5f8f5a; --coral: #f08a6c; --butter: #f6cf5f; --sky: #9cc7e0; --plum: #b07aa1; color-scheme: light; }
+  :root { --void: #05061a; --deep: #0d1033; --sun: #ff9f1c; --sun2: #ffd166; --lime: #b8f35a; --cyan: #5ce1ff; --rose: #ff6b9a; --ink: #e9ecff; --dim: #8e95c9; color-scheme: dark; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #e9dcc0; color: var(--ink); font: 21px/1.35 "Patrick Hand", cursive; overflow: hidden; }
-  a { color: inherit; } button { font: inherit; color: inherit; }
-  .top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; font-size: 16px; pointer-events: none; }
-  .top > * { pointer-events: auto; } .top a { text-decoration: none; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px; }
-  .book { display: flex; height: 100svh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-  .book::-webkit-scrollbar { display: none; }
-  .page { flex: 0 0 100vw; height: 100%; scroll-snap-align: start; display: grid; place-items: center; padding: 56px 18px 76px; }
-  .sheet { position: relative; width: min(1060px, 100%); height: 100%; max-height: 700px; border-radius: 6px 18px 18px 6px; background:
-      radial-gradient(circle at 20% 15%, rgba(255,255,255,.6), transparent 40%), radial-gradient(circle at 80% 90%, rgba(201,170,120,.18), transparent 45%), var(--paper);
-    box-shadow: -10px 0 0 -4px var(--paper2), -14px 0 0 -6px #e2cfa9, 0 30px 50px -30px rgba(80,50,20,.55); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
-  .sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 40px; margin-left: -20px; background: linear-gradient(90deg, transparent, rgba(120,90,50,.12) 45%, rgba(120,90,50,.18) 50%, rgba(120,90,50,.12) 55%, transparent); pointer-events: none; }
-  .side { padding: 40px 46px; display: flex; flex-direction: column; justify-content: center; min-height: 0; overflow: auto; }
-  .side.art { align-items: center; }
-  .pn { position: absolute; bottom: 14px; font-size: 15px; color: var(--soft); } .pn.l { left: 24px; } .pn.r { right: 24px; }
-  h1, h2 { font-family: Fraunces, serif; font-weight: 800; letter-spacing: -.02em; margin: 0 0 12px; line-height: 1; }
-  h1 { font-size: clamp(46px, 6vw, 84px); } h2 { font-size: clamp(30px, 3.4vw, 46px); }
-  h1 i, h2 i { font-style: italic; font-weight: 600; color: var(--coral); }
-  p { margin: 0 0 12px; } .soft { color: var(--soft); font-size: 18px; }
-  .hl { background: linear-gradient(180deg, transparent 55%, rgba(246,207,95,.7) 55%); padding: 0 2px; }
-  .big { font-family: Fraunces, serif; font-weight: 800; font-size: clamp(52px, 6vw, 86px); line-height: .9; letter-spacing: -.03em; }
-  .btn { display: inline-block; align-self: flex-start; border: 2.5px solid var(--ink); border-radius: 14px 18px 14px 16px; background: var(--butter); padding: 8px 18px; cursor: pointer; text-decoration: none; box-shadow: 3px 4px 0 var(--ink); transition: transform .1s; }
-  .btn:hover { transform: translate(-1px, -1px); } .btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-  .btn.ghost { background: var(--paper); }
-  svg.ill { width: 100%; max-width: 440px; height: auto; overflow: visible; }
-  .wob { filter: url(#wobble); }
+  html, body { margin: 0; background: var(--void); color: var(--ink); font: 16px/1.55 "Space Grotesk", system-ui, sans-serif; }
+  a { color: inherit; } button { font: inherit; color: inherit; cursor: pointer; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  h1, h2 { font-family: Unbounded, sans-serif; font-weight: 800; letter-spacing: -.01em; }
 
-  /* nav */
-  .nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 14px; }
-  .nav button.arr { width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--paper); cursor: pointer; font-size: 22px; line-height: 1; box-shadow: 2px 3px 0 var(--ink); }
-  .nav button.arr:disabled { opacity: .3; cursor: default; }
-  .dots { display: flex; gap: 7px; } .dots button { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
-  .dots button[aria-current="true"] { background: var(--coral); }
+  #stage { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #1b1650 0%, #0b0c2a 45%, var(--void) 80%); }
+  #gl { position: absolute; inset: 0; z-index: 0; isolation: isolate; } #gl canvas { display: block; touch-action: pan-y; }
+  .top { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 20px; gap: 12px; pointer-events: none; }
+  .brand b { display: block; font: 800 22px/1 Unbounded; letter-spacing: .02em; }
+  .brand b em { font-style: normal; color: var(--sun); }
+  .brand span { font: 400 11px/1.6 "IBM Plex Mono"; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
+  nav.cases { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; pointer-events: auto; }
+  nav.cases a { text-decoration: none; font: 500 12px/1 "Space Grotesk"; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(142,149,201,.45); background: rgba(13,16,51,.6); backdrop-filter: blur(6px); }
+  nav.cases a.on { background: var(--sun); color: #1a0f00; border-color: var(--sun); font-weight: 700; }
 
-  /* seed packets */
-  .packets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; perspective: 800px; }
-  .packet { position: relative; height: 150px; cursor: pointer; border: 0; padding: 0; background: none; transform-style: preserve-3d; transition: transform .6s; }
-  .packet.flip { transform: rotateY(180deg); }
-  .packet > div { position: absolute; inset: 0; backface-visibility: hidden; border: 2.5px solid var(--ink); border-radius: 8px 8px 14px 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
-  .packet .f { background: var(--c); padding-top: 28px; } .packet .f b { font-family: Fraunces, serif; font-size: 19px; line-height: 1.05; } .packet .f small { font-size: 15px; }
-  .packet .f::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; border-bottom: 2px dashed var(--ink); }
-  .packet .b { background: var(--paper); transform: rotateY(180deg); } .packet .b b { font-family: Fraunces, serif; font-size: 38px; line-height: 1; } .packet .b small { font-size: 15px; color: var(--soft); }
-  .packet.win .b { background: var(--sage); }
-  .verdict { min-height: 54px; font-size: 20px; margin-top: 14px; }
+  .hud { position: absolute; z-index: 5; left: 20px; top: 92px; width: 300px; pointer-events: none; }
+  .hud .k { font: 600 11px/1.4 "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--sun2); }
+  .hud h1 { font-size: 34px; line-height: 1.02; margin: 6px 0 10px; }
+  .hud h1 em { font-style: normal; color: var(--lime); }
+  .hud p { margin: 0 0 10px; color: #c6cbf2; font-size: 15px; }
+  .key { font: 400 12px/1.8 "IBM Plex Mono"; color: var(--dim); }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
+  .rlabel { font: 600 11px/1 "IBM Plex Mono"; color: #cfd3ff; background: rgba(5,6,26,.75); border: 1px solid rgba(142,149,201,.4); padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+  .rlabel b { color: var(--lime); } .rlabel.sun { color: #1a0f00; background: var(--sun2); border-color: var(--sun2); font-size: 12px; }
 
-  /* range */
-  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: none; margin: 8px 0; }
-  input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 6px; border: 2px solid var(--ink); background: linear-gradient(90deg, var(--sage), var(--butter), var(--coral)); }
-  input[type=range]::-moz-range-track { height: 8px; border-radius: 6px; border: 2px solid var(--ink); background: linear-gradient(90deg, var(--sage), var(--butter), var(--coral)); }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -14px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--butter); cursor: grab; box-shadow: 2px 2px 0 var(--ink); }
-  input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--butter); cursor: grab; }
-  .ticks { display: flex; justify-content: space-between; font-size: 15px; color: var(--soft); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
-  .chips button { border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); padding: 2px 12px; cursor: pointer; font-size: 17px; }
-  .chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .count { position: absolute; z-index: 5; right: 20px; top: 92px; text-align: right; pointer-events: none; }
+  .count .n { font: 800 64px/1 Unbounded; color: var(--lime); text-shadow: 0 0 30px rgba(184,243,90,.4); }
+  .count .n.miss { color: var(--rose); text-shadow: 0 0 30px rgba(255,107,154,.4); }
+  .count .l { font: 400 12px/1.5 "IBM Plex Mono"; color: var(--dim); max-width: 230px; margin-left: auto; }
 
-  .beds { display: grid; gap: 10px; width: 100%; max-width: 440px; }
-  .bed { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; font-size: 18px; }
-  .bed .soil { height: 30px; border-radius: 16px; border: 2px solid var(--ink); background: #c69c6d; position: relative; overflow: hidden; }
-  .bed .soil i { position: absolute; inset: 0 auto 0 0; background: var(--sage); border-right: 2px solid var(--ink); width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
-  .plays { display: grid; gap: 10px; counter-reset: p; } .plays div { display: grid; grid-template-columns: 36px 1fr; gap: 10px; font-size: 19px; line-height: 1.2; }
-  .plays div::before { counter-increment: p; content: counter(p); width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: var(--butter); display: grid; place-items: center; font-family: Fraunces, serif; font-weight: 800; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .panel { position: absolute; z-index: 6; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(900px, calc(100% - 24px)); background: rgba(13,16,51,.82); backdrop-filter: blur(10px); border: 1px solid rgba(142,149,201,.35); border-radius: 20px; padding: 14px 16px 16px; }
+  .steps { display: flex; gap: 6px; margin-bottom: 12px; }
+  .steps button { flex: 1; border: 1px solid rgba(142,149,201,.35); background: transparent; border-radius: 10px; padding: 7px 8px; font: 600 11px/1.2 "IBM Plex Mono"; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-align: left; }
+  .steps button b { display: block; font: 800 13px/1.2 Unbounded; letter-spacing: 0; text-transform: none; color: var(--ink); margin-top: 2px; }
+  .steps button[aria-current="true"] { border-color: var(--sun); background: rgba(255,159,28,.12); color: var(--sun2); }
+  .steps button.done b::after { content: " ✓"; color: var(--lime); }
+  .q { font: 500 17px/1.35 "Space Grotesk"; margin: 0 0 10px; }
+  .q small { display: block; font: 400 13px/1.4 "Space Grotesk"; color: var(--dim); margin-top: 3px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cards button { border: 1px solid rgba(142,149,201,.4); background: rgba(5,6,26,.5); border-radius: 12px; padding: 11px 11px; text-align: left; font: 500 14px/1.25 "Space Grotesk"; position: relative; overflow: hidden; min-height: 70px; transition: border-color .2s, transform .2s; }
+  .cards button:hover { border-color: var(--sun); transform: translateY(-2px); }
+  .cards button .v { display: block; font: 800 22px/1 Unbounded; margin-top: 8px; opacity: 0; transform: translateY(6px); transition: .4s; }
+  .cards.rev button .v { opacity: 1; transform: none; }
+  .cards button .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--dim); transition: width 1s cubic-bezier(.2,1,.3,1); }
+  .cards.rev button.win { border-color: var(--lime); } .cards.rev button.win .bar { background: var(--lime); } .cards.rev button.win .v { color: var(--lime); }
+  .cards.rev button.mine::after { content: "your pick"; position: absolute; right: 8px; top: 8px; font: 600 9.5px/1 "IBM Plex Mono"; text-transform: uppercase; color: var(--sun2); }
+  .slide { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; }
+  .ticks { display: flex; justify-content: space-between; font: 400 11.5px/1 "IBM Plex Mono"; color: var(--dim); margin-top: 6px; }
+  input[type=range] { width: 100%; accent-color: var(--sun); height: 28px; }
+  .launch { border: 0; border-radius: 14px; background: linear-gradient(135deg, var(--sun), #ff5d8f); color: #1a0f00; font: 800 15px/1 Unbounded; padding: 16px 20px; box-shadow: 0 0 30px rgba(255,159,28,.35); white-space: nowrap; }
+  .launch:active { transform: scale(.97); } .launch[disabled] { opacity: .5; cursor: default; }
+  .seg { display: inline-flex; border: 1px solid rgba(142,149,201,.45); border-radius: 12px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; padding: 11px 14px; font: 600 13px/1.2 "Space Grotesk"; color: var(--dim); }
+  .seg button[aria-pressed="true"] { background: var(--cyan); color: #04121a; }
+  .row2 { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+  .note { font: 400 12px/1.45 "IBM Plex Mono"; color: var(--dim); margin-top: 9px; }
+  .note b { color: var(--ink); }
+
+  #intro { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center; transition: opacity .7s, visibility .7s; background: radial-gradient(circle at 50% 50%, rgba(5,6,26,.2), rgba(5,6,26,.85) 70%); }
+  #intro.off { opacity: 0; visibility: hidden; }
+  #intro .k { font: 600 12px/1.5 "IBM Plex Mono"; letter-spacing: .3em; text-transform: uppercase; color: var(--sun2); }
+  #intro h1 { font-size: clamp(48px, 10vw, 120px); line-height: .9; margin: 12px 0 14px; background: linear-gradient(180deg, #fff 30%, #ffd166 70%, #ff6b9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #intro p { max-width: 560px; margin: 0 auto 22px; color: #c6cbf2; font-size: 18px; padding: 0 18px; }
+  #intro .launch { font-size: 18px; padding: 18px 28px; }
+  #intro .cd { font: 800 13px/1 Unbounded; color: var(--dim); margin-top: 16px; letter-spacing: .2em; }
+  #nogl { display: none; position: absolute; inset: 0; z-index: 4; place-items: center; text-align: center; padding: 30px; }
+
+  /* ---------- story: mission log ---------- */
+  .log { position: relative; background: linear-gradient(var(--void), #0a0b26 30%, var(--void)); padding: 80px 18px 50px; }
+  .log::before { content: ""; position: absolute; left: max(28px, calc(50% - 470px)); top: 80px; bottom: 120px; width: 2px; background: linear-gradient(var(--sun), var(--rose), var(--cyan)); opacity: .6; }
+  .entry { position: relative; max-width: 900px; margin: 0 auto 70px; padding-left: 64px; opacity: 0; transform: translateY(30px); transition: 1s cubic-bezier(.2,1,.3,1); }
+  .entry.seen { opacity: 1; transform: none; }
+  .entry::before { content: ""; position: absolute; left: 6px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--void); border: 3px solid var(--sun); box-shadow: 0 0 18px var(--sun); }
+  .entry .t { font: 600 12px/1.4 "IBM Plex Mono"; color: var(--sun2); letter-spacing: .16em; text-transform: uppercase; }
+  .entry h2 { font-size: clamp(26px, 4.2vw, 46px); line-height: 1.04; margin: 8px 0 12px; }
+  .entry h2 em { font-style: normal; color: var(--lime); }
+  .entry p { color: #c6cbf2; max-width: 680px; margin: 0 0 16px; }
+  .big3 { display: flex; gap: 26px; flex-wrap: wrap; }
+  .big3 div { min-width: 150px; } .big3 b { display: block; font: 800 clamp(40px, 7vw, 72px)/1 Unbounded; } .big3 span { font: 400 13px/1.4 "IBM Plex Mono"; color: var(--dim); }
+  .big3 .g { color: var(--lime); } .big3 .r { color: var(--rose); }
+  .curve { display: flex; align-items: flex-end; gap: 10px; height: 220px; border-bottom: 1px solid rgba(142,149,201,.4); max-width: 720px; }
+  .curve div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .curve i { width: 100%; height: 0; border-radius: 10px 10px 0 0; background: linear-gradient(var(--lime), rgba(184,243,90,.15)); transition: height 1.1s cubic-bezier(.2,1.2,.3,1); }
+  .curve div.slow i { background: linear-gradient(var(--rose), rgba(255,107,154,.12)); }
+  .curve em { font: 800 15px/1 Unbounded; font-style: normal; margin-bottom: 6px; }
+  .cx { display: flex; gap: 10px; max-width: 720px; } .cx span { flex: 1; text-align: center; font: 400 11.5px/1.3 "IBM Plex Mono"; color: var(--dim); padding-top: 6px; }
+  .spread div { display: grid; grid-template-columns: 210px 1fr 70px; gap: 12px; align-items: center; margin: 10px 0; max-width: 760px; font-size: 14px; }
+  .spread i { height: 12px; border-radius: 6px; background: var(--dim); width: 0; transition: width 1.1s cubic-bezier(.2,1.2,.3,1); }
+  .spread div.w i { background: var(--lime); box-shadow: 0 0 16px rgba(184,243,90,.5); }
+  .spread b { font: 800 16px/1 Unbounded; text-align: right; }
+  .rng { max-width: 760px; }
+  #rng > div { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; margin: 7px 0; font-size: 13.5px; }
+  .rng .tr { position: relative; height: 18px; background: repeating-linear-gradient(90deg, rgba(142,149,201,.18) 0 1px, transparent 1px calc(100% / 6)); border-radius: 4px; }
+  .rng .tr i { position: absolute; top: 4px; height: 10px; border-radius: 5px; background: rgba(92,225,255,.35); transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,1.1,.3,1); }
+  .rng .tr u { position: absolute; top: 1px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); opacity: 0; transition: opacity .6s .6s; }
+  .rng.seen .tr u { opacity: 1; }
+  .rx { display: grid; grid-template-columns: 190px 1fr; gap: 12px; max-width: 760px; } .rx div { display: flex; justify-content: space-between; font: 400 11px/1 "IBM Plex Mono"; color: var(--dim); padding-top: 4px; }
+  .heat { display: grid; grid-template-columns: 54px repeat(24, 1fr); gap: 2px; max-width: 760px; font: 400 10px/1 "IBM Plex Mono"; color: var(--dim); }
+  .heat i { aspect-ratio: 1; border-radius: 3px; background: var(--sun); opacity: 0; transition: opacity .8s; }
+  .heat span { display: flex; align-items: center; }
+  .plan { counter-reset: p; max-width: 760px; padding: 0; list-style: none; }
+  .plan li { counter-increment: p; position: relative; padding: 14px 0 14px 54px; border-top: 1px solid rgba(142,149,201,.25); color: #c6cbf2; }
+  .plan li::before { content: "0" counter(p); position: absolute; left: 0; top: 12px; font: 800 22px/1 Unbounded; color: var(--sun); }
+  .plan li b { color: var(--ink); }
+  .foot { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .foot a { text-decoration: none; padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(142,149,201,.5); font-weight: 700; }
+  .foot a.p { background: var(--sun); color: #1a0f00; border-color: var(--sun); }
+  .more { text-align: center; color: var(--dim); font-size: 13px; padding: 24px 0 10px; } .more a { color: var(--ink); }
 
   @media (max-width: 760px) {
-    html, body { font-size: 18px; }
-    .page { padding: 52px 8px 70px; } .sheet { grid-template-columns: 1fr; grid-template-rows: auto 1fr; max-height: none; border-radius: 10px; } .sheet::before { display: none; }
-    .side { padding: 18px 20px; justify-content: flex-start; } .side.art { padding-bottom: 0; } svg.ill { max-height: 200px; }
-    .sheet.textfirst .side.art { order: 2; } .packet { height: 120px; } .packet .b b { font-size: 30px; } .bed { grid-template-columns: 110px 1fr 40px; font-size: 15px; }
-    .pn { display: none; } .soft { font-size: 16px; }
+    .brand b { font-size: 17px; } nav.cases a:not(.on):not(.hub) { display: none; } nav.cases a { padding: 6px 9px; font-size: 11px; }
+    .hud { top: 70px; left: 14px; right: 14px; width: auto; } .hud h1 { font-size: 22px; margin: 4px 0 6px; } .hud p, .key { display: none; }
+    .count { top: 150px; right: 14px; } #intro .k { letter-spacing: .12em; font-size: 10.5px; padding: 0 16px; } .count .n { font-size: 40px; } .count .l { font-size: 10.5px; max-width: 170px; }
+    .panel { padding: 10px 10px 12px; bottom: 10px; }
+    .steps button { padding: 6px; font-size: 9.5px; } .steps button b { font-size: 11px; }
+    .q { font-size: 15px; } .q small { display: none; }
+    .cards { grid-template-columns: 1fr 1fr; } .cards button { min-height: 56px; font-size: 12.5px; padding: 8px; } .cards button .v { font-size: 17px; margin-top: 4px; }
+    .slide { grid-template-columns: 1fr; } .launch { width: 100%; }
+    .ticks { font-size: 9.5px; }
+    .log::before { left: 18px; } .entry { padding-left: 38px; } .entry::before { left: -4px; }
+    .spread div { grid-template-columns: 1fr 60px; } .spread i { grid-column: span 2; order: 3; }
+    #rng > div, .rx { grid-template-columns: 100px 1fr; } #rng > div { font-size: 11.5px; }
+    .heat { grid-template-columns: 40px repeat(24, 1fr); gap: 1px; }
   }
-  @media (prefers-reduced-motion: reduce) { .book { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .entry { opacity: 1; transform: none; transition: none; } }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
-<div class="top"><span>Case files · Pravin Kumar Mahato</span><a href="https://case-files-pravin.vercel.app/">All cases ↗</a></div>
+<section id="stage" aria-label="Shopper Orbit, a 3D game">
+  <div id="gl"></div>
+  <div class="top">
+    <div class="brand"><b>SHOPPER <em>ORBIT</em></b><span>Case files · Pravin Kumar Mahato</span></div>
+    <nav class="cases" aria-label="Case files">
+      <a class="hub" href="https://case-files-pravin.vercel.app/">All cases</a>
+      <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Delivery kitchen</a>
+      <a href="https://piku020505.github.io/olist-late-deliveries/">Late deliveries</a>
+      <a class="on" href="#">Weekly habit</a>
+      <a href="https://piku020505.github.io/noisefit-review-roadmap/">Reviews to roadmap</a>
+      <a href="evidence.html">Full analysis</a>
+    </nav>
+  </div>
+  <div class="hud">
+    <div class="k" id="hK">Mission 01 · guess</div>
+    <h1 id="hT">The store is the sun. <em>Shoppers orbit it.</em></h1>
+    <p id="hP">Each dot is a real rhythm from 206,209 Instacart shoppers. Inner, faster orbits are people who order every week. The far ring is people who come back once a month or less.</p>
+    <div class="key" id="key"></div>
+  </div>
+  <div class="count" aria-live="polite"><div class="n" id="cN"></div><div class="l" id="cL"></div></div>
+  <div class="panel">
+    <div class="steps" id="steps">
+      <button data-s="0" aria-current="true">01 · guess<b>The signal</b></button>
+      <button data-s="1">02 · launch<b>2nd order</b></button>
+      <button data-s="2">03 · remind<b>Rockets</b></button>
+    </div>
+    <div id="p0">
+      <p class="q">Which early signal best predicts who becomes a weekly regular?<small>Tap one. Then see how much each one moves the weekly-regular rate.</small></p>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div id="p1" hidden>
+      <p class="q">Launch 100 new shoppers. How many days until their 2nd order?<small>Then watch how many lock into the weekly orbit.</small></p>
+      <div class="slide"><div><input type="range" id="gap" min="0" max="5" step="1" value="1" aria-label="Days until the second order"><div class="ticks" id="ticks"></div></div><button class="launch" id="launch1">LAUNCH 100 ↗</button></div>
+    </div>
+    <div id="p2" hidden>
+      <p class="q">Fire 100 restock reminders. Which timer do you trust?<small>A hit lands within 3 days of the shopper's real repurchase, tested on 1.57M repurchases.</small></p>
+      <div class="row2"><div class="seg" id="seg"><button aria-pressed="true" data-m="0">Same timer for everyone</button><button aria-pressed="false" data-m="1">Personal timer</button></div><button class="launch" id="launch2">FIRE 100 🚀</button></div>
+      <div class="note" id="n2">Same timer = the product's median gap. Personal = the median of that shopper's last 3 gaps for the product.</div>
+    </div>
+  </div>
+  <div id="nogl"><div><h2>3D needs WebGL</h2><p>Your browser has it switched off. The mission log below still works.</p></div></div>
+  <div id="intro">
+    <div>
+      <div class="k">Instacart · 3.4M real orders · 206,209 shoppers</div>
+      <h1>SHOPPER<br>ORBIT</h1>
+      <p>The store is a sun. Every shopper is a planet, and how fast they orbit is how often they come back. Your job: pull more of them into the weekly orbit.</p>
+      <button class="launch" id="go">IGNITE ▶</button>
+      <div class="cd">3 · 2 · 1</div>
+    </div>
+  </div>
+</section>
 
-<main class="book" id="book" tabindex="0" aria-label="Picture book, swipe or use the arrow keys to turn pages">
-  <!-- 1 cover -->
-  <section class="page"><div class="sheet">
-    <div class="side"><p class="soft">A growth & CRM case, told as a picture book</p><h1>The Habit <i>Garden</i></h1>
-      <p>206,209 grocery shoppers. 3.4 million real orders. Some of them turned into weekly regulars, and most didn't. This book is about telling them apart early, and about when to knock on their door.</p>
-      <button class="btn" data-go="1">Open the book →</button></div>
-    <div class="side art"><svg class="ill wob" viewBox="0 0 400 400" id="ill-cover"></svg></div>
-    <span class="pn r">i</span></div></section>
-
-  <!-- 2 meet -->
-  <section class="page"><div class="sheet">
-    <div class="side art"><svg class="ill" viewBox="0 0 400 400" id="ill-seeds"></svg></div>
-    <div class="side"><h2>Plant 100 shoppers.</h2><p>Every shopper here placed at least four orders, so nobody in this book left after the first one. The question is how <span class="hl">often</span> they come back.</p>
-      <div class="big" id="p2big"></div><p>become <b>weekly regulars</b>, meaning they keep ordering every 7 days or less from their 4th order on.</p>
-      <p class="soft">Each flower is about 2,000 real shoppers. Turn the page to find out what made them bloom.</p></div>
-    <span class="pn l">1</span><span class="pn r">2</span></div></section>
-
-  <!-- 3 packets -->
-  <section class="page"><div class="sheet textfirst">
-    <div class="side"><h2>Which seed packet <i>predicts</i> a bloom?</h2><p>You can see four things about a new shopper. Pick the one you think says most about whether they'll become weekly. Tap a packet to flip it.</p>
-      <div class="packets" id="packets"></div></div>
-    <div class="side"><div class="verdict" id="pk-v">The back of each packet shows how far the weekly rate moves across its groups, in percentage points.</div>
-      <p class="soft" id="pk-n"></p></div>
-    <span class="pn l">3</span><span class="pn r">4</span></div></section>
-
-  <!-- 4 rain -->
-  <section class="page"><div class="sheet">
-    <div class="side art"><svg class="ill" viewBox="0 0 400 400" id="ill-grow"></svg></div>
-    <div class="side"><h2>Slide the days until the <i>second</i> order.</h2><p>Same shopper, different wait between their first and second order. Watch what happens to the garden.</p>
-      <input type="range" id="gap" min="0" max="5" step="1" value="5" aria-label="Days until the second order">
-      <div class="ticks" id="gap-t"></div>
-      <div class="big" id="gap-big"></div><p id="gap-p"></p>
-      <p class="soft">This is a correlation. Some people are weekly shoppers from day one, so the nudge has to be tested (last page).</p></div>
-    <span class="pn l">5</span><span class="pn r">6</span></div></section>
-
-  <!-- 5 sun timing -->
-  <section class="page"><div class="sheet textfirst">
-    <div class="side"><h2>Water it at the <i>right</i> time.</h2><p>Pick a staple, then drag the sun to the day you'd send the "running low?" reminder after the last purchase.</p>
-      <div class="chips" id="prods"></div>
-      <input type="range" id="sun" min="1" max="30" step="1" value="3" aria-label="Day to send the reminder">
-      <div class="ticks"><span>day 1</span><span>day 15</span><span>day 30</span></div>
-      <p id="sun-p" style="min-height:56px"></p>
-      <button class="btn" id="sun-go">Send it ☀</button></div>
-    <div class="side art"><svg class="ill" viewBox="0 0 400 300" id="ill-sun"></svg><p class="soft" id="sun-n"></p></div>
-    <span class="pn l">7</span><span class="pn r">8</span></div></section>
-
-  <!-- 6 rhythms -->
-  <section class="page"><div class="sheet">
-    <div class="side"><h2>Every bed has its own <i>rhythm.</i></h2><p>Shoppers sorted by their usual gap between orders. Watering the slow beds every week only drowns them in messages.</p>
-      <div class="beds" id="beds"></div></div>
-    <div class="side"><h2>And the garden wakes at <i>10am.</i></h2><p><span class="hl" id="hr-t"></span></p><svg class="ill" viewBox="0 0 400 200" id="ill-hours"></svg><p class="soft">Instacart didn't publish which weekday is day 0, so I keep the day numbers as they are.</p></div>
-    <span class="pn l">9</span><span class="pn r">10</span></div></section>
-
-  <!-- 7 back cover -->
-  <section class="page"><div class="sheet">
-    <div class="side"><h2>The gardener's <i>plan</i></h2><div class="plays">
-      <div><span><b>Get the second order inside 7 days.</b> A day-3 reminder with a small incentive, tested against a holdout.</span></div>
-      <div><span><b>Personal replenishment timers</b> once someone has bought an item four times.</span></div>
-      <div><span><b>Cap messages to each shopper's rhythm,</b> above all for the 30+ day group.</span></div>
-      <div><span><b>Send before the late-morning peak,</b> not in the evening.</span></div></div></div>
-    <div class="side"><h2>The test to run first</h2><p id="ab"></p>
-      <div class="links"><a class="btn" href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Read the memo</a><a class="btn ghost" href="evidence.html">Full analysis</a><a class="btn ghost" href="https://github.com/piku020505/instacart-habits">Code</a></div>
-      <p class="soft" style="margin-top:18px">Other cases: <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Kitchen Wars</a> · <a href="https://piku020505.github.io/olist-late-deliveries/">Night Shift</a> · <a href="https://piku020505.github.io/noisefit-review-roadmap/">Swipe the Complaints</a></p></div>
-    <span class="pn l">11</span><span class="pn r">12</span></div></section>
-</main>
-<nav class="nav"><button class="arr" id="prev" aria-label="Previous page">←</button><div class="dots" id="dots"></div><button class="arr" id="next" aria-label="Next page">→</button></nav>
+<section class="log" id="log">
+  <article class="entry"><div class="t">Log 01 · T+0</div><h2>Only <em id="l1a">26%</em> of shoppers make it to the weekly orbit.</h2>
+    <p id="l1p"></p><div class="big3" id="big3"></div></article>
+  <article class="entry"><div class="t">Log 02 · the signal</div><h2>Basket contents barely matter. <em>Timing</em> does.</h2>
+    <p>How far the weekly-regular rate moves across each signal's groups (highest group minus lowest), in percentage points.</p><div class="spread" id="spread"></div></article>
+  <article class="entry"><div class="t">Log 03 · the 2nd order</div><h2>Come back within a week and you'll probably stay.</h2>
+    <p>Share who became weekly regulars, by days between the 1st and 2nd order.</p><div class="curve" id="curve"></div><div class="cx" id="cx"></div></article>
+  <article class="entry rng" id="rngE"><div class="t">Log 04 · restock cycles</div><h2>Bananas come back in 10 days. Garlic in 25.</h2>
+    <p>Days between repurchases for the most re-bought products. The dot is the median and the bar is the middle half. The spread is wide, so one timer for everyone misses.</p><div id="rng"></div><div class="rx"><span></span><div><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 days</span></div></div></article>
+  <article class="entry"><div class="t">Log 05 · the timer</div><h2>Personal timers hit <em>1.6×</em> as often.</h2>
+    <div class="big3" id="tm"></div><p style="margin-top:14px">Use the personal timer once someone has bought the product 4 times, and fall back to the product median before that.</p></article>
+  <article class="entry"><div class="t">Log 06 · send time</div><h2>Send before 10am, not in the evening.</h2>
+    <p id="l6p"></p><div class="heat" id="heat"></div></article>
+  <article class="entry"><div class="t">Log 07 · the plan</div><h2>Four plays, in order.</h2>
+    <ol class="plan">
+      <li><b>Get the 2nd order inside 7 days.</b> A day-3 reminder plus a small second-order incentive, tested against a holdout. 3,910 users per arm detects a 3-point lift from the 32.6% baseline.</li>
+      <li><b>Personal restock timers</b> for staples once a shopper has 4 purchases of a product.</li>
+      <li><b>Cap message frequency to each shopper's rhythm.</b> 16% shop every 30+ days, and weekly nudges just burn their attention.</li>
+      <li><b>Send just before the morning peak</b>, when most orders get placed.</li>
+    </ol>
+    <p style="font:400 12px/1.5 'IBM Plex Mono';color:#8e95c9">Source: Instacart Market Basket public dataset (2017). Only users with 4+ orders are included. A weekly regular has a median gap of 7 days or less from their 4th order on. These are correlations; the test above is how you'd prove the nudge works.</p></article>
+  <div class="foot"><a class="p" href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Read the memo</a><a href="evidence.html">Full analysis</a><a href="https://github.com/piku020505/instacart-habits">Code</a><a href="https://case-files-pravin.vercel.app/">All case files</a></div>
+  <div class="more">Other cases: <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Kitchen Wars</a> · <a href="https://piku020505.github.io/olist-late-deliveries/">Parcel Panic</a> · <a href="https://piku020505.github.io/noisefit-review-roadmap/">Swipe the Complaints</a> · Made by Pravin Kumar Mahato</div>
+</section>
 
 <script>
 const D = {"summary":{"users":206209,"orders":3421083,"prior_items":32434489,"weekly_regular_pct":26.23,"second_order_within_7_pct":32.58,"weekly_if_second_within_7_pct":46.36,"weekly_if_second_30plus_pct":10.39,"ratio_fast_vs_slow":4.46,"signal_spread_pts":{"first_basket_fresh_share":5.0,"first_basket_items":2.2,"gap_1_to_2":43.2,"second_basket_repeat_share":1.8},"intervals_at_30_cap_pct":25.16,"orders_10am_to_4pm_pct":57.39,"orders_day0_day1_pct":34.74,"busiest_hour":10},"signals":[{"signal":"gap_1_to_2","bucket":"0-3 days","users":21335,"weekly_pct":53.54,"low_pct":52.87,"high_pct":54.21},{"signal":"gap_1_to_2","bucket":"4-7 days","users":45838,"weekly_pct":43.02,"low_pct":42.57,"high_pct":43.47},{"signal":"gap_1_to_2","bucket":"8-14 days","users":47780,"weekly_pct":24.95,"low_pct":24.57,"high_pct":25.34},{"signal":"gap_1_to_2","bucket":"15-21 days","users":25712,"weekly_pct":15.29,"low_pct":14.85,"high_pct":15.73},{"signal":"gap_1_to_2","bucket":"22-29 days","users":17705,"weekly_pct":11.97,"low_pct":11.49,"high_pct":12.45},{"signal":"gap_1_to_2","bucket":"30+ days","users":47839,"weekly_pct":10.39,"low_pct":10.12,"high_pct":10.66},{"signal":"first_basket_items","bucket":"1-4","users":49987,"weekly_pct":25.06,"low_pct":24.68,"high_pct":25.44},{"signal":"first_basket_items","bucket":"5-8","users":54580,"weekly_pct":27.21,"low_pct":26.83,"high_pct":27.58},{"signal":"first_basket_items","bucket":"9-12","users":41196,"weekly_pct":26.45,"low_pct":26.02,"high_pct":26.88},{"signal":"first_basket_items","bucket":"13-20","users":41298,"weekly_pct":25.88,"low_pct":25.45,"high_pct":26.3},{"signal":"first_basket_items","bucket":"21+","users":19148,"weekly_pct":26.79,"low_pct":26.16,"high_pct":27.41},{"signal":"first_basket_fresh_share","bucket":"0-20%","users":48991,"weekly_pct":23.87,"low_pct":23.49,"high_pct":24.24},{"signal":"first_basket_fresh_share","bucket":"21-40%","users":48339,"weekly_pct":25.11,"low_pct":24.72,"high_pct":25.5},{"signal":"first_basket_fresh_share","bucket":"41-60%","users":55396,"weekly_pct":26.72,"low_pct":26.35,"high_pct":27.08},{"signal":"first_basket_fresh_share","bucket":"61-100%","users":53483,"weekly_pct":28.9,"low_pct":28.52,"high_pct":29.28},{"signal":"second_basket_repeat_share","bucket":"0%","users":49195,"weekly_pct":26.96,"low_pct":26.56,"high_pct":27.35},{"signal":"second_basket_repeat_share","bucket":"1-25%","users":63694,"weekly_pct":26.11,"low_pct":25.77,"high_pct":26.45},{"signal":"second_basket_repeat_share","bucket":"26-50%","users":59450,"weekly_pct":25.72,"low_pct":25.37,"high_pct":26.07},{"signal":"second_basket_repeat_share","bucket":"51-75%","users":19453,"weekly_pct":27.07,"low_pct":26.45,"high_pct":27.7},{"signal":"second_basket_repeat_share","bucket":"76-100%","users":14417,"weekly_pct":25.24,"low_pct":24.53,"high_pct":25.95}],"cadence":[{"cadence":"Weekly (7 days or less)","users":54086,"share_pct":26.23},{"cadence":"Every 1-2 weeks","users":60114,"share_pct":29.15},{"cadence":"Every 2-4 weeks","users":58998,"share_pct":28.61},{"cadence":"30+ days","users":33011,"share_pct":16.01}],"replenish":[{"product_id":13176,"p25_days":6.0,"median_days":10.0,"p75_days":21.0,"repurchases":315913,"product_name":"Bag of Organic Bananas"},{"product_id":27845,"p25_days":6.0,"median_days":10.0,"p75_days":21.0,"repurchases":114510,"product_name":"Organic Whole Milk"},{"product_id":24852,"p25_days":7.0,"median_days":11.0,"p75_days":23.0,"repurchases":398609,"product_name":"Banana"},{"product_id":27966,"p25_days":6.0,"median_days":11.0,"p75_days":23.0,"repurchases":105409,"product_name":"Organic Raspberries"},{"product_id":21137,"p25_days":7.0,"median_days":12.0,"p75_days":28.0,"repurchases":205845,"product_name":"Organic Strawberries"},{"product_id":8277,"p25_days":7.0,"median_days":12.0,"p75_days":26.0,"repurchases":62510,"product_name":"Apple Honeycrisp Organic"},{"product_id":47209,"p25_days":7.0,"median_days":12.0,"p75_days":27.0,"repurchases":170131,"product_name":"Organic Hass Avocado"},{"product_id":28204,"p25_days":7.0,"median_days":13.0,"p75_days":29.0,"repurchases":63811,"product_name":"Organic Fuji Apple"},{"product_id":45066,"p25_days":7.0,"median_days":13.0,"p75_days":30.0,"repurchases":57818,"product_name":"Honeycrisp Apple"},{"product_id":47766,"p25_days":7.0,"median_days":13.0,"p75_days":28.0,"repurchases":134044,"product_name":"Organic Avocado"},{"product_id":30391,"p25_days":7.0,"median_days":14.0,"p75_days":30.0,"repurchases":56051,"product_name":"Organic Cucumber"},{"product_id":16797,"p25_days":7.0,"median_days":14.0,"p75_days":30.0,"repurchases":99802,"product_name":"Strawberries"},{"product_id":49235,"p25_days":7.0,"median_days":14.0,"p75_days":28.0,"repurchases":59672,"product_name":"Organic Half & Half"},{"product_id":39275,"p25_days":7.0,"median_days":15.0,"p75_days":35.0,"repurchases":62922,"product_name":"Organic Blueberries"},{"product_id":4920,"p25_days":7.0,"median_days":15.0,"p75_days":32.0,"repurchases":55177,"product_name":"Seedless Red Grapes"},{"product_id":21903,"p25_days":8.0,"median_days":15.0,"p75_days":30.0,"repurchases":186884,"product_name":"Organic Baby Spinach"},{"product_id":40706,"p25_days":8.0,"median_days":17.0,"p75_days":37.0,"repurchases":55230,"product_name":"Organic Grape Tomatoes"},{"product_id":45007,"p25_days":8.0,"median_days":17.0,"p75_days":34.0,"repurchases":72165,"product_name":"Organic Zucchini"},{"product_id":47626,"p25_days":8.0,"median_days":17.0,"p75_days":34.0,"repurchases":106255,"product_name":"Large Lemon"},{"product_id":5876,"p25_days":8.0,"median_days":17.0,"p75_days":37.0,"repurchases":60536,"product_name":"Organic Lemon"},{"product_id":49683,"p25_days":8.0,"median_days":17.0,"p75_days":32.0,"repurchases":67313,"product_name":"Cucumber Kirby"},{"product_id":22935,"p25_days":8.0,"median_days":19.0,"p75_days":38.0,"repurchases":79072,"product_name":"Organic Yellow Onion"},{"product_id":26209,"p25_days":9.0,"median_days":20.0,"p75_days":41.0,"repurchases":95768,"product_name":"Limes"},{"product_id":42265,"p25_days":11.0,"median_days":22.0,"p75_days":41.0,"repurchases":50472,"product_name":"Organic Baby Carrots"},{"product_id":24964,"p25_days":12.0,"median_days":25.0,"p75_days":48.0,"repurchases":74663,"product_name":"Organic Garlic"}],"timers":[{"method":"Same timer for everyone (product median)","mean_abs_error_days":11.49,"median_abs_error_days":7.0,"within_3_days_pct":23.4,"repurchases_tested":1567950},{"method":"Personal timer (median of the user's last three gaps)","mean_abs_error_days":11.7,"median_abs_error_days":6.0,"within_3_days_pct":37.5,"repurchases_tested":1567950}],"timing":[[0.115,0.07,0.041,0.028,0.024,0.034,0.097,0.363,0.822,1.192,1.417,1.492,1.504,1.574,1.595,1.577,1.446,1.162,0.864,0.662,0.534,0.422,0.329,0.201],[0.107,0.054,0.032,0.022,0.024,0.047,0.157,0.484,0.997,1.517,1.627,1.508,1.376,1.366,1.367,1.356,1.308,1.075,0.847,0.647,0.476,0.349,0.263,0.164],[0.089,0.046,0.028,0.021,0.022,0.041,0.139,0.387,0.72,1.062,1.147,1.114,1.046,1.071,1.087,1.095,1.097,0.94,0.774,0.587,0.44,0.311,0.238,0.157],[0.086,0.044,0.028,0.019,0.021,0.04,0.133,0.362,0.659,0.944,1.054,1.029,0.978,0.998,1.016,1.052,1.031,0.888,0.731,0.563,0.403,0.3,0.241,0.151],[0.077,0.044,0.026,0.02,0.021,0.039,0.129,0.365,0.638,0.918,1.024,0.99,0.943,0.957,0.983,1.0,0.997,0.859,0.714,0.566,0.415,0.316,0.258,0.165],[0.093,0.049,0.03,0.025,0.027,0.046,0.142,0.393,0.702,1.001,1.12,1.108,1.044,1.061,1.093,1.096,1.048,0.876,0.711,0.548,0.389,0.278,0.219,0.154],[0.097,0.056,0.036,0.025,0.023,0.033,0.095,0.331,0.671,0.901,1.042,1.081,1.085,1.098,1.133,1.114,1.04,0.888,0.706,0.536,0.392,0.307,0.249,0.178]]};
+</script>
+<script>
+/* mission log (no WebGL needed) */
 (function () {
-  const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg", S = D.summary;
-  const sv = (t, a, p) => { const e = document.createElementNS(NS, t); Object.entries(a || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (p) p.appendChild(e); return e; };
-  const el = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; };
-  const INK = "#3b2f2a", PET = ["#f08a6c", "#f6cf5f", "#b07aa1", "#9cc7e0"];
-
-  // flower drawing
-  function flower(g, x, y, h, bloom, col, s) { s = s || 1; const st = sv("path", { d: `M${x},${y} C${x - 6 * s},${y - h * .4} ${x + 6 * s},${y - h * .7} ${x},${y - h}`, fill: "none", stroke: "#5f8f5a", "stroke-width": 3 * s, "stroke-linecap": "round" }, g);
-    sv("path", { d: `M${x},${y - h * .45} q${10 * s},${-10 * s} ${18 * s},${-4 * s} q${-8 * s},${8 * s} ${-18 * s},${4 * s}`, fill: "#8fb08a", stroke: INK, "stroke-width": 1.5 * s }, g);
-    if (bloom) { for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; sv("ellipse", { cx: x + Math.cos(a) * 7 * s, cy: y - h + Math.sin(a) * 7 * s, rx: 6 * s, ry: 4.5 * s, transform: `rotate(${a * 57.3} ${x + Math.cos(a) * 7 * s} ${y - h + Math.sin(a) * 7 * s})`, fill: col, stroke: INK, "stroke-width": 1.4 * s }, g); }
-      sv("circle", { cx: x, cy: y - h, r: 4.5 * s, fill: "#f6cf5f", stroke: INK, "stroke-width": 1.4 * s }, g); }
-    else sv("circle", { cx: x, cy: y - h, r: 3.5 * s, fill: "#c9b99a", stroke: INK, "stroke-width": 1.2 * s }, g); }
-
-  // cover: watering can + three flowers + sun
-  { const s = $("ill-cover"); sv("circle", { cx: 320, cy: 80, r: 40, fill: "#f6cf5f", stroke: INK, "stroke-width": 3 }, s);
-    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; sv("line", { x1: 320 + Math.cos(a) * 52, y1: 80 + Math.sin(a) * 52, x2: 320 + Math.cos(a) * 66, y2: 80 + Math.sin(a) * 66, stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, s); }
-    sv("path", { d: "M30,330 Q200,300 370,330 L370,380 L30,380 Z", fill: "#c69c6d", stroke: INK, "stroke-width": 3 }, s);
-    [[110, 150, 0], [200, 210, 1], [290, 130, 2]].forEach(([x, h, c]) => flower(s, x, 325, h, true, PET[c], 2));
-    sv("path", { d: "M40,190 l60,0 l10,50 l-70,0 z M100,200 l40,-30 M40,205 q-25,5 -20,30", fill: "#9cc7e0", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, s);
-    [0, 1, 2].forEach((k) => sv("line", { x1: 146 + k * 6, y1: 168 + k * 8, x2: 156 + k * 8, y2: 200 + k * 10, stroke: "#9cc7e0", "stroke-width": 3, "stroke-linecap": "round", "stroke-dasharray": "4 6" }, s)); }
-
-  // page 2: 100 seeds, weekly share bloom
-  const wk = Math.round(S.weekly_regular_pct); $("p2big").textContent = S.weekly_regular_pct.toFixed(0) + " in 100";
-  { const s = $("ill-seeds"); const g = sv("g", {}, s); const bloomIdx = new Set(); let k = 0; const order = Array.from({ length: 100 }, (_, i) => (i * 37) % 100); order.slice(0, wk).forEach((i) => bloomIdx.add(i));
-    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) { const i = r * 10 + c; flower(g, 22 + c * 39, 48 + r * 38, 22, bloomIdx.has(i), PET[i % 4], .7); } }
-
-  // page 3: packets
-  const SP = S.signal_spread_pts, PK = [["first_basket_items", "Size of the first basket", "#f6cf5f"], ["first_basket_fresh_share", "Share of fresh food in it", "#8fb08a"], ["second_basket_repeat_share", "How much the 2nd basket repeats the 1st", "#9cc7e0"], ["gap_1_to_2", "Days until the 2nd order", "#f08a6c"]];
-  const bestK = Object.keys(SP).reduce((a, b) => SP[b] > SP[a] ? b : a);
-  PK.forEach(([k, name, c]) => { const b = el("button", "packet" + (k === bestK ? " win" : "")); b.style.setProperty("--c", c); const f = el("div", "f", null, b); el("b", null, name, f); el("small", null, "SEED PACKET · tap", f);
-    const bk = el("div", "b", null, b); el("b", null, SP[k].toFixed(1) + " pts", bk); el("small", null, k === bestK ? "the weekly rate swings this much" : "barely moves the weekly rate", bk);
-    b.addEventListener("click", () => { const first = !document.querySelector(".packet.flip"); b.classList.add("flip");
-      if (first) $("pk-v").textContent = k === bestK ? "Yes! Timing is the signal. Nothing else comes close." : "That one barely matters. Flip the others to find the real signal.";
-      if (document.querySelectorAll(".packet.flip").length === PK.length || k === bestK) $("pk-n").textContent = "Basket size, fresh food and repeat items each move the weekly rate by 5 points or less. The gap before the 2nd order moves it by " + SP.gap_1_to_2.toFixed(0) + " points.";
-    }); $("packets").appendChild(b); });
-
-  // page 4: grow with gap
-  const G = D.signals.filter((s) => s.signal === "gap_1_to_2");
-  $("gap-t").textContent = ""; G.forEach((g) => el("span", null, g.bucket.replace(" days", "d"), $("gap-t")));
-  const grow = $("ill-grow"); sv("path", { d: "M20,350 Q200,330 380,350 L380,390 L20,390 Z", fill: "#c69c6d", stroke: INK, "stroke-width": 3 }, grow);
-  const cloud = sv("g", {}, grow); sv("path", { d: "M80,70 a30,30 0 0 1 55,-15 a35,35 0 0 1 65,5 a25,25 0 0 1 20,45 l-130,0 a25,25 0 0 1 -10,-35z", fill: "#fff", stroke: INK, "stroke-width": 3 }, cloud);
-  const rain = sv("g", {}, cloud); const fl = sv("g", {}, grow);
-  function drawGap(i) { const g = G[i], n = Math.round(g.weekly_pct / 100 * 20); fl.textContent = ""; rain.textContent = "";
-    const drops = Math.round((G.length - i) * 3); for (let k = 0; k < drops; k++) sv("line", { x1: 90 + (k * 23) % 140, y1: 120 + (k * 17) % 50, x2: 86 + (k * 23) % 140, y2: 134 + (k * 17) % 50, stroke: "#9cc7e0", "stroke-width": 3, "stroke-linecap": "round" }, rain);
-    for (let k = 0; k < 20; k++) { const x = 40 + (k % 10) * 36, y = k < 10 ? 300 : 345, h = 40 + ((k * 13) % 30); flower(fl, x, y, h, k * 7 % 20 < n, PET[k % 4], 1); }
-    $("gap-big").textContent = g.weekly_pct.toFixed(0) + "%"; $("gap-p").textContent = "of shoppers whose 2nd order came after " + g.bucket + " became weekly regulars (" + g.users.toLocaleString("en-US") + " shoppers)."; }
-  $("gap").addEventListener("input", (e) => drawGap(+e.target.value)); drawGap(5);
-
-  // page 5: sun timing
-  const PR = D.replenish.slice(0, 15).filter((p, i, a) => a.findIndex((q) => q.product_name.replace("Organic ", "").replace("Bag of ", "") === p.product_name.replace("Organic ", "").replace("Bag of ", "")) === i).slice(0, 5);
-  let prod = PR[0]; PR.forEach((p, i) => { const b = el("button", null, p.product_name.replace("Bag of ", ""), $("prods")); b.setAttribute("aria-pressed", i ? "false" : "true");
-    b.addEventListener("click", () => { prod = p; $("prods").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); drawSun(false); }); });
-  const sunS = $("ill-sun"); const X = (d) => 30 + (d - 1) / 29 * 340;
-  function drawSun(show) { sunS.textContent = ""; const d = +$("sun").value;
-    sv("path", { d: "M20,250 L380,250", stroke: INK, "stroke-width": 3, "stroke-linecap": "round" }, sunS);
-    for (let k = 1; k <= 30; k += 1) sv("line", { x1: X(k), y1: 246, x2: X(k), y2: k % 5 ? 252 : 258, stroke: INK, "stroke-width": 2 }, sunS);
-    [1, 10, 20, 30].forEach((k) => { const t = sv("text", { x: X(k), y: 280, "text-anchor": "middle", "font-size": 16, fill: "#7d6a5e", "font-family": "Patrick Hand" }, sunS); t.textContent = k + "d"; });
-    if (show) { sv("rect", { x: X(prod.p25_days), y: 200, width: X(prod.p75_days) - X(prod.p25_days), height: 44, rx: 10, fill: "rgba(143,176,138,.45)", stroke: INK, "stroke-width": 2, "stroke-dasharray": "5 5" }, sunS);
-      sv("line", { x1: X(prod.median_days), y1: 190, x2: X(prod.median_days), y2: 250, stroke: "#5f8f5a", "stroke-width": 4 }, sunS);
-      const t = sv("text", { x: X(prod.median_days), y: 184, "text-anchor": "middle", "font-size": 17, fill: INK, "font-family": "Patrick Hand" }, sunS); t.textContent = "median " + prod.median_days + "d"; }
-    const arc = 250 - Math.sin((d - 1) / 29 * Math.PI) * 170, cx = X(d);
-    sv("path", { d: `M${X(1)},250 Q200,${-90} ${X(30)},250`, fill: "none", stroke: "#f6cf5f", "stroke-width": 2, "stroke-dasharray": "3 7" }, sunS);
-    sv("circle", { cx, cy: arc, r: 20, fill: "#f6cf5f", stroke: INK, "stroke-width": 3 }, sunS);
-    for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; sv("line", { x1: cx + Math.cos(a) * 26, y1: arc + Math.sin(a) * 26, x2: cx + Math.cos(a) * 34, y2: arc + Math.sin(a) * 34, stroke: INK, "stroke-width": 2.5, "stroke-linecap": "round" }, sunS); }
-    if (!show) $("sun-p").textContent = "Reminder on day " + d + " after the last " + prod.product_name.replace("Bag of ", "").toLowerCase() + "."; }
-  $("sun").addEventListener("input", () => drawSun(false));
-  $("sun-go").addEventListener("click", () => { const d = +$("sun").value; drawSun(true); const near = Math.abs(d - prod.median_days) <= 3, inside = d >= prod.p25_days && d <= prod.p75_days;
-    $("sun-p").textContent = near ? "Lovely timing. Day " + d + " is within 3 days of the typical repurchase (day " + prod.median_days + ")." : inside ? "Inside the usual window (" + prod.p25_days + "-" + prod.p75_days + " days), but " + Math.abs(d - prod.median_days) + " days off the typical day." : d < prod.p25_days ? "Too early. Most people still have some left." : "Too late. They've probably restocked somewhere else.";
-    $("sun-n").textContent = "The catch: even the typical day only lands within 3 days " + D.timers[0].within_3_days_pct + "% of the time, because shoppers differ. A personal timer (the median of a shopper's own last 3 gaps) lands " + D.timers[1].within_3_days_pct + "% of the time, tested on " + (D.timers[1].repurchases_tested / 1e6).toFixed(2) + "M real repurchases."; });
-  drawSun(false);
-
-  // page 6: beds + hours
-  D.cadence.forEach((c) => { const b = el("div", "bed", null, $("beds")); el("span", null, c.cadence.replace(" (7 days or less)", ""), b); const s = el("div", "soil", null, b); const i = el("i", null, null, s); i.dataset.w = c.share_pct / 35 * 100; el("b", null, Math.round(c.share_pct) + "%", b); });
-  $("hr-t").textContent = S.orders_10am_to_4pm_pct.toFixed(0) + "% of orders arrive between 10am and 4pm.";
-  { const s = $("ill-hours"), hrs = Array.from({ length: 24 }, (_, h) => D.timing.reduce((a, r) => a + r[h], 0)), mx = Math.max(...hrs);
-    hrs.forEach((v, h) => { const x = 14 + h * 15.5, hh = v / mx * 140, on = h >= 10 && h < 16;
-      sv("rect", { x, y: 170 - hh, width: 11, height: hh, rx: 5, fill: on ? "#f08a6c" : "#e2cfa9", stroke: INK, "stroke-width": 1.5 }, s); });
-    [[0, "12am"], [6, "6am"], [10, "10am"], [16, "4pm"], [21, "9pm"]].forEach(([h, t]) => { const e = sv("text", { x: 19 + h * 15.5, y: 192, "text-anchor": "middle", "font-size": 14, fill: "#7d6a5e", "font-family": "Patrick Hand" }, s); e.textContent = t; }); }
-  $("ab").textContent = "A day-3 reminder plus a small second-order incentive, against a holdout. Today " + S.second_order_within_7_pct.toFixed(1) + "% of new shoppers order again within 7 days. Spotting a 3-point lift (80% power, 5% significance) takes 3,910 shoppers per arm. The real prize is the weekly-regular rate 8 weeks later.";
-
-  // ---- book navigation
-  const book = $("book"), pages = [...book.querySelectorAll(".page")]; let cur = 0;
-  pages.forEach((_, i) => { const b = el("button", null, null, $("dots")); b.setAttribute("aria-label", "Page " + (i + 1)); b.addEventListener("click", () => go(i)); });
-  function go(i) { i = Math.max(0, Math.min(pages.length - 1, i)); book.scrollTo({ left: i * book.clientWidth }); }
-  function mark() { cur = Math.round(book.scrollLeft / book.clientWidth); [...$("dots").children].forEach((d, i) => d.setAttribute("aria-current", i === cur ? "true" : "false"));
-    $("prev").disabled = cur === 0; $("next").disabled = cur === pages.length - 1;
-    if (cur === 5) document.querySelectorAll(".soil i").forEach((i) => { i.style.width = i.dataset.w + "%"; }); }
-  book.addEventListener("scroll", () => { clearTimeout(mark.t); mark.t = setTimeout(mark, 60); });
-  $("prev").addEventListener("click", () => go(cur - 1)); $("next").addEventListener("click", () => go(cur + 1));
-  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
-  addEventListener("keydown", (e) => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(cur + 1); } if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); } });
-  addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !((x) => x && x.scrollHeight > x.clientHeight + 2)(e.target.closest(".side"))) { e.preventDefault(); if (!go.lock) { go(cur + (e.deltaY > 0 ? 1 : -1)); go.lock = true; setTimeout(() => go.lock = false, 650); } } }, { passive: false });
-  mark();
+  const S = D.summary, fmt = (n) => Math.round(n).toLocaleString("en-US"), $ = (i) => document.getElementById(i);
+  const el = (t, c, txt, p) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; if (p) p.appendChild(e); return e; };
+  $("l1a").textContent = Math.round(S.weekly_regular_pct) + "%";
+  $("l1p").textContent = "Across " + fmt(S.users) + " shoppers and " + fmt(S.orders) + " orders, a weekly regular orders every 7 days or less from their 4th order on. Here is how everyone else spreads out:";
+  const b3 = $("big3"); D.cadence.forEach((c, i) => { const d = el("div", null, null, b3); el("b", i === 0 ? "g" : i === 3 ? "r" : null, Math.round(c.share_pct) + "%", d); el("span", null, c.cadence, d); });
+  const NAMES = { gap_1_to_2: "Days to the 2nd order", first_basket_fresh_share: "Fresh food in 1st basket", first_basket_items: "Items in 1st basket", second_basket_repeat_share: "2nd basket repeats the 1st" };
+  const sp = S.signal_spread_pts, mx = Math.max(...Object.values(sp)), spr = $("spread");
+  Object.keys(sp).sort((a, b) => sp[b] - sp[a]).forEach((k) => { const d = el("div", k === "gap_1_to_2" ? "w" : null, null, spr); el("span", null, NAMES[k], d); const i = el("i", null, null, d); i.dataset.w = (sp[k] / mx * 100) + "%"; el("b", null, sp[k].toFixed(1), d); });
+  const cv = $("curve"), cx = $("cx"), g = D.signals.filter((s) => s.signal === "gap_1_to_2"), mxg = Math.max(...g.map((s) => s.weekly_pct));
+  g.forEach((s, k) => { const d = el("div", k > 2 ? "slow" : null, null, cv); el("em", null, Math.round(s.weekly_pct) + "%", d); const i = el("i", null, null, d); i.dataset.h = (s.weekly_pct / mxg * 86) + "%"; el("span", null, s.bucket, cx); });
+  const rg = $("rng"), picks = ["Bag of Organic Bananas", "Organic Whole Milk", "Organic Strawberries", "Organic Hass Avocado", "Organic Baby Spinach", "Large Lemon", "Organic Yellow Onion", "Limes", "Organic Baby Carrots", "Organic Garlic"];
+  D.replenish.filter((r) => picks.includes(r.product_name)).forEach((r) => { const d = el("div", null, null, rg); el("span", null, r.product_name, d); const tr = el("div", "tr", null, d);
+    const i = el("i", null, null, tr); i.style.left = (r.p25_days / 50 * 100) + "%"; i.style.width = ((r.p75_days - r.p25_days) / 50 * 100) + "%"; const u = el("u", null, null, tr); u.style.left = (r.median_days / 50 * 100) + "%"; u.title = "median " + r.median_days + " days"; });
+  const tm = $("tm"); D.timers.forEach((t, k) => { const d = el("div", null, null, tm); el("b", k ? "g" : "r", t.within_3_days_pct.toFixed(1) + "%", d); el("span", null, (k ? "Personal timer" : "Same timer for everyone") + ": lands within 3 days", d); });
+  $("l6p").textContent = Math.round(S.orders_10am_to_4pm_pct) + "% of orders are placed between 10am and 4pm, and " + S.busiest_hour + "am is the busiest hour. Each square is one hour of one day (day 0 to 6, as Instacart numbers them); brighter means more orders.";
+  const ht = $("heat"), mxh = Math.max(...D.timing.flat()); D.timing.forEach((row, d) => { el("span", null, "day " + d, ht); row.forEach((v, h) => { const i = el("i", null, null, ht); i.dataset.o = (0.06 + 0.94 * v / mxh).toFixed(2); i.title = "day " + d + ", " + h + ":00"; }); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const t = e.target; t.classList.add("seen");
+    t.querySelectorAll("[data-w]").forEach((x, k) => setTimeout(() => { x.style.width = x.dataset.w; }, k * 90));
+    t.querySelectorAll("[data-h]").forEach((x, k) => setTimeout(() => { x.style.height = x.dataset.h; }, k * 90));
+    t.querySelectorAll(".tr i").forEach((x, k) => setTimeout(() => { x.style.transform = "scaleX(1)"; }, k * 70));
+    t.querySelectorAll("[data-o]").forEach((x, k) => setTimeout(() => { x.style.opacity = x.dataset.o; }, (k % 24) * 25 + Math.floor(k / 24) * 60));
+    io.unobserve(t); }), { threshold: .2 });
+  document.querySelectorAll(".entry").forEach((x) => io.observe(x));
 })();
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (id) => document.getElementById(id);
+const el = (t, c, txt, p) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; if (p) p.appendChild(e); return e; };
+const S = D.summary, NARROW = () => innerWidth < 760;
+
+// rings = the four real rhythms (share of users), radius and speed are illustrative
+const RINGS = [{ r: 17, days: 5, col: 0xb8f35a }, { r: 28, days: 10, col: 0x5ce1ff }, { r: 41, days: 20, col: 0xa78bfa }, { r: 56, days: 34, col: 0xff6b9a }];
+D.cadence.forEach((c, i) => { RINGS[i].share = c.share_pct; RINGS[i].name = c.cadence; });
+const key = $("key"); RINGS.forEach((R) => { const d = el("div", null, null, key); const i = el("i", null, null, d); i.style.background = "#" + R.col.toString(16).padStart(6, "0"); d.appendChild(document.createTextNode(Math.round(R.share) + "% · " + R.name)); });
+
+let gl = true;
+try { const t = document.createElement("canvas"); gl = !!(t.getContext("webgl2") || t.getContext("webgl")); } catch (e) { gl = false; }
+if (!gl) { $("nogl").style.display = "grid"; $("intro").classList.add("off"); }
+
+const host = $("gl");
+const renderer = gl ? new THREE.WebGLRenderer({ antialias: true, alpha: true }) : null;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, .1, 2000);
+let controls, composer, bloom, labels;
+if (gl) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; host.appendChild(renderer.domElement);
+  labels = new CSS2DRenderer(); Object.assign(labels.domElement.style, { position: "absolute", inset: "0", pointerEvents: "none", opacity: "0", transition: "opacity 1.2s 1s" }); host.appendChild(labels.domElement);
+  controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.autoRotate = !reduce; controls.autoRotateSpeed = .18;
+  controls.minPolarAngle = .25; controls.maxPolarAngle = 1.35; if (matchMedia("(pointer: coarse)").matches) controls.enableRotate = false;
+  composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
+  bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .8, .55, .5); composer.addPass(bloom); composer.addPass(new OutputPass());
+}
+camera.position.set(0, 330, 420);
+
+// sun = the store
+const sunG = new THREE.Group(); scene.add(sunG);
+const sunMat = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } }, vertexShader: "varying vec3 n; varying vec3 p; void main(){ n = normalize(normalMatrix*normal); p = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: `varying vec3 n; varying vec3 p; uniform float t;
+    float h(vec3 q){ return fract(sin(dot(q, vec3(12.9898,78.233,37.719)))*43758.5453); }
+    float nz(vec3 q){ vec3 i=floor(q), f=fract(q); f=f*f*(3.-2.*f);
+      return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+    void main(){ float a = nz(p*.55 + t*.25) * .6 + nz(p*1.3 - t*.4) * .4; float rim = pow(1. - abs(n.z), 2.);
+      vec3 c = mix(vec3(1.,.42,.05), vec3(1.,.86,.4), a); c += rim * vec3(1.,.5,.2);
+      gl_FragColor = vec4(c * 1.25, 1.); }` });
+const sun = new THREE.Mesh(new THREE.SphereGeometry(7, 48, 32), sunMat); sunG.add(sun);
+const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(255,200,90,1)"); g.addColorStop(.25, "rgba(255,140,40,.55)"); g.addColorStop(.6, "rgba(255,80,120,.12)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); corona.scale.setScalar(44); sunG.add(corona);
+{ const d = el("div", "rlabel sun", "THE STORE"); const o = new CSS2DObject(d); o.position.set(0, 12, 0); sunG.add(o); }
+scene.add(new THREE.PointLight(0xffb36b, 260, 0, 1.2)); scene.add(new THREE.AmbientLight(0x6a74c9, 1.4));
+
+// orbit rings
+RINGS.forEach((R, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(R.r - .12, R.r + .12, 160), new THREE.MeshBasicMaterial({ color: R.col, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; scene.add(m); R.mesh = m;
+  const d = el("div", "rlabel"); d.innerHTML = "<b>" + Math.round(R.share) + "%</b> " + R.name.replace(" (7 days or less)", ""); const o = new CSS2DObject(d); o.position.set(R.r * .71, 0, R.r * .71); scene.add(o); });
+
+// stars + nebula
+{ const n = 2600, pos = new Float32Array(n * 3), col = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1, a = Math.random() * 6.283, r = 300 + Math.random() * 500;
+    pos[i * 3] = Math.sqrt(1 - u * u) * Math.cos(a) * r; pos[i * 3 + 1] = u * r; pos[i * 3 + 2] = Math.sqrt(1 - u * u) * Math.sin(a) * r; const w = .6 + Math.random() * .4; col[i * 3] = w; col[i * 3 + 1] = w; col[i * 3 + 2] = w + Math.random() * .2; }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.3, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: .7, depthWrite: false }))); }
+const neb = (c1, x, y, z, s) => { const c = document.createElement("canvas"); c.width = c.height = 128; const k = c.getContext("2d"); const g = k.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, c1); g.addColorStop(1, "rgba(0,0,0,0)"); k.fillStyle = g; k.fillRect(0, 0, 128, 128); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55 }));
+  sp.position.set(x, y, z); sp.scale.setScalar(s); scene.add(sp); };
+neb("rgba(120,60,255,.5)", -260, 40, -320, 520); neb("rgba(255,70,140,.35)", 300, -20, -260, 420); neb("rgba(40,180,255,.3)", 60, 120, -420, 480);
+
+// shopper planets (population sample, shares from the real cadence groups)
+const N = 900, planets = [], pm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshStandardMaterial({ roughness: .35, metalness: .1, emissive: 0x1a1c40, emissiveIntensity: 1 }), N);
+const dd = new THREE.Object3D(), cc = new THREE.Color();
+{ let k = 0; RINGS.forEach((R, ri) => { const n = ri === 3 ? N - k : Math.round(N * R.share / 100); for (let i = 0; i < n; i++, k++) planets.push({ ri, a: Math.random() * 6.283, rr: R.r + (Math.random() - .5) * 5, y: (Math.random() - .5) * 2.2, s: .42 + Math.random() * .5, glow: 0 }); }); }
+planets.forEach((p, i) => { pm.setColorAt(i, cc.set(RINGS[p.ri].col)); }); scene.add(pm);
+
+// new launch batch (100 comets)
+const NB = 100, batch = [], bm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ toneMapped: false }), NB); bm.count = 0; scene.add(bm);
+const trailN = NB * 10, trailPos = new Float32Array(trailN * 3), trailCol = new Float32Array(trailN * 3);
+const trailG = new THREE.BufferGeometry(); trailG.setAttribute("position", new THREE.BufferAttribute(trailPos, 3)); trailG.setAttribute("color", new THREE.BufferAttribute(trailCol, 3));
+const trail = new THREE.Points(trailG, new THREE.PointsMaterial({ size: 1.4, vertexColors: true, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(trail);
+let trailHead = 0;
+function pushTrail(x, y, z, c) { const i = trailHead++ % trailN; trailPos[i * 3] = x; trailPos[i * 3 + 1] = y; trailPos[i * 3 + 2] = z; trailCol[i * 3] = c.r; trailCol[i * 3 + 1] = c.g; trailCol[i * 3 + 2] = c.b; }
+
+// rockets
+const RK = 100, rockets = [], rm = new THREE.InstancedMesh(new THREE.ConeGeometry(.55, 2.2, 8).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ toneMapped: false }), RK); rm.count = 0; scene.add(rm);
+const burstN = 1600, bPos = new Float32Array(burstN * 3), bVel = new Float32Array(burstN * 3), bLife = new Float32Array(burstN), bCol = new Float32Array(burstN * 3);
+const burstG = new THREE.BufferGeometry(); burstG.setAttribute("position", new THREE.BufferAttribute(bPos, 3)); burstG.setAttribute("color", new THREE.BufferAttribute(bCol, 3));
+scene.add(new THREE.Points(burstG, new THREE.PointsMaterial({ size: 1.3, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+let bHead = 0; for (let i = 0; i < burstN; i++) bPos[i * 3 + 1] = -9999;
+function burst(p, col, n) { for (let k = 0; k < n; k++) { const i = bHead++ % burstN; bPos[i * 3] = p.x; bPos[i * 3 + 1] = p.y; bPos[i * 3 + 2] = p.z; const u = Math.random() * 2 - 1, a = Math.random() * 6.283, v = 8 + Math.random() * 14;
+  bVel[i * 3] = Math.sqrt(1 - u * u) * Math.cos(a) * v; bVel[i * 3 + 1] = u * v; bVel[i * 3 + 2] = Math.sqrt(1 - u * u) * Math.sin(a) * v; bLife[i] = 1; bCol[i * 3] = col.r; bCol[i * 3 + 1] = col.g; bCol[i * 3 + 2] = col.b; } }
+
+// ---- UI
+const LIME = new THREE.Color(0xb8f35a), ROSE = new THREE.Color(0xff6b9a), CYAN = new THREE.Color(0x5ce1ff), WHITE = new THREE.Color(0xffffff);
+let step = 0; const stepBtns = [...document.querySelectorAll("#steps button")];
+function setStep(s) { step = s; stepBtns.forEach((b, i) => b.setAttribute("aria-current", i === s ? "true" : "false")); [0, 1, 2].forEach((i) => { $("p" + i).hidden = i !== s; });
+  const H = [["Mission 01 · guess", "The store is the sun. <em>Shoppers orbit it.</em>", "Each dot is a real rhythm from 206,209 Instacart shoppers. Inner, faster orbits are people who order every week. The far ring is people who come back once a month or less."],
+    ["Mission 02 · launch", "Pull new shoppers into the <em>weekly orbit.</em>", "Pick how fast the 2nd order comes. The share that lock into the inner ring is the real weekly-regular rate for shoppers with that gap."],
+    ["Mission 03 · remind", "Time the restock <em>reminder.</em>", "Rockets that land within 3 days of the shopper's real repurchase are hits. The hit rates come from 1.57M real repurchases."]][s];
+  $("hK").textContent = H[0]; $("hT").innerHTML = H[1]; $("hP").textContent = H[2]; $("cN").textContent = ""; $("cL").textContent = "";
+  if (gl && s === 1) camGo(NARROW() ? new THREE.Vector3(0, 125, 110) : new THREE.Vector3(24, 58, 86));
+  if (gl && s === 2) camGo(NARROW() ? new THREE.Vector3(-30, 110, 110) : new THREE.Vector3(-58, 44, 80));
+  if (gl && s === 0) camGo(home()); }
+stepBtns.forEach((b, i) => b.addEventListener("click", () => setStep(i)));
+
+// step 0: guess
+const NAMES = { gap_1_to_2: "Days to the 2nd order", first_basket_items: "Items in the 1st basket", first_basket_fresh_share: "Fresh food in the 1st basket", second_basket_repeat_share: "2nd basket repeats the 1st" };
+const sp = S.signal_spread_pts, mx = Math.max(...Object.values(sp)), cards = $("cards"), cardB = {};
+["first_basket_items", "first_basket_fresh_share", "second_basket_repeat_share", "gap_1_to_2"].forEach((k) => { const b = el("button", null, NAMES[k], cards); const v = el("span", "v", sp[k].toFixed(1) + " pts", b); const bar = el("i", "bar", null, b); cardB[k] = { b, bar };
+  b.addEventListener("click", () => { if (cards.classList.contains("rev")) { setStep(1); return; } cards.classList.add("rev"); b.classList.add("mine"); cardB.gap_1_to_2.b.classList.add("win");
+    Object.keys(cardB).forEach((q) => { cardB[q].bar.style.width = (sp[q] / mx * 100) + "%"; });
+    const right = k === "gap_1_to_2"; $("cN").textContent = right ? "Nailed it" : "Not quite"; $("cN").className = "n" + (right ? "" : " miss");
+    $("cL").textContent = "Timing moves the weekly rate by " + sp.gap_1_to_2.toFixed(0) + " points. Basket contents move it by 5 or less. Tap any card to go on.";
+    stepBtns[0].classList.add("done"); if (gl) RINGS[0].mesh.material.opacity = .9; setTimeout(() => { if (step === 0) setStep(1); }, reduce ? 3000 : 5200); }); });
+
+// step 1: launch
+const G = D.signals.filter((s) => s.signal === "gap_1_to_2"), ticks = $("ticks"); G.forEach((g) => el("span", null, g.bucket.replace(" days", "d"), ticks));
+let launching = false;
+$("launch1").addEventListener("click", () => {
+  if (launching) return; const g = G[+$("gap").value], hit = Math.round(g.weekly_pct); launching = true; $("launch1").disabled = true;
+  batch.length = 0; const now = performance.now();
+  for (let i = 0; i < NB; i++) { const weekly = i < hit; const ri = weekly ? 0 : 1 + Math.floor(Math.random() * 3);
+    const target = weekly ? RINGS[0].r + (Math.random() - .5) * 4 : (Math.random() < .35 ? 70 + Math.random() * 40 : RINGS[ri].r + (Math.random() - .5) * 5);
+    batch.push({ weekly, a: Math.random() * 6.283, r: 7, tr: target, t0: now + i * (reduce ? 0 : 16), y: (Math.random() - .5) * 2, drift: !weekly && target > 65, col: weekly ? LIME : (target > 65 ? ROSE : CYAN) }); }
+  bm.count = NB; let shown = 0; const t0 = performance.now(); $("cN").className = "n";
+  const iv = setInterval(() => { const p = Math.min(1, (performance.now() - t0) / (reduce ? 1 : 2600)); shown = Math.round(hit * p); $("cN").textContent = shown + " / 100"; if (p >= 1) { clearInterval(iv); launching = false; $("launch1").disabled = false; stepBtns[1].classList.add("done"); } }, 60);
+  $("cL").textContent = "of shoppers whose 2nd order came after " + g.bucket + " became weekly regulars (" + g.weekly_pct.toFixed(1) + "% of " + g.users.toLocaleString("en-US") + " real shoppers). " + (hit >= 40 ? "That's the weekly orbit." : "Most drift to slower orbits. Try a shorter gap.");
+  if (gl) RINGS[0].mesh.material.opacity = .9;
+});
+
+// step 2: rockets
+let mode = 0; const segB = [...document.querySelectorAll("#seg button")];
+segB.forEach((b) => b.addEventListener("click", () => { mode = +b.dataset.m; segB.forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); }));
+let firing = false, hits = 0, fired = 0, results = {};
+$("launch2").addEventListener("click", () => {
+  if (firing) return; firing = true; $("launch2").disabled = true; hits = 0; fired = 0; rockets.length = 0; rm.count = RK; $("cN").className = "n";
+  const rate = D.timers[mode].within_3_days_pct, nHit = Math.round(rate); const order = [...Array(RK).keys()].sort(() => Math.random() - .5);
+  const now = performance.now();
+  for (let i = 0; i < RK; i++) { const pi = Math.floor(Math.random() * planets.length); rockets.push({ pi, hit: order[i] < nHit, t0: now + i * (reduce ? 0 : 38), d: reduce ? 1 : 900 + Math.random() * 300, done: false, miss: (Math.random() < .5 ? -1 : 1) * (.25 + Math.random() * .35) }); }
+  $("cL").textContent = (mode ? "Personal timer" : "Same timer for everyone") + ": reminders that landed within 3 days of the real repurchase.";
+});
+function rocketDone() { fired++; $("cN").textContent = hits + " / " + fired; if (fired >= RK) { firing = false; $("launch2").disabled = false; results[mode] = hits; stepBtns[2].classList.add("done");
+  const r0 = D.timers[0].within_3_days_pct, r1 = D.timers[1].within_3_days_pct;
+  $("cL").textContent = mode ? "Personal timer: " + r1 + "% land in the window, against " + r0 + "% for one timer for everyone. That's 1.6× the hits. Scroll for the mission log ↓" : "Only " + r0 + "% land in the window. Now try the personal timer.";
+  $("cN").className = "n" + (mode ? "" : " miss"); } }
+
+// intro
+let fly = null;
+const home = () => NARROW() ? new THREE.Vector3(0, 135, 120) : new THREE.Vector3(0, 52, 92);
+function camGo(p, d) { if (!gl) return; fly = { t0: performance.now(), d: reduce ? 1 : (d || 1600), p0: camera.position.clone(), p1: p, c0: controls.target.clone(), c1: new THREE.Vector3(NARROW() ? 0 : 14, 0, NARROW() ? 18 : 0) }; }
+let started = false;
+function start() { if (started) return; started = true; $("intro").classList.add("off"); if (gl) { labels.domElement.style.opacity = "1"; camGo(home(), 3200); for (let i = 0; i < 60; i++) setTimeout(() => burst(new THREE.Vector3(0, 0, 0), i % 2 ? new THREE.Color(0xffd166) : new THREE.Color(0xff6b9a), 6), reduce ? 0 : i * 18); } }
+$("go").addEventListener("click", start);
+
+function size() { if (!gl) return; const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h); labels.setSize(w, h); camera.aspect = w / h; camera.fov = NARROW() ? 58 : 45; camera.updateProjectionMatrix(); }
+addEventListener("resize", size); size();
+
+let visible = true, last = performance.now();
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe($("stage"));
+const eio = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, eo = (p) => 1 - Math.pow(1 - p, 3);
+const pp = (p, out) => out.set(Math.cos(p.a) * p.rr, p.y, Math.sin(p.a) * p.rr), V = new THREE.Vector3(), V2 = new THREE.Vector3();
+function frame(now) {
+  requestAnimationFrame(frame); if (!gl || !visible) { last = now; return; }
+  const dt = Math.min(.05, (now - last) / 1000); last = now; const sp = reduce ? 0 : 1;
+  sunMat.uniforms.t.value = now / 1000; sun.rotation.y += dt * .1 * sp; corona.material.rotation += dt * .05 * sp; corona.scale.setScalar(30 + Math.sin(now / 600) * 1.5);
+  planets.forEach((p, i) => { p.a += dt * sp * 2.4 / RINGS[p.ri].days; pp(p, V); p.glow *= Math.pow(.15, dt); dd.position.copy(V); dd.scale.setScalar(p.s * (1 + p.glow * 1.8)); dd.updateMatrix(); pm.setMatrixAt(i, dd.matrix);
+    if (p.glow > .02) pm.setColorAt(i, cc.set(RINGS[p.ri].col).lerp(LIME, p.glow)); else if (p.wasGlow) { pm.setColorAt(i, cc.set(RINGS[p.ri].col)); } p.wasGlow = p.glow > .02; });
+  pm.instanceMatrix.needsUpdate = true; if (pm.instanceColor) pm.instanceColor.needsUpdate = true;
+  if (bm.count) { batch.forEach((b, i) => { const u = Math.max(0, Math.min(1, (now - b.t0) / 2200)); if (u <= 0) { dd.position.set(0, -999, 0); dd.updateMatrix(); bm.setMatrixAt(i, dd.matrix); return; }
+      b.r = 7 + (b.tr - 7) * eo(u); b.a += dt * sp * (u < 1 ? 1.6 : 2.4 / (b.weekly ? RINGS[0].days : 25)); if (b.drift && u >= 1) { b.tr += dt * 6; b.fade = Math.min(1, (b.fade || 0) + dt * .25); }
+      V.set(Math.cos(b.a) * b.r, b.y + Math.sin(u * Math.PI) * 6, Math.sin(b.a) * b.r); dd.position.copy(V); dd.scale.setScalar((b.weekly ? 1.1 : .85) * (1 - (b.fade || 0) * .8)); dd.updateMatrix(); bm.setMatrixAt(i, dd.matrix);
+      bm.setColorAt(i, b.col); if (u < 1 && Math.random() < .7) pushTrail(V.x, V.y, V.z, b.col); });
+    bm.instanceMatrix.needsUpdate = true; if (bm.instanceColor) bm.instanceColor.needsUpdate = true; trailG.attributes.position.needsUpdate = true; trailG.attributes.color.needsUpdate = true; }
+  if (rm.count) { rockets.forEach((r, i) => { const p = planets[r.pi]; const u = (now - r.t0) / r.d; if (u < 0 || (r.done && u > 1.6)) { dd.position.set(0, -999, 0); dd.updateMatrix(); rm.setMatrixAt(i, dd.matrix); return; }
+      pp(p, V2); const tgt = r.hit ? V2 : V2.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), r.miss).multiplyScalar(1.15); const e = eio(Math.min(1, u));
+      V.set(tgt.x * e, Math.sin(Math.min(1, u) * Math.PI) * 14 + tgt.y * e, tgt.z * e); if (u > 1 && !r.hit) V.addScaledVector(tgt.clone().normalize(), (u - 1) * 30);
+      const nxt = new THREE.Vector3(tgt.x * Math.min(1, e + .03), Math.sin(Math.min(1, u + .03) * Math.PI) * 14, tgt.z * Math.min(1, e + .03)); dd.position.copy(V); dd.lookAt(u < 1 ? nxt : V.clone().add(tgt)); dd.scale.setScalar(r.hit || u < 1 ? 1 : Math.max(0, 1 - (u - 1) * 1.6)); dd.updateMatrix(); rm.setMatrixAt(i, dd.matrix);
+      rm.setColorAt(i, r.hit ? (u >= 1 ? LIME : WHITE) : (u >= 1 ? ROSE : WHITE)); if (u < 1 && Math.random() < .5) pushTrail(V.x, V.y, V.z, r.hit ? LIME : CYAN);
+      if (u >= 1 && !r.done) { r.done = true; if (r.hit) { hits++; p.glow = 1; burst(V2, LIME, 14); } else burst(V, ROSE, 5); rocketDone(); } });
+    rm.instanceMatrix.needsUpdate = true; if (rm.instanceColor) rm.instanceColor.needsUpdate = true; trailG.attributes.position.needsUpdate = true; trailG.attributes.color.needsUpdate = true; }
+  for (let i = 0; i < burstN; i++) { if (bLife[i] <= 0) continue; bLife[i] -= dt * .9; bPos[i * 3] += bVel[i * 3] * dt; bPos[i * 3 + 1] += bVel[i * 3 + 1] * dt; bPos[i * 3 + 2] += bVel[i * 3 + 2] * dt;
+    bVel[i * 3] *= .97; bVel[i * 3 + 1] *= .97; bVel[i * 3 + 2] *= .97; if (bLife[i] <= 0) bPos[i * 3 + 1] = -9999; }
+  burstG.attributes.position.needsUpdate = true;
+  if (fly) { const p = Math.min(1, (now - fly.t0) / fly.d), e = eio(p); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.c0, fly.c1, e); if (p >= 1) fly = null; }
+  controls.update(); composer.render(); labels.render(scene, camera);
+}
+requestAnimationFrame(frame);
+if (location.hash === "#play") start();
 </script>
 </body>
 </html>
