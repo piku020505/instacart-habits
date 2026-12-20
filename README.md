@@ -56,6 +56,13 @@ python src/build_page.py
 - Gaps over 30 days are recorded as 30. That affects 25% of repurchase intervals, so long cycles are understated.
 - The link between the early timing gap and becoming a regular is a correlation. The memo sets out the A/B test that would show whether nudging the second order earlier actually causes the habit.
 
+## What I'd do next
+
+1. **Run the second-order test.** A day-3 reminder plus a small second-order incentive against a holdout, with "second order within 7 days" as the main metric. To detect a 3 point lift it needs 3,910 users per arm.
+2. **Pilot personal timers on two staples.** Start with bananas and whole milk, and compare reminder-to-order conversion within 3 days against the one-timer-for-everyone version.
+3. **Look at first-order churn.** This dataset only has users with 4 or more orders. I'd find data that includes people who never came back after order one, because that's where the biggest drop-off usually is.
+4. **Put a cost on each play.** The data has no prices or marketing spend, so the tests above should log incentive cost per extra weekly regular.
+
 ## Other cases in this series
 
 All four, played as games: **[Case Files](https://case-files-pravin.vercel.app/)**
