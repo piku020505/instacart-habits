@@ -19,7 +19,7 @@
   .mono { font-family: "IBM Plex Mono", monospace; }
   h1, h2 { font-family: Unbounded, sans-serif; font-weight: 800; letter-spacing: -.01em; }
 
-  #stage { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #1b1650 0%, #0b0c2a 45%, var(--void) 80%); }
+  #stage { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #0d0f1c 0%, #05060c 55%, #020205 85%); }
   #gl { position: absolute; inset: 0; z-index: 0; isolation: isolate; } #gl canvas { display: block; touch-action: pan-y; }
   .top { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 20px; gap: 12px; pointer-events: none; }
   .brand b { display: block; font: 800 22px/1 Unbounded; letter-spacing: .02em; }
@@ -266,7 +266,7 @@ const el = (t, c, txt, p) => { const e = document.createElement(t); if (c) e.cla
 const S = D.summary, NARROW = () => innerWidth < 760;
 
 // rings = the four real rhythms (share of users), radius and speed are illustrative
-const RINGS = [{ r: 17, days: 5, col: 0xb8f35a }, { r: 28, days: 10, col: 0x5ce1ff }, { r: 41, days: 20, col: 0xa78bfa }, { r: 56, days: 34, col: 0xff6b9a }];
+const RINGS = [{ r: 17, days: 5, col: 0xbcd6ea }, { r: 28, days: 10, col: 0xcdb48a }, { r: 41, days: 20, col: 0xa8684a }, { r: 56, days: 34, col: 0x8a8580 }];
 D.cadence.forEach((c, i) => { RINGS[i].share = c.share_pct; RINGS[i].name = c.cadence; });
 const key = $("key"); RINGS.forEach((R) => { const d = el("div", null, null, key); const i = el("i", null, null, d); i.style.background = "#" + R.col.toString(16).padStart(6, "0"); d.appendChild(document.createTextNode(Math.round(R.share) + "% · " + R.name)); });
 
@@ -285,7 +285,7 @@ if (gl) {
   controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.autoRotate = !reduce; controls.autoRotateSpeed = .18;
   controls.minPolarAngle = .25; controls.maxPolarAngle = 1.35; if (matchMedia("(pointer: coarse)").matches) controls.enableRotate = false;
   composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
-  bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .8, .55, .5); composer.addPass(bloom); composer.addPass(new OutputPass());
+  bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .6, .5, .62); composer.addPass(bloom); composer.addPass(new OutputPass());
 }
 camera.position.set(0, 330, 420);
 
@@ -297,41 +297,45 @@ const sunMat = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } }, vertexS
     float nz(vec3 q){ vec3 i=floor(q), f=fract(q); f=f*f*(3.-2.*f);
       return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
     void main(){ float a = nz(p*.55 + t*.25) * .6 + nz(p*1.3 - t*.4) * .4; float rim = pow(1. - abs(n.z), 2.);
-      vec3 c = mix(vec3(1.,.42,.05), vec3(1.,.86,.4), a); c += rim * vec3(1.,.5,.2);
-      gl_FragColor = vec4(c * 1.25, 1.); }` });
+      vec3 c = mix(vec3(1.,.62,.28), vec3(1.,.93,.78), a); float limb = mix(.45, 1., pow(abs(n.z), .45)); c *= limb;
+      gl_FragColor = vec4(c * 1.5, 1.); }` });
 const sun = new THREE.Mesh(new THREE.SphereGeometry(7, 48, 32), sunMat); sunG.add(sun);
 const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, "rgba(255,200,90,1)"); g.addColorStop(.25, "rgba(255,140,40,.55)"); g.addColorStop(.6, "rgba(255,80,120,.12)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  g.addColorStop(0, "rgba(255,236,205,.9)"); g.addColorStop(.22, "rgba(255,214,170,.35)"); g.addColorStop(.6, "rgba(255,200,160,.06)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); corona.scale.setScalar(44); sunG.add(corona);
 { const d = el("div", "rlabel sun", "THE STORE"); const o = new CSS2DObject(d); o.position.set(0, 12, 0); sunG.add(o); }
-scene.add(new THREE.PointLight(0xffb36b, 260, 0, 1.2)); scene.add(new THREE.AmbientLight(0x6a74c9, 1.4));
+scene.add(new THREE.PointLight(0xfff1de, 55, 0, 1)); scene.add(new THREE.AmbientLight(0x8890b0, .18));
 
 // orbit rings
-RINGS.forEach((R, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(R.r - .12, R.r + .12, 160), new THREE.MeshBasicMaterial({ color: R.col, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false }));
+RINGS.forEach((R, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(R.r - .12, R.r + .12, 160), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; scene.add(m); R.mesh = m;
   const d = el("div", "rlabel"); d.innerHTML = "<b>" + Math.round(R.share) + "%</b> " + R.name.replace(" (7 days or less)", ""); const o = new CSS2DObject(d); o.position.set(R.r * .71, 0, R.r * .71); scene.add(o); });
 
 // stars + nebula
-{ const n = 2600, pos = new Float32Array(n * 3), col = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1, a = Math.random() * 6.283, r = 300 + Math.random() * 500;
+{ const n = 5200, pos = new Float32Array(n * 3), col = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1, a = Math.random() * 6.283, r = 300 + Math.random() * 500;
     pos[i * 3] = Math.sqrt(1 - u * u) * Math.cos(a) * r; pos[i * 3 + 1] = u * r; pos[i * 3 + 2] = Math.sqrt(1 - u * u) * Math.sin(a) * r; const w = .6 + Math.random() * .4; col[i * 3] = w; col[i * 3 + 1] = w; col[i * 3 + 2] = w + Math.random() * .2; }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.3, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: .7, depthWrite: false }))); }
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: .9, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: .8, depthWrite: false }))); }
 const neb = (c1, x, y, z, s) => { const c = document.createElement("canvas"); c.width = c.height = 128; const k = c.getContext("2d"); const g = k.createRadialGradient(64, 64, 0, 64, 64, 64);
   g.addColorStop(0, c1); g.addColorStop(1, "rgba(0,0,0,0)"); k.fillStyle = g; k.fillRect(0, 0, 128, 128); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55 }));
   sp.position.set(x, y, z); sp.scale.setScalar(s); scene.add(sp); };
-neb("rgba(120,60,255,.5)", -260, 40, -320, 520); neb("rgba(255,70,140,.35)", 300, -20, -260, 420); neb("rgba(40,180,255,.3)", 60, 120, -420, 480);
+neb("rgba(90,80,140,.22)", -260, 40, -320, 560); neb("rgba(140,90,80,.14)", 300, -20, -260, 420); neb("rgba(70,100,140,.14)", 60, 120, -420, 520);
 
 // shopper planets (population sample, shares from the real cadence groups)
-const N = 900, planets = [], pm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshStandardMaterial({ roughness: .35, metalness: .1, emissive: 0x1a1c40, emissiveIntensity: 1 }), N);
+const planetTex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const x = c.getContext("2d"); x.fillStyle = "#bdbdbd"; x.fillRect(0, 0, 256, 128);
+  for (let y = 0; y < 128; y += 2) { const v = 150 + Math.sin(y * .23) * 30 + Math.sin(y * .71) * 14 + Math.random() * 16; x.fillStyle = `rgba(${v},${v},${v},.55)`; x.fillRect(0, y, 256, 2); }
+  for (let i = 0; i < 700; i++) { const v = 90 + Math.random() * 140; x.fillStyle = `rgba(${v},${v},${v},.3)`; x.beginPath(); x.ellipse(Math.random() * 256, Math.random() * 128, 2 + Math.random() * 10, 1 + Math.random() * 3, 0, 0, 6.283); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const N = 900, planets = [], pm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshStandardMaterial({ map: planetTex, roughness: .9, metalness: 0 }), N);
 const dd = new THREE.Object3D(), cc = new THREE.Color();
 { let k = 0; RINGS.forEach((R, ri) => { const n = ri === 3 ? N - k : Math.round(N * R.share / 100); for (let i = 0; i < n; i++, k++) planets.push({ ri, a: Math.random() * 6.283, rr: R.r + (Math.random() - .5) * 5, y: (Math.random() - .5) * 2.2, s: .42 + Math.random() * .5, glow: 0 }); }); }
 planets.forEach((p, i) => { pm.setColorAt(i, cc.set(RINGS[p.ri].col)); }); scene.add(pm);
 
 // new launch batch (100 comets)
-const NB = 100, batch = [], bm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ toneMapped: false }), NB); bm.count = 0; scene.add(bm);
+const NB = 100, batch = [], bm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshStandardMaterial({ map: planetTex, roughness: .9 }), NB); bm.count = 0; scene.add(bm);
 const trailN = NB * 10, trailPos = new Float32Array(trailN * 3), trailCol = new Float32Array(trailN * 3);
 const trailG = new THREE.BufferGeometry(); trailG.setAttribute("position", new THREE.BufferAttribute(trailPos, 3)); trailG.setAttribute("color", new THREE.BufferAttribute(trailCol, 3));
-const trail = new THREE.Points(trailG, new THREE.PointsMaterial({ size: 1.4, vertexColors: true, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(trail);
+const trail = new THREE.Points(trailG, new THREE.PointsMaterial({ size: .7, vertexColors: true, transparent: true, opacity: .4, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(trail);
 let trailHead = 0;
 function pushTrail(x, y, z, c) { const i = trailHead++ % trailN; trailPos[i * 3] = x; trailPos[i * 3 + 1] = y; trailPos[i * 3 + 2] = z; trailCol[i * 3] = c.r; trailCol[i * 3 + 1] = c.g; trailCol[i * 3 + 2] = c.b; }
 
@@ -339,13 +343,13 @@ function pushTrail(x, y, z, c) { const i = trailHead++ % trailN; trailPos[i * 3]
 const RK = 100, rockets = [], rm = new THREE.InstancedMesh(new THREE.ConeGeometry(.55, 2.2, 8).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ toneMapped: false }), RK); rm.count = 0; scene.add(rm);
 const burstN = 1600, bPos = new Float32Array(burstN * 3), bVel = new Float32Array(burstN * 3), bLife = new Float32Array(burstN), bCol = new Float32Array(burstN * 3);
 const burstG = new THREE.BufferGeometry(); burstG.setAttribute("position", new THREE.BufferAttribute(bPos, 3)); burstG.setAttribute("color", new THREE.BufferAttribute(bCol, 3));
-scene.add(new THREE.Points(burstG, new THREE.PointsMaterial({ size: 1.3, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+scene.add(new THREE.Points(burstG, new THREE.PointsMaterial({ size: .8, vertexColors: true, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending })));
 let bHead = 0; for (let i = 0; i < burstN; i++) bPos[i * 3 + 1] = -9999;
 function burst(p, col, n) { for (let k = 0; k < n; k++) { const i = bHead++ % burstN; bPos[i * 3] = p.x; bPos[i * 3 + 1] = p.y; bPos[i * 3 + 2] = p.z; const u = Math.random() * 2 - 1, a = Math.random() * 6.283, v = 8 + Math.random() * 14;
   bVel[i * 3] = Math.sqrt(1 - u * u) * Math.cos(a) * v; bVel[i * 3 + 1] = u * v; bVel[i * 3 + 2] = Math.sqrt(1 - u * u) * Math.sin(a) * v; bLife[i] = 1; bCol[i * 3] = col.r; bCol[i * 3 + 1] = col.g; bCol[i * 3 + 2] = col.b; } }
 
 // ---- UI
-const LIME = new THREE.Color(0xb8f35a), ROSE = new THREE.Color(0xff6b9a), CYAN = new THREE.Color(0x5ce1ff), WHITE = new THREE.Color(0xffffff);
+const LIME = new THREE.Color(0xe6f2ff), ROSE = new THREE.Color(0x8a8078), CYAN = new THREE.Color(0xd8c39a), WHITE = new THREE.Color(0xffffff);
 let step = 0; const stepBtns = [...document.querySelectorAll("#steps button")];
 function setStep(s) { step = s; stepBtns.forEach((b, i) => b.setAttribute("aria-current", i === s ? "true" : "false")); [0, 1, 2].forEach((i) => { $("p" + i).hidden = i !== s; });
   const H = [["Mission 01 · guess", "The store is the sun. <em>Shoppers orbit it.</em>", "Each dot is a real rhythm from 206,209 Instacart shoppers. Inner, faster orbits are people who order every week. The far ring is people who come back once a month or less."],
@@ -365,7 +369,7 @@ const sp = S.signal_spread_pts, mx = Math.max(...Object.values(sp)), cards = $("
     Object.keys(cardB).forEach((q) => { cardB[q].bar.style.width = (sp[q] / mx * 100) + "%"; });
     const right = k === "gap_1_to_2"; $("cN").textContent = right ? "Nailed it" : "Not quite"; $("cN").className = "n" + (right ? "" : " miss");
     $("cL").textContent = "Timing moves the weekly rate by " + sp.gap_1_to_2.toFixed(0) + " points. Basket contents move it by 5 or less. Tap any card to go on.";
-    stepBtns[0].classList.add("done"); if (gl) RINGS[0].mesh.material.opacity = .9; setTimeout(() => { if (step === 0) setStep(1); }, reduce ? 3000 : 5200); }); });
+    stepBtns[0].classList.add("done"); if (gl) RINGS[0].mesh.material.opacity = .32; setTimeout(() => { if (step === 0) setStep(1); }, reduce ? 3000 : 5200); }); });
 
 // step 1: launch
 const G = D.signals.filter((s) => s.signal === "gap_1_to_2"), ticks = $("ticks"); G.forEach((g) => el("span", null, g.bucket.replace(" days", "d"), ticks));
@@ -379,7 +383,7 @@ $("launch1").addEventListener("click", () => {
   bm.count = NB; let shown = 0; const t0 = performance.now(); $("cN").className = "n";
   const iv = setInterval(() => { const p = Math.min(1, (performance.now() - t0) / (reduce ? 1 : 2600)); shown = Math.round(hit * p); $("cN").textContent = shown + " / 100"; if (p >= 1) { clearInterval(iv); launching = false; $("launch1").disabled = false; stepBtns[1].classList.add("done"); } }, 60);
   $("cL").textContent = "of shoppers whose 2nd order came after " + g.bucket + " became weekly regulars (" + g.weekly_pct.toFixed(1) + "% of " + g.users.toLocaleString("en-US") + " real shoppers). " + (hit >= 40 ? "That's the weekly orbit." : "Most drift to slower orbits. Try a shorter gap.");
-  if (gl) RINGS[0].mesh.material.opacity = .9;
+  if (gl) RINGS[0].mesh.material.opacity = .32;
 });
 
 // step 2: rockets
@@ -403,7 +407,7 @@ let fly = null;
 const home = () => NARROW() ? new THREE.Vector3(0, 135, 120) : new THREE.Vector3(0, 52, 92);
 function camGo(p, d) { if (!gl) return; fly = { t0: performance.now(), d: reduce ? 1 : (d || 1600), p0: camera.position.clone(), p1: p, c0: controls.target.clone(), c1: new THREE.Vector3(NARROW() ? 0 : 14, 0, NARROW() ? 18 : 0) }; }
 let started = false;
-function start() { if (started) return; started = true; $("intro").classList.add("off"); if (gl) { labels.domElement.style.opacity = "1"; camGo(home(), 3200); for (let i = 0; i < 60; i++) setTimeout(() => burst(new THREE.Vector3(0, 0, 0), i % 2 ? new THREE.Color(0xffd166) : new THREE.Color(0xff6b9a), 6), reduce ? 0 : i * 18); } }
+function start() { if (started) return; started = true; $("intro").classList.add("off"); if (gl) { labels.domElement.style.opacity = "1"; camGo(home(), 3200); for (let i = 0; i < 60; i++) setTimeout(() => burst(new THREE.Vector3(0, 0, 0), i % 2 ? new THREE.Color(0xfff0d6) : new THREE.Color(0xffc890), 6), reduce ? 0 : i * 18); } }
 $("go").addEventListener("click", start);
 
 function size() { if (!gl) return; const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h); labels.setSize(w, h); camera.aspect = w / h; camera.fov = NARROW() ? 58 : 45; camera.updateProjectionMatrix(); }
@@ -422,7 +426,7 @@ function frame(now) {
   pm.instanceMatrix.needsUpdate = true; if (pm.instanceColor) pm.instanceColor.needsUpdate = true;
   if (bm.count) { batch.forEach((b, i) => { const u = Math.max(0, Math.min(1, (now - b.t0) / 2200)); if (u <= 0) { dd.position.set(0, -999, 0); dd.updateMatrix(); bm.setMatrixAt(i, dd.matrix); return; }
       b.r = 7 + (b.tr - 7) * eo(u); b.a += dt * sp * (u < 1 ? 1.6 : 2.4 / (b.weekly ? RINGS[0].days : 25)); if (b.drift && u >= 1) { b.tr += dt * 6; b.fade = Math.min(1, (b.fade || 0) + dt * .25); }
-      V.set(Math.cos(b.a) * b.r, b.y + Math.sin(u * Math.PI) * 6, Math.sin(b.a) * b.r); dd.position.copy(V); dd.scale.setScalar((b.weekly ? 1.1 : .85) * (1 - (b.fade || 0) * .8)); dd.updateMatrix(); bm.setMatrixAt(i, dd.matrix);
+      V.set(Math.cos(b.a) * b.r, b.y + Math.sin(u * Math.PI) * 6, Math.sin(b.a) * b.r); dd.position.copy(V); dd.scale.setScalar((b.weekly ? .8 : .65) * (1 - (b.fade || 0) * .8)); dd.updateMatrix(); bm.setMatrixAt(i, dd.matrix);
       bm.setColorAt(i, b.col); if (u < 1 && Math.random() < .7) pushTrail(V.x, V.y, V.z, b.col); });
     bm.instanceMatrix.needsUpdate = true; if (bm.instanceColor) bm.instanceColor.needsUpdate = true; trailG.attributes.position.needsUpdate = true; trailG.attributes.color.needsUpdate = true; }
   if (rm.count) { rockets.forEach((r, i) => { const p = planets[r.pi]; const u = (now - r.t0) / r.d; if (u < 0 || (r.done && u > 1.6)) { dd.position.set(0, -999, 0); dd.updateMatrix(); rm.setMatrixAt(i, dd.matrix); return; }
