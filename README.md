@@ -6,8 +6,13 @@ A growth and CRM case on Instacart's public 2017 data (3.4M orders, 206,209 shop
 
 **Short answer:** Focus on getting the second order within 7 days. 46% of users whose second order came that fast became weekly regulars, against 10% when it took 30 days or more. What's in the first basket barely matters: it moves the rate by 5 points at most. Beyond that, time replenishment reminders to each shopper's own history (37.5% land within 3 days of the actual repurchase, against 23.4% with one timer for everyone), cap message frequency to each person's rhythm, and send shortly before the 10am to 4pm peak.
 
-- 📄 **[Read the CRM plan](memo.md)**: four plays, a test design with sample sizes, and the metrics to track
-- 🧪 **[Open the interactive page](https://piku020505.github.io/instacart-habits/)**: compare early signals, look up any staple's repurchase cycle, and size the onboarding test
+[![Play](https://img.shields.io/badge/▶_PLAY-The_Habit_Garden-ff4f7b?style=for-the-badge)](https://piku020505.github.io/instacart-habits/) [![Memo](https://img.shields.io/badge/📄_Read_the_CRM_plan-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
+
+**▶ [Play The Habit Garden](https://piku020505.github.io/instacart-habits/)**: a hand-drawn picture book you flip sideways: guess the signal, grow the garden, time the reminder. Every number in it comes from the analysis in this repo. The full chart explorer is [here](https://piku020505.github.io/instacart-habits/evidence.html).
+
+[![The Habit Garden gameplay](docs/preview.gif)](https://piku020505.github.io/instacart-habits/)
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white) ![matplotlib](https://img.shields.io/badge/matplotlib-11557c) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222?logo=githubpages&logoColor=white)
 
 ![Early signals](charts/1-early-signals.png)
 
@@ -34,7 +39,7 @@ A growth and CRM case on Instacart's public 2017 data (3.4M orders, 206,209 shop
 |---|---|
 | `src/analysis.py` | Builds a table of each user's first three orders and later rhythm, tests the early signals, measures repurchase cycles, backtests personal against generic reminder timers, and sizes the test |
 | `src/charts.py` | The three charts above |
-| `src/build_page.py`, `src/page_template.html` | The interactive page in `docs/` |
+| `src/build_page.py`, `src/game_template.html`, `src/page_template.html` | The interactive page in `docs/` |
 | `outputs/` | Every table the memo quotes, as CSV |
 
 ```bash
@@ -52,6 +57,8 @@ python src/build_page.py
 - The link between the early timing gap and becoming a regular is a correlation. The memo sets out the A/B test that would show whether nudging the second order earlier actually causes the habit.
 
 ## Other cases in this series
+
+All four, played as games: **[Case Files](https://case-files-pravin.vercel.app/)**
 
 - [Where to open one delivery kitchen in Bangalore](https://github.com/piku020505/bangalore-kitchen-gap) (Founder's office)
 - [What late deliveries cost a marketplace](https://github.com/piku020505/olist-late-deliveries) (Strategy & ops)
