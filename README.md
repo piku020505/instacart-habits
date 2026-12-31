@@ -1,6 +1,6 @@
 # Turning early grocery orders into a weekly habit
 
-[![Turning early grocery orders into a weekly habit](docs/cover.png)](https://piku020505.github.io/instacart-habits/)
+[![7 days, with two carrots as the 7](docs/cover-2027.jpg)](https://piku020505.github.io/instacart-habits/)
 
 A growth and CRM case on Instacart's public 2017 data (3.4M orders, 206,209 shoppers). What should a lifecycle program focus on to turn more shoppers into weekly regulars, and when should it send?
 
