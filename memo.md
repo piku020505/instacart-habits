@@ -52,7 +52,7 @@ The 30+ day group is the largest risk for over-messaging. Sending them weekly re
 
 ### 4. Send when people actually shop
 
-57% of orders are placed between 10am and 4pm, and 10am is the busiest single hour. Days 0 and 1 together carry 35% of all orders. Day 1 peaks in the morning (9 to 10am) and day 0 in the early afternoon. Schedule reminders shortly before those peaks rather than in the evening.
+57% of orders are placed between 10am and 5pm, and 10am is the busiest single hour. Days 0 and 1 together carry 35% of all orders. Day 1 peaks in the morning (9 to 10am) and day 0 in the early afternoon. Schedule reminders shortly before those peaks rather than in the evening.
 
 ![Order timing](charts/3-order-timing.png)
 

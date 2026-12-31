@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopper Orbit: turning early grocery orders into a weekly habit</title>
+<meta name="description" content="Shoppers who order again within 7 days become weekly regulars 46% of the time. After 30 days it is 10%. A growth case on 206,209 Instacart shoppers.">
+<meta property="og:title" content="7 days: turning early grocery orders into a weekly habit">
+<meta property="og:description" content="Shoppers who order again within 7 days become weekly regulars 46% of the time. After 30 days it is 10%.">
+<meta property="og:image" content="https://piku020505.github.io/instacart-habits/cover-2027.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b8de4e">
+<link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/Fredoka.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2);font-weight:600;font-display:swap}
+:root{--lime:#b8de4e;--ink:#1c4a0b;--tomato:#d92d1c;--milk:#fdfbf3;--bag:#c99c70;--pad:clamp(20px,6.5vw,96px);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lime);color:var(--ink);font:500 17px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+h2{font:700 clamp(40px,6.2vw,88px)/.98 Fredoka,sans-serif;letter-spacing:-.015em;margin:0 0 .4em;max-width:14ch;text-wrap:balance}
+h3{font:600 27px/1.15 Fredoka;margin:0 0 .5em}
+p{margin:0 0 1em;max-width:56ch}
+section{padding:clamp(60px,8vw,120px) var(--pad);overflow:hidden}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:flex-start;gap:44px;padding:26px var(--pad);font-weight:600}
+.top nav{display:flex;gap:22px}
+.hero{position:relative;height:100svh;min-height:520px;max-height:72vw;padding:0}
+.hero .bag{position:absolute;right:0;top:50%;height:min(84svh,41vw);width:auto;transform:translateY(-44%)}
+.hero h1{position:absolute;inset:0;margin:0;color:#fff;font:700 14.8vw/1 Fredoka}
+.hero h1 img{position:absolute;left:calc(var(--pad) - 5vw);top:50%;transform:translateY(-54%);height:min(88svh,49vw);width:auto}
+.hero h1 span{position:absolute;left:30.5vw;top:50%;transform:translateY(-4%);letter-spacing:-.02em}
+.hero p{position:absolute;left:var(--pad);bottom:34px;margin:0;font-size:clamp(19px,1.9vw,28px);line-height:1.35;font-weight:600;max-width:none}
+/* carrots */
+.sig{background:var(--milk)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 40px}
+.chips button{all:unset;cursor:pointer;padding:9px 20px;border-radius:99px;background:#e7ead6;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.split{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.car button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7.2em 1fr;align-items:center;gap:14px;width:100%;height:clamp(56px,6.6vw,92px);padding:0 12px;border-radius:18px;font-weight:600}
+.car button:hover{background:#eef0df}.car button[aria-pressed=true]{background:var(--lime)}
+.car button:focus-visible{outline:3px solid var(--ink)}
+.car i{display:flex;align-items:center;gap:14px;font:700 26px/1 Fredoka}
+.car img{width:calc(var(--w)*(100% - 74px));height:auto;max-height:100%;filter:drop-shadow(4px 6px 3px rgba(40,50,0,.28));transition:width .55s cubic-bezier(.3,1.4,.5,1)}
+.tray h3{min-height:2.4em}
+.eggs{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;background:#cfd6c0;padding:16px;border-radius:22px}
+.eggs img{width:100%;height:auto;filter:drop-shadow(2px 3px 2px rgba(30,40,10,.35))}
+.tray p{margin-top:16px;font-size:15px}
+/* test */
+.test{background:var(--tomato);color:#fff}
+.test .big{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px);margin-top:44px}
+.test b{display:block;font:700 clamp(54px,7.6vw,116px)/1 Fredoka;letter-spacing:-.02em}
+.test .big p{margin-top:8px}
+/* receipt */
+.stock{background:var(--bag);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.day{font:700 clamp(76px,9.4vw,150px)/1.05 Fredoka;color:#fff;display:block;white-space:nowrap}
+.stock input{width:100%;max-width:440px;height:34px;accent-color:var(--ink);margin:14px 0 22px;cursor:pointer}
+.receipt{background:#fff;padding:34px clamp(18px,2.6vw,38px) 44px;rotate:1.2deg;box-shadow:12px 14px 6px rgba(60,30,0,.28);
+ --z:14px;clip-path:none;font-variant-numeric:tabular-nums}
+.receipt ol{list-style:none;margin:0;padding:0}
+.receipt li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:9px 0;border-bottom:2px dashed #ddd;color:#8a8a80;transition:color .2s}
+.receipt li.due{color:var(--ink);font-weight:600}
+.receipt li span:last-child::after{content:""}
+.receipt li.due span:last-child{color:var(--tomato)}
+/* timers */
+.timer{background:var(--lime)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,6vw,90px);margin-top:44px}
+.vs .eggs{grid-template-columns:repeat(20,1fr);background:none;padding:0;gap:4px}
+.vs b{font:700 clamp(54px,7vw,104px)/1 Fredoka;color:#fff;display:block;margin-bottom:14px}
+.vs .eggs img.miss{opacity:.42}
+/* hours */
+.hours{background:var(--ink);color:#fff}
+.bars{display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(2px,.5vw,8px);align-items:end;height:320px;margin-top:44px}
+.bars i{display:block;background:#6d8f4c;border-radius:6px 6px 0 0;height:calc(var(--h)*100%)}.bars i.on{background:var(--lime)}
+.lab{display:grid;grid-template-columns:repeat(24,1fr);margin-top:10px;font-size:14px}.lab span{white-space:nowrap}
+.end{background:var(--milk);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,7vw,110px)}
+.end ul,.end ol{margin:0 0 2em;padding-left:1.2em}.end li{margin-bottom:.6em}
+footer{background:var(--ink);color:#fff;padding:40px var(--pad);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;border-top:1px solid #fff3}
+@media(max-width:800px){
+ .top{justify-content:space-between;gap:16px}.top nav{gap:14px}.top{white-space:nowrap;font-size:16px}
+ .hero{height:auto;max-height:none;min-height:0;aspect-ratio:390/700}
+ .hero h1{font-size:34vw}.hero h1 img{height:auto;width:62vw;left:-4vw;top:70px;transform:none}
+ .hero h1 span{left:auto;right:20px;top:62vw;transform:none}
+ .hero .bag{height:auto;width:82vw;top:auto;bottom:80px;transform:none}
+ .hero p{bottom:20px;font-size:18px;right:var(--pad)}
+ .split,.stock,.vs,.end{grid-template-columns:1fr}
+ .test .big{grid-template-columns:1fr}
+ .car button{grid-template-columns:5.2em 1fr;font-size:15px}
+ .tray h3{min-height:0}
+ .car button{white-space:nowrap}
+ .lab span:not(.k){font-size:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><span>Shopper Orbit</span><nav><a href="https://github.com/piku020505/instacart-habits/blob/main/memo.md">Memo</a><a href="https://github.com/piku020505/instacart-habits">Code</a><a href="https://case-files-pravin.vercel.app/">All cases</a></nav></header>
+<main>
+<section class="hero">
+  <img class="bag" src="img/hero-bag.webp" alt="" width="1124" height="1035">
+  <h1 aria-label="7 days"><img src="img/hero-seven.webp" alt="" width="916" height="1094"><span aria-hidden="true">days</span></h1>
+  <p>Order again within 7 days and 46% become weekly regulars.</p>
+</section>
+<section class="sig">
+  <h2>What makes a weekly shopper?</h2>
+  <p>I checked four things a store can see in a shopper's first two orders. A longer carrot means more of that group went on to shop every week. Try all four.</p>
+  <div class="chips" id="chips"></div>
+  <div class="split"><div class="car" id="car"></div>
+  <div class="tray"><h3 id="eh" aria-live="polite"></h3><div class="eggs" id="eggs"></div><p>Each egg is one shopper out of 100. Brown eggs became weekly regulars.</p></div></div>
+</section>
+<section class="test">
+  <h2>So bring the second order forward</h2>
+  <p>Only 32.6% of shoppers reorder within a week today. A day-3 reminder with a small incentive could move that. Some people were always going to shop weekly, so it needs a test against a group that gets nothing.</p>
+  <div class="big" id="tests"></div>
+</section>
+<section class="stock">
+  <div><h2>Remind them when it runs out</h2><p>Pick how long ago someone shopped. The list marks what they'd usually be buying again by then.</p>
+    <span class="day" id="dn"></span><input type="range" id="d" min="1" max="30" value="12" aria-label="Days since the last shop"></div>
+  <div class="receipt"><ol id="rec"></ol></div>
+</section>
+<section class="timer">
+  <h2>One timer for everyone mostly misses</h2>
+  <p>I tested two ways to time a reminder on 1.57 million repeat purchases. A brown egg is a reminder that landed within 3 days of the real purchase.</p>
+  <div class="vs" id="vs"></div>
+</section>
+<section class="hours">
+  <h2>Send it before 10 in the morning</h2>
+  <p>57% of orders are placed between 10am and 5pm, and 10am is the busiest hour of all.</p>
+  <div class="bars" id="bars" role="img" aria-label="Orders by hour of the day, busiest from 10am to 5pm"></div><div class="lab" id="lab"></div>
+</section>
+<section class="end">
+  <div><h2>Spend first on the second order</h2>
+    <p>The gap between the first and second order moves the weekly rate by 43 points. Basket size, fresh food and repeat items each move it by 5 points or less.</p>
+    <p>After that, time restock reminders to each shopper's own history, and message people only as often as they shop. 16% of these shoppers go 30 days or more between orders, and a weekly nudge would only annoy them.</p></div>
+  <div><h3>What to measure</h3>
+    <ol><li>Share of new shoppers with a second order inside 7 days.</li><li>Weekly regulars after 8 weeks. This is what justifies the incentive.</li><li>Orders within 3 days of a restock reminder.</li></ol>
+    <h3>What this can't tell you</h3>
+    <ul><li>Who quits after one order. Everyone in the data placed at least 4.</li><li>Whether a faster second order causes the habit. That is what the test is for.</li><li>Cost or return. There are no prices in the data.</li></ul>
+    <p><a href="evidence.html">See all the charts</a></p></div>
+</section>
+</main>
+<footer><span>Pravin Kumar Mahato. Data: 3.4 million Instacart orders from 206,209 shoppers, 2017.</span><span>Next case: <a href="https://piku020505.github.io/noisefit-review-roadmap/">NoiseFit, from app reviews to a roadmap</a></span></footer>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString("en-US");
+const S={gap_1_to_2:["Days until the second order",b=>`took ${b} to order again`],first_basket_items:["Items in the first basket",b=>`had ${b} items in the first basket`],
+ first_basket_fresh_share:["Fresh food in the first basket",b=>`had ${b} fresh food in the first basket`],second_basket_repeat_share:["Repeat items in the second basket",b=>`had ${b} repeat items in the second basket`]};
+let sig="gap_1_to_2",pick=1;
+const egg=(n,N,miss)=>Array.from({length:N},(_,i)=>`<img src="img/egg${i<n?"b":"w"}.webp" alt="" width="220" height="205"${miss&&i>=n?' class="miss"':""}>`).join("");
+$("chips").innerHTML=Object.entries(S).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join("");
+const top_=Math.max(...D.signals.map(s=>s.weekly_pct));
+function eggs(){const r=D.signals.filter(s=>s.signal===sig)[pick];
+ [...$("car").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===pick));
+ $("eh").textContent=`${Math.round(r.weekly_pct)} of every 100 who ${S[sig][1](r.bucket)} became weekly regulars`;$("eggs").innerHTML=egg(Math.round(r.weekly_pct),100)}
+function sigs(){[...$("chips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===sig));
+ $("car").innerHTML=D.signals.filter(s=>s.signal===sig).map((r,i)=>`<button data-i="${i}"><span>${r.bucket}</span><i><img src="img/carrot.webp" alt="" style="--w:${r.weekly_pct/top_}">${Math.round(r.weekly_pct)}%</i></button>`).join("");eggs()}
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b){sig=b.dataset.k;pick=1;sigs()}};
+$("car").onclick=e=>{const b=e.target.closest("button");if(b){pick=+b.dataset.i;eggs()}};sigs();
+$("tests").innerHTML=D.tests.map(t=>`<div><b>${fmt(t.users_per_arm)}</b><p>shoppers in each group to spot a rise of ${t.lift_pts} points</p></div>`).join("");
+const want=["Bag of Organic Bananas","Organic Whole Milk","Organic Strawberries","Organic Hass Avocado","Organic Cucumber","Organic Baby Spinach","Organic Grape Tomatoes","Large Lemon","Organic Yellow Onion","Limes","Organic Garlic"];
+const R=want.map(n=>D.replenish.find(r=>r.product_name===n)).filter(Boolean);
+$("rec").innerHTML=R.map(r=>`<li data-m="${r.median_days}"><span>${r.product_name.replace("Bag of ","")}</span><span>${r.median_days} days</span></li>`).join("");
+$("d").oninput=e=>{const v=+$("d").value;$("dn").textContent=v+(v===1?" day":" days");document.querySelectorAll("#rec li").forEach(l=>l.classList.toggle("due",+l.dataset.m<=v))};$("d").oninput();
+$("vs").innerHTML=D.timers.map((t,i)=>`<div><h3>${i?"Each shopper's own timer":"The same timer for everyone"}</h3><b>${t.within_3_days_pct.toFixed(1)}%</b><div class="eggs">${egg(Math.round(t.within_3_days_pct),100,1)}</div></div>`).join("");
+const H=D.timing[0].map((_,h)=>D.timing.reduce((a,r)=>a+r[h],0)),mx=Math.max(...H);
+$("bars").innerHTML=H.map((v,h)=>`<i class="${h>=10&&h<17?"on":""}" style="--h:${v/mx}"></i>`).join("");
+$("lab").innerHTML=H.map((_,h)=>`<span class="${h%6===0?"k":""}">${h%3?"":h===0?"12am":h<12?h+"am":h===12?"12pm":h-12+"pm"}</span>`).join("");
+</script>
+</body>
+</html>
